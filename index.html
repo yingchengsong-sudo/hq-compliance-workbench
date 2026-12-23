@@ -263,6 +263,33 @@ table.rep td.st{white-space:nowrap;font-weight:700}
   .sec-title{margin:14px 0 8px}
   .hide-print{display:none!important}
 }
+
+/* ===== 智能材料 ===== */
+.gen-layout{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+.gen-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;padding-right:2px}
+.gen-item{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;transition:.15s}
+.gen-item:hover{border-color:var(--blue2);box-shadow:0 2px 10px rgba(12,52,105,.08)}
+.gen-item.on{border-color:var(--blue);background:#F3F8FF;box-shadow:0 2px 10px rgba(21,96,189,.12)}
+.gi-no{flex-shrink:0;min-width:48px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:0 4px}
+.gi-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.gi-main b{font-size:12.8px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi-main small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi-tag{flex-shrink:0;font-size:11px;color:#8A97A8}
+.gen-item.has .gi-tag{color:var(--ok);font-weight:700}
+.gen-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.gen-head h3{font-size:17px;color:var(--navy)}
+.gen-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gen-form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px}
+.gen-form .field{display:flex;flex-direction:column;gap:4px}
+.gen-form .field label{font-size:12.5px;font-weight:700;color:#3D5068}
+.gen-form .field input{border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-size:13px;background:#FAFCFF;outline:none;width:100%}
+.gen-form .field input:focus{border-color:var(--blue2);background:#fff;box-shadow:0 0 0 3px rgba(46,123,230,.12)}
+.gen-outwrap{margin-top:14px}
+.gen-outbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#3D5068;font-weight:700;margin-bottom:6px}
+.gen-text{width:100%;border:1px solid var(--line2);border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.85;color:#1B2A3E;background:#FCFDFF;outline:none;resize:vertical;font-family:"FangSong","仿宋","Songti SC",serif}
+.gen-text:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(46,123,230,.12)}
+.gen-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:980px){.gen-layout{grid-template-columns:1fr}.gen-list{position:static;max-height:220px}.gen-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -279,6 +306,7 @@ table.rep td.st{white-space:nowrap;font-weight:700}
       <a href="#/policy" data-v="policy">政策解读</a>
       <a href="#/checklist" data-v="checklist">资料清单<em>18</em></a>
       <a href="#/ops" data-v="ops">实操参考<em>65</em></a>
+      <a href="#/gen" data-v="gen">智能材料</a>
       <a href="#/report" data-v="report">汇总导出</a>
     </nav>
     <div class="top-right">
@@ -299,6 +327,8 @@ table.rep td.st{white-space:nowrap;font-weight:700}
   <section class="view" id="v-checklist"></section>
   <!-- ===== 视图：实操参考 ===== -->
   <section class="view" id="v-ops"></section>
+  <!-- ===== 视图：智能材料 ===== -->
+  <section class="view" id="v-gen"></section>
   <!-- ===== 视图：汇总导出 ===== -->
   <section class="view" id="v-report"></section>
 </main>
@@ -321,7 +351,7 @@ const OP_LABEL = {done:'已落实', part:'进行中', todo:'未开展', na:'不�
 const STATUS_ORDER = ['done','part','todo','na'];
 
 function blankState(){
-  return {mode:'self', info:{name:'',code:'',year:'',owner:'',phone:''}, self:{}, review:{}};
+  return {mode:'self', info:{name:'',code:'',year:'',owner:'',phone:'',addr:'',regaddr:'',industry:'',legal:'',staff:'',social:'',contact:''}, self:{}, review:{}, docs:{}, vars:{}, ai:{baseUrl:'',apiKey:'',model:''}};
 }
 let S = load();
 function load(){
@@ -329,7 +359,7 @@ function load(){
     const raw = localStorage.getItem(STORE_KEY);
     if(!raw) return blankState();
     const o = JSON.parse(raw), b = blankState();
-    return {mode:o.mode==='review'?'review':'self', info:Object.assign(b.info,o.info||{}), self:o.self||{}, review:o.review||{}};
+    return {mode:o.mode==='review'?'review':'self', info:Object.assign(b.info,o.info||{}), self:o.self||{}, review:o.review||{}, docs:o.docs||{}, vars:o.vars||{}, ai:Object.assign(b.ai,o.ai||{})};
   }catch(e){ return blankState(); }
 }
 function save(){
@@ -391,7 +421,7 @@ function dimStats(scope, dim){
 }
 
 /* ================= 路由 ================= */
-const VIEWS = ['home','policy','checklist','ops','report'];
+const VIEWS = ['home','policy','checklist','ops','gen','report'];
 let ui = {ckDim:'all', ckStatus:'all', opDim:'all', opStatus:'all'};
 function route(){
   let h = (location.hash||'#/home').replace('#/','');
@@ -414,6 +444,7 @@ function render(){
   if(h==='policy') renderPolicy();
   if(h==='checklist') renderChecklist();
   if(h==='ops') renderOps();
+  if(h==='gen') renderGen();
   if(h==='report') renderReport();
 }
 
@@ -444,6 +475,12 @@ function renderHome(){
       <div class="field"><label>评估年度</label><input value="${esc(i.year)}" oninput="setInfo('year',this.value)" placeholder="如 2025 年度"></div>
       <div class="field"><label>填报人 / 核查人</label><input value="${esc(i.owner)}" oninput="setInfo('owner',this.value)" placeholder="姓名"></div>
       <div class="field"><label>联系电话</label><input value="${esc(i.phone)}" oninput="setInfo('phone',this.value)" placeholder="手机或座机"></div>
+      <div class="field"><label>所属行业</label><input value="${esc(i.industry)}" oninput="setInfo('industry',this.value)" placeholder="如 集成电路设计"></div>
+      <div class="field"><label>法定代表人</label><input value="${esc(i.legal)}" oninput="setInfo('legal',this.value)" placeholder="姓名"></div>
+      <div class="field"><label>实际经营地址</label><input value="${esc(i.addr)}" oninput="setInfo('addr',this.value)" placeholder="横琴粤澳深度合作区…"></div>
+      <div class="field"><label>注册地址</label><input value="${esc(i.regaddr)}" oninput="setInfo('regaddr',this.value)" placeholder="营业执照住所"></div>
+      <div class="field"><label>在职人数（人）</label><input value="${esc(i.staff)}" oninput="setInfo('staff',this.value)" placeholder="如 30"></div>
+      <div class="field"><label>在合作区参保人数（人）</label><input value="${esc(i.social)}" oninput="setInfo('social',this.value)" placeholder="如 28"></div>
     </div>
   </div>
 
@@ -612,6 +649,7 @@ function ckCard(x){
         ${STATUS_ORDER.map(k=>`<button data-s="${k}" class="${s===k?'on':''}" onclick="setStatus('${x.id}','${k}')">${STATUS_LABEL[k]}</button>`).join('')}
       </div>
       <textarea class="note" rows="2" placeholder="${isReview()?'核查意见 / 问题记录':'佐证存放位置 / 责任人 / 备注'}" oninput="setNote('${x.id}',this.value)">${esc(r.n||'')}</textarea>
+      <button class="btn ghost sm" style="width:100%;justify-content:center" onclick="gotoGen('${x.id}')">AI 辅助生成材料${S.docs&&S.docs['${x.id}']?' · 已生成':''}</button>
     </div>
   </div>`;
 }
@@ -795,6 +833,199 @@ function closeModal(e, force){
 }
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.getElementById('modal').classList.remove('on'); });
 
+/* ================= 视图：智能材料（AI 辅助生成合规文书） ================= */
+const DOC_TPL = {
+  c01: { title: "经营场所情况说明", fields: [["placeType", "场所取得方式", "自有 / 租赁"], ["placeAddr", "办公场所地址", "横琴粤澳深度合作区××路××号"], ["area", "建筑面积（㎡）", "如 500"], ["term", "租赁期限 / 产权证号", "如 2026.1.1—2028.12.31"], ["landlord", "出租方 / 产权人", "如 ××置业有限公司"]],
+    g: (v, p) => `${p.name}关于经营场所情况的说明\n\n横琴粤澳深度合作区税务局：\n\n${p.name}（统一社会信用代码：${p.code}）实际经营场所位于${v.placeAddr || p.addr}，场所属${v.placeType || "租赁"}取得，建筑面积约${v.area || "【填写面积】"}平方米，${v.term ? "相关期限/权证信息为：" + v.term + "。" : "租赁期限为【填写起止日期】。"}\n\n该场所由本公司实际占有并使用，设有办公区、会议室及前台等，主要用于开展${p.industry || "【填写主营业务】"}相关的生产经营活动，不存在转租、借用或仅作注册地址使用的情形。\n\n随附材料：1. 经营场所产权证明/不动产权证书复印件；2. 房屋租赁合同复印件；3. 出租方产权证明及主体资格证明；4. 近期水电及物业缴费凭证。\n\n本公司承诺以上情况真实、准确、完整，所附资料与原件一致。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c02: { title: "办公场所照片说明", fields: [["photoCount", "照片数量（张）", "不少于 5 张"], ["scene", "主要拍摄场景", "门头招牌、前台、会议室、工位区、设备区"]],
+    g: (v, p) => `${p.name}办公场所照片说明\n\n横琴粤澳深度合作区税务局：\n\n为佐证本公司经营场所真实存在并实际使用，现提供${p.name}位于${p.addr || "【填写经营地址】"}的办公场所照片共${v.photoCount || "【填写数量】"}张，拍摄内容包括：${v.scene || "公司门头招牌及 Logo 背景墙、前台、会议室、开放办公区、办公设备及现场办公场景"}。\n\n照片均为近期现场拍摄，能清晰反映公司招牌或标志、办公环境及员工办公状态。照片下方均注明拍摄时间、地点及拍摄人。\n\n随附：1. 办公场所照片${v.photoCount || "【填写数量】"}张；2. 照片位置示意说明。\n\n本公司承诺上述照片拍摄于本公司实际经营场所，内容真实。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c03: { title: "企业生产经营概况说明", fields: [["bizType", "企业类型", "有限责任公司 / 外商投资企业"], ["bizScope", "经营范围", "如 集成电路设计、软件开发"], ["mainBiz", "主营业务及产品", "如 芯片设计服务"], ["model", "业务运作模式", "自主研发、委托加工、直销"], ["bizPlace", "主要业务发生地", "横琴粤澳深度合作区"], ["clients", "主要客户及供应商", "如 境内集成电路设计企业"]],
+    g: (v, p) => `${p.name}生产经营概况说明\n\n横琴粤澳深度合作区税务局：\n\n一、企业基本情况\n${p.name}（统一社会信用代码：${p.code}）成立于【填写成立日期】，企业类型为${v.bizType || "有限责任公司"}，注册地址为${p.regaddr || "【填写注册地址】"}，实际经营地址为${p.addr || "【填写实际经营地址】"}，所属行业为${p.industry || "【填写行业】"}。\n\n二、经营范围与主营业务\n公司经营范围为：${v.bizScope || p.industry || "【填写经营范围】"}。主要业务及产品为：${v.mainBiz || "【填写主要产品/服务】"}。\n\n三、业务发生地\n公司生产经营决策、财务决策、人事决策等均在合作区作出，研发、销售、管理等核心业务活动及主要业务发生地为${v.bizPlace || "横琴粤澳深度合作区"}，主要客户及供应商为：${v.clients || "【填写主要客户、供应商】"}。\n\n四、业务运作模式\n${v.model || "公司自主开展产品研发、采购、销售及售后服务，签订并履行合同以本公司名义进行，收入、成本、费用均通过本公司账户核算。"}\n\n五、经营情况\n${p.year || "2026"}年度公司营业收入约【填写金额】万元，在职员工${p.staff || "【填写人数】"}人，均在合作区实际办公。\n\n本公司承诺上述说明内容真实、准确。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c04: { title: "公司章程 / 合伙协议情况说明", fields: [["version", "文件版本", "现行有效版本（××年×月）"], ["signDate", "签署日期", "如 2026年1月"], ["change", "是否经历变更", "未变更 / 已办理变更备案"]],
+    g: (v, p) => `${p.name}公司章程（或合伙协议）情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司现行有效的公司章程（或合伙协议）版本为${v.version || "现行有效版本"}，签署日期为${v.signDate || "【填写签署日期】"}，${v.change || "章程内容与市场主体登记信息一致，未发生变更。"}。\n\n章程中已明确公司名称、住所、经营范围、注册资本、股东（合伙人）及出资比例、组织架构、股东会（合伙人会议）与董事会的职权及议事规则、法定代表人产生办法、利润分配及解散清算等事项，符合《公司法》的有关规定。\n\n随附：1. 现行有效的公司章程（或合伙协议）复印件；2. 股东会/合伙人会议关于章程修改的决议（如有）；3. 主管部门备案材料（如有）。\n\n本公司承诺所提供章程为现行有效版本，内容真实。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c05: { title: "机构设置及高管履职情况说明", fields: [["org", "组织架构设置", "股东会、董事会、总经理、财务部、人事部、研发部、市场部"], ["execs", "高管名单及职务", "如 张三 董事长、李四 总经理、王五 财务负责人"], ["duty", "履职方式", "在合作区办公，负责经营决策、财务审批、人事任免"], ["meet", "会议频次", "每月/每周召开经营例会"]],
+    g: (v, p) => `${p.name}机构设置及高管履职情况说明\n\n横琴粤澳深度合作区税务局：\n\n一、机构设置\n公司按照现代企业制度设置组织架构，包括：${v.org || "股东会、董事会（或执行董事）、监事、总经理及财务、人事、研发、市场等职能部门"}，各部门职责清晰、权责分明。\n\n二、高管人员及职责\n公司高级管理人员主要包括：${v.execs || "【填写姓名、职务】"}。其中：\n1. 法定代表人/总经理负责主持公司全面经营管理工作，对生产经营决策、财务决策、人事决策作出审批；\n2. 财务负责人负责财务核算、资金支付审批、纳税申报及会计档案管理；\n3. 其他高管按分工负责研发、市场、人事等管理工作。\n\n三、履职情况\n上述高管人员${v.duty || "常驻合作区办公，实际履行经营管理职责"}，通过${v.meet || "定期召开经营例会、专题会议"}等形式研究决定公司重大事项，相关会议纪要及审批记录留存备查。\n\n随附：1. 组织架构图；2. 高管任职文件、身份证明及社保缴纳记录；3. 高管履职审批记录及会议纪要。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c06: { title: "全面管理和控制情况说明", fields: [["meeting", "会议决策机制", "股东会、董事会、经营例会"], ["finance", "财务管控方式", "统一核算、集中审批、合作区银行账户收付"], ["hr", "人事管控方式", "统一招聘、考核、薪酬发放及社保缴纳"], ["system", "制度文件", "财务管理制度、人事管理制度、行政管理制度等"]],
+    g: (v, p) => `${p.name}全面管理和控制情况说明\n\n横琴粤澳深度合作区税务局：\n\n公司对生产经营、财务、人事等事项实施全面管理和实质控制，具体情况如下：\n\n一、生产经营管理\n公司通过${v.meeting || "股东会、董事会及经营例会"}对经营计划、投资、重大合同等事项进行决策，形成会议纪要并归档；研发、采购、销售等环节由公司统一组织，以本公司名义对外签订合同。\n\n二、财务管理\n公司设置财务部门并配备专职财务人员，${v.finance || "实行统一会计核算和资金集中审批，基本存款账户及主要结算账户开立于合作区"}，资金收付、费用报销、预算执行均按制度审批。\n\n三、人事管理\n公司${v.hr || "统一负责人员招聘、劳动合同签订、考勤考核、工资发放及社会保险缴纳"}，不存在由关联方代为用工或发放工资的情形。\n\n四、制度建设\n公司已制定${v.system || "财务管理、人事管理、行政管理、印章管理、合同管理"}等内部管理制度，并在日常经营中执行。\n\n随附：会议纪要、制度文件、合同审批单、财务凭证、人事档案等资料。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c07: { title: "其他证明资料（水电物业等）说明", fields: [["items", "费用票据类型", "房租发票、水电费发票、物业费发票"], ["payer", "缴费主体", "本公司名称及银行账户"], ["note", "其他补充", "如 发票地址与办公地址一致"]],
+    g: (v, p) => `${p.name}经营场所费用票据情况说明\n\n横琴粤澳深度合作区税务局：\n\n为补充佐证本公司办公场所的实际使用情况，现提供公司经营场所发生的${v.items || "房屋租赁费、水电费、物业管理费"}等费用票据，缴费主体均为${v.payer || p.name}，票据所列地址与公司实际经营地址${p.addr || "【填写经营地址】"}一致。\n\n${v.note || "上述费用按实际发生月份由公司账户支付并取得合法票据，已计入公司成本费用核算。"}\n\n随附：1. 房租发票及付款凭证；2. 水电费发票及缴费记录；3. 物业管理费发票；4. 费用支付银行回单。\n\n本公司承诺所附票据真实、合法，与本公司经营场所直接相关。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c08: { title: "职工花名册", fields: [["count", "在职人数", "如 30"], ["dept", "部门构成", "如 研发 18 人、管理 6 人、财务 3 人、市场 3 人"], ["sample", "花名册字段", "姓名、性别、身份证号、岗位、入职日期、联系电话"]],
+    g: (v, p) => `${p.name}职工花名册\n\n横琴粤澳深度合作区税务局：\n\n截至${p.year || "2026"}年12月，本公司共在职员工${v.count || p.staff || "【填写人数】"}人，具体分布为：${v.dept || "【填写各部门人数】"}。\n\n职工花名册按以下字段逐人登记：序号、姓名、性别、身份证号码、部门、岗位、入职日期、劳动合同期限、联系电话、社保缴纳地。以下为花名册表样（请按实际人员逐行填写后打印盖章）：\n\n序号\t姓名\t性别\t身份证号\t部门\t岗位\t入职日期\t联系电话\n1\t×××\t×\t××××××\t××\t××\t××××-××-××\t×××\n2\t×××\t×\t××××××\t××\t××\t××××-××-××\t×××\n\n随附：花名册（加盖公章）及对应劳动合同、社保缴纳记录。\n\n本公司承诺花名册所列人员均为本公司实际用工人员，信息真实、准确。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c09: { title: "劳动合同签订情况说明", fields: [["contractRate", "劳动合同签订率", "100%"], ["count", "签订人数", "如 30"], ["items", "合同必备条款", "合同期限、工作地点、工作岗位、劳动报酬、社保"]],
+    g: (v, p) => `${p.name}劳动合同签订情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司依法与全体在职员工签订书面劳动合同，截至${p.year || "2026"}年12月共签订劳动合同${v.count || p.staff || "【填写人数】"}份，签订率为${v.contractRate || "100%"}。劳动合同均载明${v.items || "合同期限、工作地点（横琴粤澳深度合作区）、工作岗位、工作内容、劳动报酬、社会保险"}等必备条款。\n\n其中，拟享受合作区个人所得税优惠政策的员工，其劳动合同、实际工作地点及社保缴纳情况均已单独核对并留存备查。\n\n随附：1. 劳动合同清单；2. 劳动合同复印件（涉个税优惠人员逐份提供）；3. 劳动合同签收记录。\n\n本公司承诺所提供劳动合同真实有效，员工实际在合作区工作。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c10: { title: "劳务派遣用工情况说明", fields: [["hasDispatch", "是否存在劳务派遣", "是 / 否"], ["agency", "派遣公司名称", "如 ××人力资源服务有限公司"], ["dispatchCount", "派遣人数", "如 3"], ["post", "派遣岗位", "如 行政辅助、前台"]],
+    g: (v, p) => !/^否/.test(v.hasDispatch || "") ? `${p.name}劳务派遣用工情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司因业务需要，采用劳务派遣用工形式，派遣单位为${v.agency || "【填写劳务派遣公司名称】"}（劳务派遣经营许可证号：【填写】），派遣人数${v.dispatchCount || "【填写人数】"}人，主要从事${v.post || "【填写岗位】"}等辅助性岗位工作。\n\n本公司与派遣单位签订了《劳务派遣服务合同》，明确派遣岗位、人员数量、派遣期限、劳动报酬、社会保险费及管理费等事项；派遣人员工资、社保由派遣单位依法发放缴纳，相关费用由本公司通过对公账户结算并取得发票。\n\n随附：1. 劳务派遣服务合同（协议）；2. 劳务派遣单位资质证明；3. 派遣人员名单及费用结算凭证。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` : `${p.name}关于劳务派遣用工情况的说明\n\n横琴粤澳深度合作区税务局：\n\n本公司${p.year || "2026"}年度不存在劳务派遣用工情形，全体在职人员均由本公司直接招聘、签订劳动合同并依法缴纳社会保险。\n\n特此说明。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c11: { title: "单位职工参保花名册情况说明", fields: [["socialCount", "参保人数", "如 28"], ["place", "参保地", "横琴粤澳深度合作区"], ["months", "连续缴费月数", "如 连续缴费 6 个月以上"]],
+    g: (v, p) => `${p.name}职工参保情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司依法为在职员工参加社会保险，截至${p.year || "2026"}年12月，在${v.place || "横琴粤澳深度合作区"}参保缴费人数为${v.socialCount || p.social || "【填写人数】"}人，${v.months || "均按规定连续缴费"}。参保险种包括基本养老保险、基本医疗保险、失业保险、工伤保险和生育保险。\n\n职工参保花名册按以下字段登记（请按社保系统实际数据填写后打印盖章）：\n\n序号\t姓名\t身份证号\t参保险种\t参保起止时间\t缴费基数\t缴费地\n1\t×××\t××××××\t养老/医疗/失业/工伤/生育\t××××-××至××××-××\t×××\t横琴\n2\t×××\t××××××\t养老/医疗/失业/工伤/生育\t××××-××至××××-××\t×××\t横琴\n\n随附：社会保险参保花名册（社保经办机构盖章或系统导出）。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c12: { title: "社保缴费申报情况说明", fields: [["count", "缴费人数", "如 28"], ["base", "缴费基数", "按实际工资申报"], ["amount", "年度缴费金额（万元）", "如 35"]],
+    g: (v, p) => `${p.name}社会保险费缴纳情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司依照社会保险法律法规，按月为在职员工申报并缴纳社会保险费。${p.year || "2026"}年度月均缴费人数${v.count || p.social || "【填写人数】"}人，缴费基数${v.base || "按职工本人上年度月平均工资据实申报"}，全年缴纳社会保险费约${v.amount || "【填写金额】"}万元，无欠缴、少缴情形。\n\n随附：1. 社会保险费缴费汇总申报表；2. 社会保险费缴费凭证/完税证明；3. 社保缴费明细清单。\n\n本公司承诺上述申报缴费情况真实，所附资料与社保、税务系统记录一致。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c13: { title: "其他辅助证明资料说明", fields: [["items", "可提供材料类型", "考勤记录、工资发放凭证、工作证、门禁记录"], ["payday", "工资发放日", "如 每月15日"], ["payway", "发放方式", "银行代发，付款账户为合作区开户的基本户"]],
+    g: (v, p) => `${p.name}人员实际工作辅助证明材料说明\n\n横琴粤澳深度合作区税务局：\n\n为佐证本公司员工实际在合作区工作，现提供以下辅助材料：${v.items || "考勤记录、工资发放凭证、工作证、门禁记录、工作痕迹资料"}等。\n\n公司员工工资${v.payday || "于每月【填写日期】"}通过${v.payway || "银行代发方式"}发放，付款账户为本公司在合作区开立的银行账户；员工日常考勤、门禁、工作审批均在公司办公场所及内部系统完成。\n\n随附：1. 考勤记录汇总表；2. 工资表及银行代发回单；3. 员工工作证/门禁办理记录；4. 代表性工作痕迹（邮件、系统审批、项目文档等）。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c14: { title: "企业银行账户开立情况说明", fields: [["bank", "开户银行", "如 中国银行横琴粤澳深度合作区分行"], ["acct", "基本存款账户账号", "如 7×××××××××××"], ["general", "一般存款账户", "如 无 / 开户行及账号"], ["use", "账户用途", "日常结算、工资代发、税费缴纳"]],
+    g: (v, p) => `${p.name}银行账户开立情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司在${v.bank || "【填写开户银行】"}开立基本存款账户，账号为${v.acct || "【填写账号】"}；一般存款账户情况：${v.general || "【填写账户信息或填写“无”】"}。上述账户均以本公司名义开立并实际使用，主要用于${v.use || "日常经营收付、工资发放、税费缴纳及社保缴费"}。\n\n公司基本存款账户及进行主营业务结算的银行账户均开立在横琴粤澳深度合作区，账户开立银行及开户资料附后。\n\n随附：1. 开户许可证或基本存款账户信息表；2. 银行开户申请书及账户管理协议；3. 已开立银行结算账户清单；4. 近一年银行流水（对账单）。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c15: { title: "会计档案管理情况说明", fields: [["store", "档案存放地点", "如 公司办公场所财务档案室"], ["system", "核算方式", "财务软件核算，科目设置完整"], ["books", "账簿资料", "总账、明细账、日记账、财务报表"], ["staff", "财务人员", "财务负责人 1 名、会计 1 名、出纳 1 名"]],
+    g: (v, p) => `${p.name}会计档案管理情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司依法设置会计账簿，采用${v.system || "财务软件"}进行会计核算，会计凭证、会计账簿、财务会计报告及其他会计资料均完整保存于${v.store || "公司办公场所"}，会计档案存放地在横琴粤澳深度合作区内。\n\n公司配备${v.staff || "专职财务人员"}，建立会计档案管理制度，会计凭证按月装订成册，账簿包括${v.books || "总账、明细账、现金日记账、银行存款日记账及财务报表"}，会计档案可供随时查阅。\n\n随附：1. 会计凭证（部分月份抽样）；2. 总账、明细账、日记账及财务报表；3. 会计档案存放场所照片及清单；4. 公司财务制度及财务人员任职资料。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c16: { title: "财务资料及纳税情况说明", fields: [["revenue", "年度营业收入（万元）", "如 2000"], ["tax", "年度纳税总额（万元）", "如 150"], ["audit", "是否审计", "已出具年度审计报告 / 未审计"], ["filing", "纳税信用等级", "如 A 级"]],
+    g: (v, p) => `${p.name}财务核算及纳税情况说明\n\n横琴粤澳深度合作区税务局：\n\n${p.year || "2026"}年度，本公司实现营业收入约${v.revenue || "【填写金额】"}万元，缴纳各项税费约${v.tax || "【填写金额】"}万元，纳税信用等级为${v.filing || "【填写等级】"}。\n\n公司财务核算在合作区完成，账务资料、资金往来均在合作区本地核算与结算；${v.audit || "年度财务报表已按规定编制"}。公司纳税申报资料、完税凭证与财务账簿、银行对账单相互一致，形成完整证据链。\n\n随附：1. 近一年银行对账单；2. 增值税及企业所得税纳税申报表；3. 完税证明；4. 年度财务报表或审计报告。\n\n本公司承诺所提供财务及纳税资料真实、完整。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c17: { title: "固定资产清单及说明", fields: [["total", "固定资产原值合计（万元）", "如 120"], ["types", "资产类别", "房屋建筑物、机器设备、运输工具、电子设备、办公家具"], ["place", "资产存放地点", "公司办公场所"]],
+    g: (v, p) => `${p.name}固定资产清单\n\n横琴粤澳深度合作区税务局：\n\n截至${p.year || "2026"}年12月31日，本公司固定资产原值合计${v.total || "【填写金额】"}万元，主要包括${v.types || "电子设备、办公设备、机器设备、运输工具"}等，均存放或使用于${v.place || "本公司经营场所"}，与生产经营活动相匹配。具体清单如下（请按实际情况逐项填写）：\n\n序号\t资产名称\t规格型号\t数量\t购置时间\t原值（元）\t已提折旧（元）\t净值（元）\t使用部门\t存放地点\n1\t×××\t×××\t×\t××××-××\t×××\t×××\t×××\t××\t公司办公场所\n2\t×××\t×××\t×\t××××-××\t×××\t×××\t×××\t××\t公司办公场所\n\n随附：1. 固定资产清单（加盖公章）；2. 主要资产购置发票及入账凭证；3. 固定资产卡片及盘点表。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c18: { title: "无形资产清单及说明", fields: [["total", "无形资产原值合计（万元）", "如 50"], ["types", "资产类别", "专利权、商标权、著作权、土地使用权、非专利技术、商誉"], ["cert", "权属证明情况", "已取得专利证书/商标注册证，权属登记在本公司名下"]],
+    g: (v, p) => `${p.name}无形资产清单\n\n横琴粤澳深度合作区税务局：\n\n截至${p.year || "2026"}年12月31日，本公司无形资产原值合计${v.total || "【填写金额】"}万元，涉及${v.types || "专利权、商标权、著作权、非专利技术"}等。相关无形资产${v.cert || "权属清晰，登记在本公司名下，由本公司实际使用并管理"}。具体清单如下（请按实际情况逐项填写）：\n\n序号\t资产名称\t类别\t取得方式\t取得时间\t原值（元）\t摊销年限\t账面净值（元）\t权利证书编号\n1\t×××\t专利权\t自主研发\t××××-××\t×××\t×年\t×××\t专利号×××\n2\t×××\t商标权\t注册取得\t××××-××\t×××\t×年\t×××\t注册号×××\n\n随附：1. 无形资产清单（加盖公章）；2. 专利权/商标权/著作权等权属证书；3. 研发立项、注册申请及摊销入账凭证。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` }
+};
+
+function genVars(){ if(!S.vars) S.vars = {}; return S.vars; }
+function genProfile(){
+  const i = S.info || {};
+  return { name:i.name || "【企业名称】", code:i.code || "【统一社会信用代码】", year:i.year || "2026", addr:i.addr || i.regaddr || "【实际经营地址】", regaddr:i.regaddr || "【注册地址】", industry:i.industry || "【所属行业】", staff:i.staff || "【在职人数】", social:i.social || "【参保人数】", owner:i.owner || "【联系人】", phone:i.phone || "【联系电话】" };
+}
+let genCur = '';
+let genBusy = false;
+
+function gotoGen(id){ if(id) sessionStorage.setItem('gen_open', id); location.hash = '#/gen'; }
+function openDoc(id){ genCur = id; renderGen(); const el = document.getElementById('gen-editor'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+
+function renderGen(){
+  const prof = genProfile();
+  const docs = S.docs || (S.docs = {});
+  const made = CK.filter(x=>docs[x.id]).length;
+  const preset = sessionStorage.getItem('gen_open'); if(preset){ sessionStorage.removeItem('gen_open'); if(DOC_TPL[preset]) genCur = preset; }
+  if(!genCur || !DOC_TPL[genCur]) genCur = genCur || 'c03';
+  const items = CK.map(x=>{
+    const d = DIMS[x.dim], has = !!docs[x.id];
+    return `<div class="gen-item ${genCur===x.id?'on':''} ${has?'has':''}" onclick="openDoc('${x.id}')">
+      <span class="gi-no" style="background:${d.color}14;color:${d.color}">${x.no}</span>
+      <span class="gi-main"><b>${esc(x.title)}</b><small>${esc(DOC_TPL[x.id]?DOC_TPL[x.id].title:'')}</small></span>
+      <span class="gi-tag">${has?'已生成':'待生成'}</span>
+    </div>`;
+  }).join('');
+
+  let editor = '';
+  if(DOC_TPL[genCur]){
+    const tpl = DOC_TPL[genCur];
+    const ck = CK.find(x=>x.id===genCur);
+    const vars = genVars()[genCur] || {};
+    const fields = tpl.fields.map(([k,label,ph])=>{
+      const auto = k==='placeAddr' ? prof.addr : '';
+      return `<div class="field"><label>${label}</label><input data-gv="${k}" value="${esc(vars[k]!=null?vars[k]:(auto||''))}" placeholder="${esc(ph)}" oninput="saveGenVar('${k}',this.value)"></div>`;
+    }).join('');
+    const text = docs[genCur] || '';
+    editor = `<div class="card pad" id="gen-editor">
+      <div class="gen-head">
+        <div><div class="kicker">对应清单 ${ck?ck.no:''} · ${ck?esc(ck.title):''}</div><h3 style="margin:4px 0 2px">${esc(tpl.title)}</h3>
+        <p class="muted" style="margin:0;font-size:12.8px">${ck?esc(ck.text):''}</p></div>
+        <div class="gen-actions">
+          <button class="btn primary" onclick="generateDoc('${genCur}',false)" ${genBusy?'disabled':''}>${genBusy?'生成中…':'AI 生成初稿'}</button>
+          <button class="btn ghost" onclick="generateDoc('${genCur}',true)" ${genBusy?'disabled':''}>按大模型润色</button>
+        </div>
+      </div>
+      <div class="gen-form">${fields}</div>
+      <div class="gen-outwrap">
+        <div class="gen-outbar"><span>生成结果（可直接修改，自动保存到本机）</span><span class="muted" id="genCount">${text?text.length:0} 字</span></div>
+        <textarea id="genText" class="gen-text" placeholder="填写上方信息后点击“AI 生成初稿”，将按合规口径生成正式文书草稿；也可直接把已有材料粘贴到这里保存。" oninput="onDocInput(this.value)">${esc(text)}</textarea>
+      </div>
+      <div class="gen-foot">
+        <button class="btn primary" onclick="downloadDoc()">下载 Word (.doc)</button>
+        <button class="btn ghost" onclick="copyDoc()">复制全文</button>
+        <button class="btn ghost" onclick="markDoneFromDoc('${genCur}')">✓ 标记为已达成</button>
+        <button class="btn ghost" onclick="clearDoc('${genCur}')">清空</button>
+      </div>
+      <div class="refs" style="margin-top:10px">生成结果仅为材料草稿，请企业按实际情况核对补充后使用；涉及金额、人数、日期等空项需据实填写。</div>
+    </div>`;
+  }
+
+  let html = `
+  <div class="sec-title" style="margin-top:4px"><h2>智能材料 · AI 辅助生成</h2><small>按 18 项清单逐项生成合规文书草稿，支持编辑与导出 Word</small></div>
+  <div class="card pad" style="padding:14px 18px;margin-bottom:14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="font-size:13.2px;color:#3D5068"><b style="color:var(--blue)">工作方式：</b>填写企业档案与关键信息，一键生成对应文书初稿；也可在「模型设置」接入兼容 OpenAI 接口的大模型进行润色（不配置也可离线使用内置模板引擎）。已生成 <b>${made}/18</b> 份。</div>
+      <div style="display:flex;gap:8px"><button class="btn ghost sm" onclick="toggleAiPanel()">模型设置</button><button class="btn ghost sm" onclick="generateAll()">一键生成全部</button></div>
+    </div>
+    <div id="aiPanel" style="display:none;margin-top:12px;border-top:1px dashed var(--line2);padding-top:12px">
+      <div class="gen-form">
+        <div class="field"><label>接口地址（Base URL）</label><input id="aiBaseUrl" value="${esc(S.ai.baseUrl||'')}" placeholder="https://api.example.com/v1"></div>
+        <div class="field"><label>API Key</label><input id="aiKey" type="password" value="${esc(S.ai.apiKey||'')}" placeholder="sk-..."></div>
+        <div class="field"><label>模型名称</label><input id="aiModel" value="${esc(S.ai.model||'')}" placeholder="如 doubao-seed / gpt-4o-mini"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="btn primary sm" onclick="saveAi()">保存设置</button><span class="muted" style="font-size:12px">仅保存在本机浏览器；浏览器直连接口若遇跨域限制，仍可使用离线模板生成。</span></div>
+    </div>
+  </div>
+  <div class="gen-layout">
+    <div class="gen-list">${items}</div>
+    <div class="gen-right">${editor}</div>
+  </div>
+  <div class="footer">智能材料模块：依据清单条目与政策口径自动生成文书草稿，供企业参考。</div>`;
+  document.getElementById('v-gen').innerHTML = html;
+  const ta = document.getElementById('genText');
+  if(ta){ ta.style.height = Math.max(360, Math.min(680, ta.scrollHeight + 4)) + 'px'; }
+}
+
+function saveGenVar(k, v){ const g = genVars(); g[genCur] = g[genCur] || {}; g[genCur][k] = v; save(); }
+function onDocInput(v){ S.docs[genCur] = v; save(); const c=document.getElementById('genCount'); if(c) c.textContent = v.length + ' 字'; }
+function clearDoc(id){ if(!confirm('确定清空这份材料吗？')) return; delete S.docs[id]; save(); renderGen(); toast('已清空'); }
+function markDoneFromDoc(id){ record()[id] = record()[id] || {s:'',n:''}; record()[id].s='done'; save(); toast('已标记为“已达成”'); renderGen(); }
+function downloadDoc(){
+  const text = (S.docs||{})[genCur] || ''; if(!text.trim()){ toast('请先生成或填写材料内容'); return; }
+  const title = (DOC_TPL[genCur]?DOC_TPL[genCur].title:'合规材料');
+  const body = text.split('\n').map(l=>'<p>'+esc(l||' ')+'</p>').join('');
+  const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:2.8cm 2.6cm}body{font-family:"仿宋","FangSong",serif;font-size:14pt;line-height:1.75;color:#000}p{margin:0;text-indent:2em;text-align:justify}p:first-child{font-family:"华文中宋",serif;font-size:20pt;font-weight:bold;text-align:center;text-indent:0;margin-bottom:16pt}</style></head><body>'+body+'</body></html>';
+  downloadBlob(title+'.doc', html, 'application/msword');
+}
+function copyDoc(){
+  const ta = document.getElementById('genText'); if(!ta || !ta.value.trim()){ toast('暂无可复制内容'); return; }
+  ta.focus(); ta.select();
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  if(!ok && navigator.clipboard){ navigator.clipboard.writeText(ta.value).then(()=>toast('已复制全文'),()=>toast('复制失败，请手动选择')); return; }
+  toast(ok?'已复制全文':'复制失败，请手动选择');
+}
+function toggleAiPanel(){ const p=document.getElementById('aiPanel'); if(p) p.style.display = p.style.display==='none' ? 'block' : 'none'; }
+function saveAi(){ S.ai.baseUrl=(document.getElementById('aiBaseUrl').value||'').trim(); S.ai.apiKey=(document.getElementById('aiKey').value||'').trim(); S.ai.model=(document.getElementById('aiModel').value||'').trim(); save(); toast('模型设置已保存'); }
+
+function localDoc(id){
+  const tpl = DOC_TPL[id]; const p = genProfile(); const vars = Object.assign({}, genVars()[id]||{});
+  Object.keys(vars).forEach(k=>{ if(!String(vars[k]).trim()) delete vars[k]; });
+  return tpl.g(vars, p);
+}
+function buildPrompt(id){
+  const tpl = DOC_TPL[id], ck = CK.find(x=>x.id===id), p = genProfile(), vars = genVars()[id]||{};
+  return `你是横琴粤澳深度合作区企业合规辅导顾问。请以正式中文公文风格，为下列企业撰写《${tpl.title}》材料草稿。\n要求：1. 结构完整，包含标题、主送、正文分点、随附材料、承诺语、落款；2. 语气正式、简洁、无 emoji；3. 企业未提供的信息用【】占位，不得编造；4. 只输出文书正文。\n企业信息：${JSON.stringify(p)}\n清单要求：${ck?ck.title+'：'+ck.text:''}\n补充字段：${JSON.stringify(vars)}\n参考骨架：\n${localDoc(id)}`;
+}
+async function callLLM(id, skeleton){
+  const ai = S.ai || {};
+  if(!ai.baseUrl || !ai.apiKey || !ai.model) return null;
+  const url = ai.baseUrl.replace(/\/+$/,'') + '/chat/completions';
+  const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+ai.apiKey}, body: JSON.stringify({ model: ai.model, temperature: 0.4, messages:[{role:'user', content: buildPrompt(id)}] }) });
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const j = await res.json();
+  const txt = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+  return txt ? txt.trim() : null;
+}
+async function generateDoc(id, useLLM){
+  if(genBusy) return; genBusy = true; renderGen();
+  try{
+    let text = null;
+    const ai = S.ai || {};
+    if((useLLM || (ai.baseUrl && ai.apiKey && ai.model))){
+      if(ai.baseUrl && ai.apiKey && ai.model){
+        try{ text = await callLLM(id); if(text) toast('已由大模型生成'); }catch(e){ toast('大模型接口失败，已改用离线模板生成'); }
+      } else if(useLLM){ toast('未配置模型，已使用离线模板生成'); }
+    }
+    if(!text) text = localDoc(id);
+    S.docs[id] = text; save(); genBusy = false; renderGen();
+    if(!useLLM) toast('已生成《'+(DOC_TPL[id]?DOC_TPL[id].title:'材料')+'》初稿');
+  }catch(e){ genBusy = false; renderGen(); toast('生成失败：'+e.message); }
+}
+async function generateAll(){
+  if(!confirm('将为 18 项清单各生成一份材料初稿（已有内容会被覆盖），是否继续？')) return;
+  const ai = S.ai || {}; const useAI = !!(ai.baseUrl && ai.apiKey && ai.model);
+  genBusy = true; renderGen();
+  for(const x of CK){
+    let text = null;
+    if(useAI){ try{ text = await callLLM(x.id); }catch(e){} }
+    if(!text) text = localDoc(x.id);
+    S.docs[x.id] = text; save();
+  }
+  genBusy = false; renderGen(); toast('18 份材料初稿已生成，请逐项核对完善');
+}
 /* ================= 启动 ================= */
 route();
 </script>
