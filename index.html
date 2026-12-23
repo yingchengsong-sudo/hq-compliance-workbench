@@ -275,8 +275,21 @@ table.rep td.st{white-space:nowrap;font-weight:700}
 .gi-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
 .gi-main b{font-size:12.8px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gi-main small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gi-tag{flex-shrink:0;font-size:11px;color:#8A97A8}
+.gi-tag{flex-shrink:0;font-size:11px;color:#1465A8}
 .gen-item.has .gi-tag{color:var(--ok);font-weight:700}
+.gen-item.self .gi-tag{color:#8A97A8}
+.gen-item.self{border-style:dashed;background:#FAFCFE}
+.gen-item.self.on{border-style:solid;border-color:#8FB0C8;background:#F3F8FC}
+.gen-sep{font-size:11.5px;font-weight:700;color:#5C7086;letter-spacing:.5px;padding:8px 4px 2px;border-bottom:1px solid #DCE6EF;margin-bottom:2px}
+.gen-sep:first-child{padding-top:0}
+.self-box{background:#F4F8FC;border-left:3px solid #2A8FA8;padding:12px 14px;border-radius:0 4px 4px 0;margin:6px 0 14px}
+.self-box b{display:block;color:#0B3A63;font-size:14.5px;margin-bottom:4px}
+.self-box p{margin:0;font-size:13px;color:#4A6078}
+.self-sec{margin:12px 0}
+.self-sec h4{margin:0 0 6px;font-size:14px;color:#0B3A63}
+.self-sec ul{margin:0;padding-left:20px}
+.self-sec li{font-size:13.5px;margin:5px 0;color:#2B3D52}
+.self-sec p{margin:0;font-size:13.5px;color:#37495E;line-height:1.75}
 .gen-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .gen-head h3{font-size:17px;color:var(--navy)}
 .gen-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -794,7 +807,7 @@ function ckCard(x){
         ${STATUS_ORDER.map(k=>`<button data-s="${k}" class="${s===k?'on':''}" onclick="setStatus('${x.id}','${k}')">${STATUS_LABEL[k]}</button>`).join('')}
       </div>
       <textarea class="note" rows="2" placeholder="${isReview()?'核查意见 / 问题记录':'佐证存放位置 / 责任人 / 备注'}" oninput="setNote('${x.id}',this.value)">${esc(r.n||'')}</textarea>
-      <button class="btn ghost sm" style="width:100%;justify-content:center" onclick="gotoGen('${x.id}')">AI 辅助生成材料${S.docs&&S.docs['${x.id}']?' · 已生成':''}</button>
+      <button class="btn ghost sm" style="width:100%;justify-content:center" onclick="gotoGen('${x.id}')">${typeof DOC_TPL!=='undefined'&&DOC_TPL['${x.id}']?'AI 辅助生成材料'+(S.docs&&S.docs['${x.id}']?' · 已生成':''):'查看准备要求'}</button>
     </div>
   </div>`;
 }
@@ -978,45 +991,60 @@ function closeModal(e, force){
 }
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.getElementById('modal').classList.remove('on'); });
 
-/* ================= 视图：智能材料（AI 辅助生成合规文书） ================= */
+/* ================= 视图：智能材料（AI 辅助起草 + 自行准备指引） ================= */
+/* 设计口径：AI 只生成企业自主编写的制度、报告、组织架构、花名册、资产清单等材料；
+   证照、合同、发票、照片、社保记录、银行流水、会计凭证等实际材料由企业自行准备，不代为生成。 */
 const DOC_TPL = {
-  c01: { title: "经营场所情况说明", fields: [["placeType", "场所取得方式", "自有 / 租赁"], ["placeAddr", "办公场所地址", "横琴粤澳深度合作区××路××号"], ["area", "建筑面积（㎡）", "如 500"], ["term", "租赁期限 / 产权证号", "如 2026.1.1—2028.12.31"], ["landlord", "出租方 / 产权人", "如 ××置业有限公司"]],
-    g: (v, p) => `${p.name}关于经营场所情况的说明\n\n横琴粤澳深度合作区税务局：\n\n${p.name}（统一社会信用代码：${p.code}）实际经营场所位于${v.placeAddr || p.addr}，场所属${v.placeType || "租赁"}取得，建筑面积约${v.area || "【填写面积】"}平方米，${v.term ? "相关期限/权证信息为：" + v.term + "。" : "租赁期限为【填写起止日期】。"}\n\n该场所由本公司实际占有并使用，设有办公区、会议室及前台等，主要用于开展${p.industry || "【填写主营业务】"}相关的生产经营活动，不存在转租、借用或仅作注册地址使用的情形。\n\n随附材料：1. 经营场所产权证明/不动产权证书复印件；2. 房屋租赁合同复印件；3. 出租方产权证明及主体资格证明；4. 近期水电及物业缴费凭证。\n\n本公司承诺以上情况真实、准确、完整，所附资料与原件一致。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c02: { title: "办公场所照片说明", fields: [["photoCount", "照片数量（张）", "不少于 5 张"], ["scene", "主要拍摄场景", "门头招牌、前台、会议室、工位区、设备区"]],
-    g: (v, p) => `${p.name}办公场所照片说明\n\n横琴粤澳深度合作区税务局：\n\n为佐证本公司经营场所真实存在并实际使用，现提供${p.name}位于${p.addr || "【填写经营地址】"}的办公场所照片共${v.photoCount || "【填写数量】"}张，拍摄内容包括：${v.scene || "公司门头招牌及 Logo 背景墙、前台、会议室、开放办公区、办公设备及现场办公场景"}。\n\n照片均为近期现场拍摄，能清晰反映公司招牌或标志、办公环境及员工办公状态。照片下方均注明拍摄时间、地点及拍摄人。\n\n随附：1. 办公场所照片${v.photoCount || "【填写数量】"}张；2. 照片位置示意说明。\n\n本公司承诺上述照片拍摄于本公司实际经营场所，内容真实。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c03: { title: "企业生产经营概况说明", fields: [["bizType", "企业类型", "有限责任公司 / 外商投资企业"], ["bizScope", "经营范围", "如 集成电路设计、软件开发"], ["mainBiz", "主营业务及产品", "如 芯片设计服务"], ["model", "业务运作模式", "自主研发、委托加工、直销"], ["bizPlace", "主要业务发生地", "横琴粤澳深度合作区"], ["clients", "主要客户及供应商", "如 境内集成电路设计企业"]],
-    g: (v, p) => `${p.name}生产经营概况说明\n\n横琴粤澳深度合作区税务局：\n\n一、企业基本情况\n${p.name}（统一社会信用代码：${p.code}）成立于【填写成立日期】，企业类型为${v.bizType || "有限责任公司"}，注册地址为${p.regaddr || "【填写注册地址】"}，实际经营地址为${p.addr || "【填写实际经营地址】"}，所属行业为${p.industry || "【填写行业】"}。\n\n二、经营范围与主营业务\n公司经营范围为：${v.bizScope || p.industry || "【填写经营范围】"}。主要业务及产品为：${v.mainBiz || "【填写主要产品/服务】"}。\n\n三、业务发生地\n公司生产经营决策、财务决策、人事决策等均在合作区作出，研发、销售、管理等核心业务活动及主要业务发生地为${v.bizPlace || "横琴粤澳深度合作区"}，主要客户及供应商为：${v.clients || "【填写主要客户、供应商】"}。\n\n四、业务运作模式\n${v.model || "公司自主开展产品研发、采购、销售及售后服务，签订并履行合同以本公司名义进行，收入、成本、费用均通过本公司账户核算。"}\n\n五、经营情况\n${p.year || "2026"}年度公司营业收入约【填写金额】万元，在职员工${p.staff || "【填写人数】"}人，均在合作区实际办公。\n\n本公司承诺上述说明内容真实、准确。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c04: { title: "公司章程 / 合伙协议情况说明", fields: [["version", "文件版本", "现行有效版本（××年×月）"], ["signDate", "签署日期", "如 2026年1月"], ["change", "是否经历变更", "未变更 / 已办理变更备案"]],
-    g: (v, p) => `${p.name}公司章程（或合伙协议）情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司现行有效的公司章程（或合伙协议）版本为${v.version || "现行有效版本"}，签署日期为${v.signDate || "【填写签署日期】"}，${v.change || "章程内容与市场主体登记信息一致，未发生变更。"}。\n\n章程中已明确公司名称、住所、经营范围、注册资本、股东（合伙人）及出资比例、组织架构、股东会（合伙人会议）与董事会的职权及议事规则、法定代表人产生办法、利润分配及解散清算等事项，符合《公司法》的有关规定。\n\n随附：1. 现行有效的公司章程（或合伙协议）复印件；2. 股东会/合伙人会议关于章程修改的决议（如有）；3. 主管部门备案材料（如有）。\n\n本公司承诺所提供章程为现行有效版本，内容真实。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c05: { title: "机构设置及高管履职情况说明", fields: [["org", "组织架构设置", "股东会、董事会、总经理、财务部、人事部、研发部、市场部"], ["execs", "高管名单及职务", "如 张三 董事长、李四 总经理、王五 财务负责人"], ["duty", "履职方式", "在合作区办公，负责经营决策、财务审批、人事任免"], ["meet", "会议频次", "每月/每周召开经营例会"]],
-    g: (v, p) => `${p.name}机构设置及高管履职情况说明\n\n横琴粤澳深度合作区税务局：\n\n一、机构设置\n公司按照现代企业制度设置组织架构，包括：${v.org || "股东会、董事会（或执行董事）、监事、总经理及财务、人事、研发、市场等职能部门"}，各部门职责清晰、权责分明。\n\n二、高管人员及职责\n公司高级管理人员主要包括：${v.execs || "【填写姓名、职务】"}。其中：\n1. 法定代表人/总经理负责主持公司全面经营管理工作，对生产经营决策、财务决策、人事决策作出审批；\n2. 财务负责人负责财务核算、资金支付审批、纳税申报及会计档案管理；\n3. 其他高管按分工负责研发、市场、人事等管理工作。\n\n三、履职情况\n上述高管人员${v.duty || "常驻合作区办公，实际履行经营管理职责"}，通过${v.meet || "定期召开经营例会、专题会议"}等形式研究决定公司重大事项，相关会议纪要及审批记录留存备查。\n\n随附：1. 组织架构图；2. 高管任职文件、身份证明及社保缴纳记录；3. 高管履职审批记录及会议纪要。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c06: { title: "全面管理和控制情况说明", fields: [["meeting", "会议决策机制", "股东会、董事会、经营例会"], ["finance", "财务管控方式", "统一核算、集中审批、合作区银行账户收付"], ["hr", "人事管控方式", "统一招聘、考核、薪酬发放及社保缴纳"], ["system", "制度文件", "财务管理制度、人事管理制度、行政管理制度等"]],
-    g: (v, p) => `${p.name}全面管理和控制情况说明\n\n横琴粤澳深度合作区税务局：\n\n公司对生产经营、财务、人事等事项实施全面管理和实质控制，具体情况如下：\n\n一、生产经营管理\n公司通过${v.meeting || "股东会、董事会及经营例会"}对经营计划、投资、重大合同等事项进行决策，形成会议纪要并归档；研发、采购、销售等环节由公司统一组织，以本公司名义对外签订合同。\n\n二、财务管理\n公司设置财务部门并配备专职财务人员，${v.finance || "实行统一会计核算和资金集中审批，基本存款账户及主要结算账户开立于合作区"}，资金收付、费用报销、预算执行均按制度审批。\n\n三、人事管理\n公司${v.hr || "统一负责人员招聘、劳动合同签订、考勤考核、工资发放及社会保险缴纳"}，不存在由关联方代为用工或发放工资的情形。\n\n四、制度建设\n公司已制定${v.system || "财务管理、人事管理、行政管理、印章管理、合同管理"}等内部管理制度，并在日常经营中执行。\n\n随附：会议纪要、制度文件、合同审批单、财务凭证、人事档案等资料。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c07: { title: "其他证明资料（水电物业等）说明", fields: [["items", "费用票据类型", "房租发票、水电费发票、物业费发票"], ["payer", "缴费主体", "本公司名称及银行账户"], ["note", "其他补充", "如 发票地址与办公地址一致"]],
-    g: (v, p) => `${p.name}经营场所费用票据情况说明\n\n横琴粤澳深度合作区税务局：\n\n为补充佐证本公司办公场所的实际使用情况，现提供公司经营场所发生的${v.items || "房屋租赁费、水电费、物业管理费"}等费用票据，缴费主体均为${v.payer || p.name}，票据所列地址与公司实际经营地址${p.addr || "【填写经营地址】"}一致。\n\n${v.note || "上述费用按实际发生月份由公司账户支付并取得合法票据，已计入公司成本费用核算。"}\n\n随附：1. 房租发票及付款凭证；2. 水电费发票及缴费记录；3. 物业管理费发票；4. 费用支付银行回单。\n\n本公司承诺所附票据真实、合法，与本公司经营场所直接相关。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c08: { title: "职工花名册", fields: [["count", "在职人数", "如 30"], ["dept", "部门构成", "如 研发 18 人、管理 6 人、财务 3 人、市场 3 人"], ["sample", "花名册字段", "姓名、性别、身份证号、岗位、入职日期、联系电话"]],
-    g: (v, p) => `${p.name}职工花名册\n\n横琴粤澳深度合作区税务局：\n\n截至${p.year || "2026"}年12月，本公司共在职员工${v.count || p.staff || "【填写人数】"}人，具体分布为：${v.dept || "【填写各部门人数】"}。\n\n职工花名册按以下字段逐人登记：序号、姓名、性别、身份证号码、部门、岗位、入职日期、劳动合同期限、联系电话、社保缴纳地。以下为花名册表样（请按实际人员逐行填写后打印盖章）：\n\n序号\t姓名\t性别\t身份证号\t部门\t岗位\t入职日期\t联系电话\n1\t×××\t×\t××××××\t××\t××\t××××-××-××\t×××\n2\t×××\t×\t××××××\t××\t××\t××××-××-××\t×××\n\n随附：花名册（加盖公章）及对应劳动合同、社保缴纳记录。\n\n本公司承诺花名册所列人员均为本公司实际用工人员，信息真实、准确。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c09: { title: "劳动合同签订情况说明", fields: [["contractRate", "劳动合同签订率", "100%"], ["count", "签订人数", "如 30"], ["items", "合同必备条款", "合同期限、工作地点、工作岗位、劳动报酬、社保"]],
-    g: (v, p) => `${p.name}劳动合同签订情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司依法与全体在职员工签订书面劳动合同，截至${p.year || "2026"}年12月共签订劳动合同${v.count || p.staff || "【填写人数】"}份，签订率为${v.contractRate || "100%"}。劳动合同均载明${v.items || "合同期限、工作地点（横琴粤澳深度合作区）、工作岗位、工作内容、劳动报酬、社会保险"}等必备条款。\n\n其中，拟享受合作区个人所得税优惠政策的员工，其劳动合同、实际工作地点及社保缴纳情况均已单独核对并留存备查。\n\n随附：1. 劳动合同清单；2. 劳动合同复印件（涉个税优惠人员逐份提供）；3. 劳动合同签收记录。\n\n本公司承诺所提供劳动合同真实有效，员工实际在合作区工作。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c10: { title: "劳务派遣用工情况说明", fields: [["hasDispatch", "是否存在劳务派遣", "是 / 否"], ["agency", "派遣公司名称", "如 ××人力资源服务有限公司"], ["dispatchCount", "派遣人数", "如 3"], ["post", "派遣岗位", "如 行政辅助、前台"]],
-    g: (v, p) => !/^否/.test(v.hasDispatch || "") ? `${p.name}劳务派遣用工情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司因业务需要，采用劳务派遣用工形式，派遣单位为${v.agency || "【填写劳务派遣公司名称】"}（劳务派遣经营许可证号：【填写】），派遣人数${v.dispatchCount || "【填写人数】"}人，主要从事${v.post || "【填写岗位】"}等辅助性岗位工作。\n\n本公司与派遣单位签订了《劳务派遣服务合同》，明确派遣岗位、人员数量、派遣期限、劳动报酬、社会保险费及管理费等事项；派遣人员工资、社保由派遣单位依法发放缴纳，相关费用由本公司通过对公账户结算并取得发票。\n\n随附：1. 劳务派遣服务合同（协议）；2. 劳务派遣单位资质证明；3. 派遣人员名单及费用结算凭证。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` : `${p.name}关于劳务派遣用工情况的说明\n\n横琴粤澳深度合作区税务局：\n\n本公司${p.year || "2026"}年度不存在劳务派遣用工情形，全体在职人员均由本公司直接招聘、签订劳动合同并依法缴纳社会保险。\n\n特此说明。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c11: { title: "单位职工参保花名册情况说明", fields: [["socialCount", "参保人数", "如 28"], ["place", "参保地", "横琴粤澳深度合作区"], ["months", "连续缴费月数", "如 连续缴费 6 个月以上"]],
-    g: (v, p) => `${p.name}职工参保情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司依法为在职员工参加社会保险，截至${p.year || "2026"}年12月，在${v.place || "横琴粤澳深度合作区"}参保缴费人数为${v.socialCount || p.social || "【填写人数】"}人，${v.months || "均按规定连续缴费"}。参保险种包括基本养老保险、基本医疗保险、失业保险、工伤保险和生育保险。\n\n职工参保花名册按以下字段登记（请按社保系统实际数据填写后打印盖章）：\n\n序号\t姓名\t身份证号\t参保险种\t参保起止时间\t缴费基数\t缴费地\n1\t×××\t××××××\t养老/医疗/失业/工伤/生育\t××××-××至××××-××\t×××\t横琴\n2\t×××\t××××××\t养老/医疗/失业/工伤/生育\t××××-××至××××-××\t×××\t横琴\n\n随附：社会保险参保花名册（社保经办机构盖章或系统导出）。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c12: { title: "社保缴费申报情况说明", fields: [["count", "缴费人数", "如 28"], ["base", "缴费基数", "按实际工资申报"], ["amount", "年度缴费金额（万元）", "如 35"]],
-    g: (v, p) => `${p.name}社会保险费缴纳情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司依照社会保险法律法规，按月为在职员工申报并缴纳社会保险费。${p.year || "2026"}年度月均缴费人数${v.count || p.social || "【填写人数】"}人，缴费基数${v.base || "按职工本人上年度月平均工资据实申报"}，全年缴纳社会保险费约${v.amount || "【填写金额】"}万元，无欠缴、少缴情形。\n\n随附：1. 社会保险费缴费汇总申报表；2. 社会保险费缴费凭证/完税证明；3. 社保缴费明细清单。\n\n本公司承诺上述申报缴费情况真实，所附资料与社保、税务系统记录一致。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c13: { title: "其他辅助证明资料说明", fields: [["items", "可提供材料类型", "考勤记录、工资发放凭证、工作证、门禁记录"], ["payday", "工资发放日", "如 每月15日"], ["payway", "发放方式", "银行代发，付款账户为合作区开户的基本户"]],
-    g: (v, p) => `${p.name}人员实际工作辅助证明材料说明\n\n横琴粤澳深度合作区税务局：\n\n为佐证本公司员工实际在合作区工作，现提供以下辅助材料：${v.items || "考勤记录、工资发放凭证、工作证、门禁记录、工作痕迹资料"}等。\n\n公司员工工资${v.payday || "于每月【填写日期】"}通过${v.payway || "银行代发方式"}发放，付款账户为本公司在合作区开立的银行账户；员工日常考勤、门禁、工作审批均在公司办公场所及内部系统完成。\n\n随附：1. 考勤记录汇总表；2. 工资表及银行代发回单；3. 员工工作证/门禁办理记录；4. 代表性工作痕迹（邮件、系统审批、项目文档等）。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c14: { title: "企业银行账户开立情况说明", fields: [["bank", "开户银行", "如 中国银行横琴粤澳深度合作区分行"], ["acct", "基本存款账户账号", "如 7×××××××××××"], ["general", "一般存款账户", "如 无 / 开户行及账号"], ["use", "账户用途", "日常结算、工资代发、税费缴纳"]],
-    g: (v, p) => `${p.name}银行账户开立情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司在${v.bank || "【填写开户银行】"}开立基本存款账户，账号为${v.acct || "【填写账号】"}；一般存款账户情况：${v.general || "【填写账户信息或填写“无”】"}。上述账户均以本公司名义开立并实际使用，主要用于${v.use || "日常经营收付、工资发放、税费缴纳及社保缴费"}。\n\n公司基本存款账户及进行主营业务结算的银行账户均开立在横琴粤澳深度合作区，账户开立银行及开户资料附后。\n\n随附：1. 开户许可证或基本存款账户信息表；2. 银行开户申请书及账户管理协议；3. 已开立银行结算账户清单；4. 近一年银行流水（对账单）。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c15: { title: "会计档案管理情况说明", fields: [["store", "档案存放地点", "如 公司办公场所财务档案室"], ["system", "核算方式", "财务软件核算，科目设置完整"], ["books", "账簿资料", "总账、明细账、日记账、财务报表"], ["staff", "财务人员", "财务负责人 1 名、会计 1 名、出纳 1 名"]],
-    g: (v, p) => `${p.name}会计档案管理情况说明\n\n横琴粤澳深度合作区税务局：\n\n本公司依法设置会计账簿，采用${v.system || "财务软件"}进行会计核算，会计凭证、会计账簿、财务会计报告及其他会计资料均完整保存于${v.store || "公司办公场所"}，会计档案存放地在横琴粤澳深度合作区内。\n\n公司配备${v.staff || "专职财务人员"}，建立会计档案管理制度，会计凭证按月装订成册，账簿包括${v.books || "总账、明细账、现金日记账、银行存款日记账及财务报表"}，会计档案可供随时查阅。\n\n随附：1. 会计凭证（部分月份抽样）；2. 总账、明细账、日记账及财务报表；3. 会计档案存放场所照片及清单；4. 公司财务制度及财务人员任职资料。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c16: { title: "财务资料及纳税情况说明", fields: [["revenue", "年度营业收入（万元）", "如 2000"], ["tax", "年度纳税总额（万元）", "如 150"], ["audit", "是否审计", "已出具年度审计报告 / 未审计"], ["filing", "纳税信用等级", "如 A 级"]],
-    g: (v, p) => `${p.name}财务核算及纳税情况说明\n\n横琴粤澳深度合作区税务局：\n\n${p.year || "2026"}年度，本公司实现营业收入约${v.revenue || "【填写金额】"}万元，缴纳各项税费约${v.tax || "【填写金额】"}万元，纳税信用等级为${v.filing || "【填写等级】"}。\n\n公司财务核算在合作区完成，账务资料、资金往来均在合作区本地核算与结算；${v.audit || "年度财务报表已按规定编制"}。公司纳税申报资料、完税凭证与财务账簿、银行对账单相互一致，形成完整证据链。\n\n随附：1. 近一年银行对账单；2. 增值税及企业所得税纳税申报表；3. 完税证明；4. 年度财务报表或审计报告。\n\n本公司承诺所提供财务及纳税资料真实、完整。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c17: { title: "固定资产清单及说明", fields: [["total", "固定资产原值合计（万元）", "如 120"], ["types", "资产类别", "房屋建筑物、机器设备、运输工具、电子设备、办公家具"], ["place", "资产存放地点", "公司办公场所"]],
-    g: (v, p) => `${p.name}固定资产清单\n\n横琴粤澳深度合作区税务局：\n\n截至${p.year || "2026"}年12月31日，本公司固定资产原值合计${v.total || "【填写金额】"}万元，主要包括${v.types || "电子设备、办公设备、机器设备、运输工具"}等，均存放或使用于${v.place || "本公司经营场所"}，与生产经营活动相匹配。具体清单如下（请按实际情况逐项填写）：\n\n序号\t资产名称\t规格型号\t数量\t购置时间\t原值（元）\t已提折旧（元）\t净值（元）\t使用部门\t存放地点\n1\t×××\t×××\t×\t××××-××\t×××\t×××\t×××\t××\t公司办公场所\n2\t×××\t×××\t×\t××××-××\t×××\t×××\t×××\t××\t公司办公场所\n\n随附：1. 固定资产清单（加盖公章）；2. 主要资产购置发票及入账凭证；3. 固定资产卡片及盘点表。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
-  c18: { title: "无形资产清单及说明", fields: [["total", "无形资产原值合计（万元）", "如 50"], ["types", "资产类别", "专利权、商标权、著作权、土地使用权、非专利技术、商誉"], ["cert", "权属证明情况", "已取得专利证书/商标注册证，权属登记在本公司名下"]],
-    g: (v, p) => `${p.name}无形资产清单\n\n横琴粤澳深度合作区税务局：\n\n截至${p.year || "2026"}年12月31日，本公司无形资产原值合计${v.total || "【填写金额】"}万元，涉及${v.types || "专利权、商标权、著作权、非专利技术"}等。相关无形资产${v.cert || "权属清晰，登记在本公司名下，由本公司实际使用并管理"}。具体清单如下（请按实际情况逐项填写）：\n\n序号\t资产名称\t类别\t取得方式\t取得时间\t原值（元）\t摊销年限\t账面净值（元）\t权利证书编号\n1\t×××\t专利权\t自主研发\t××××-××\t×××\t×年\t×××\t专利号×××\n2\t×××\t商标权\t注册取得\t××××-××\t×××\t×年\t×××\t注册号×××\n\n随附：1. 无形资产清单（加盖公章）；2. 专利权/商标权/著作权等权属证书；3. 研发立项、注册申请及摊销入账凭证。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` }
+  c03: { title: "生产经营概况报告", fields: [["bizType", "企业类型", "有限责任公司 / 外商投资企业"], ["bizScope", "经营范围", "如 集成电路设计、软件开发"], ["mainBiz", "主营业务及产品", "如 芯片设计服务"], ["model", "业务运作模式", "自主研发、委托加工、直销"], ["bizPlace", "主要业务发生地", "横琴粤澳深度合作区"], ["clients", "主要客户及供应商", "如 境内集成电路设计企业"]],
+    g: (v, p) => `${p.name}生产经营概况报告\n\n一、企业基本情况\n${p.name}（统一社会信用代码：${p.code}）企业类型为${v.bizType || "有限责任公司"}，注册地址为${p.regaddr || "【填写注册地址】"}，实际经营地址为${p.addr || "【填写实际经营地址】"}，所属行业为${p.industry || "【填写行业】"}，在职员工${p.staff || "【填写人数】"}人。\n\n二、经营范围与主营业务\n经营范围：${v.bizScope || p.industry || "【填写经营范围】"}。\n主要业务及产品：${v.mainBiz || "【填写主要产品/服务】"}。\n\n三、生产经营场所与设施\n公司实际经营场所位于${p.addr || "【填写实际经营地址】"}，设有办公区、会议室、财务档案存放区等，配备与${p.industry || "主营业务"}相适应的办公及研发设备，场所由本公司实际占有使用。\n\n四、业务运作模式\n${v.model || "公司自主开展产品研发、采购、销售及售后服务，以本公司名义对外签订并履行合同，收入、成本、费用均通过本公司账户核算。"}\n\n五、业务发生地与经营管理\n公司生产经营决策、财务决策、人事决策均在合作区作出，研发、销售、管理等核心业务活动及主要业务发生地为${v.bizPlace || "横琴粤澳深度合作区"}。主要客户及供应商包括：${v.clients || "【填写主要客户、供应商】"}。\n\n六、经营情况\n${p.year || "2026"}年度公司实现营业收入约【填写金额】万元，纳税总额约【填写金额】万元，经营情况与人员配置、场所规模相匹配。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c05: { title: "机构设置与高管履职材料", fields: [["org", "内设部门", "综合管理部、财务部、研发部、市场部"], ["execs", "高管名单", "如 张三 执行董事；李四 经理；王五 财务负责人"], ["duty", "履职方式", "在合作区办公，负责经营决策、财务审批、人事任免"], ["meet", "会议机制", "每月召开经营例会，重大事项召开股东会/董事会"]],
+    g: (v, p) => {
+      const depts = (v.org || "综合管理部、财务部、研发部、市场部").split(/[、,，;；]/).map(s=>s.trim()).filter(Boolean);
+      const dutyOf = n => /财务|会计/.test(n) ? "会计核算、资金收付与审批、纳税申报、会计档案管理" : /人事|人力|行政|综合/.test(n) ? "招聘录用、劳动合同、考勤考核、社保缴纳、印章证照及行政后勤管理" : /研发|技术|设计/.test(n) ? "产品研发、技术管理、研发项目立项与成果归档" : /市场|销售|商务/.test(n) ? "市场开拓、客户与合同管理、销售回款" : /采购|供应/.test(n) ? "供应商管理、采购执行、物资验收" : "本部门职责范围内的日常管理工作";
+      const execLines = (v.execs || "【填写姓名、职务】").split(/[；;\n]/).map(s=>s.trim()).filter(Boolean);
+      const tree = ["股东会", "  │", "董事会（或执行董事）", "  │", "经理（总经理）", ...depts.map((d,i)=>`  ${i===depts.length-1?'└─':'├─'} ${d}`)].join("\n");
+      const deptRows = depts.map((d,i)=>`${i+1} | ${d} | ${dutyOf(d)} | 【填写负责人】`).join("\n");
+      const execRows = execLines.map(e=>{ const m=e.split(/\s+/); return ` | ${m[1]||m[0]||'【职务】'} | ${m[0]||'【姓名】'} | 【填写分工】 | 【任职文件名称】`; }).join("\n");
+      return `${p.name}机构设置与高管履职材料\n\n一、组织架构图\n\n${tree}\n\n二、部门职责一览表\n\n序号 | 部门名称 | 主要职责 | 负责人\n${deptRows}\n\n三、高级管理人员名单及分工\n\n姓名 | 职务 | 主要职责 | 任职文件\n${execRows}\n\n四、任职文件（模板，请按实际任免情况修改后签发）\n\n${p.name}关于聘任高级管理人员的决定\n\n经公司${v.meet ? "股东会（董事会）" : "股东会（董事会）"}研究决定：聘任【姓名】为公司经理，全面负责公司生产经营管理工作；聘任【姓名】为公司财务负责人，负责财务核算、资金审批及纳税申报工作。以上人员常驻${p.addr || "横琴粤澳深度合作区"}办公，任期自【年　月　日】起。\n\n${p.name}（盖章）\n${p.year || "2026"}年　　月　　日\n\n五、高管履职记录表\n\n日期 | 会议或审批事项 | 参加/审批人 | 主要内容及决定 | 留痕材料\n |  |  |  | 会议纪要 / 审批单\n |  |  |  | 会议纪要 / 审批单\n |  |  |  | 会议纪要 / 审批单\n\n说明：上述高管人员${v.duty || "常驻合作区办公，实际履行经营管理职责"}；会议机制为：${v.meet || "定期召开经营例会"}，会议纪要及审批记录由公司留存备查。\n\n${p.name}\n${p.year || "2026"}年　　月　　日`;
+    } },
+  c06: { title: "内部管理制度汇编", fields: [["finance", "资金审批权限", "如 单笔 5 万元以下由总经理审批，5 万元以上由股东会审批"], ["hr", "考勤与薪酬", "如 每月 15 日前发放上月工资，按实际出勤计发"], ["seal", "印章保管", "公章由综合管理部专人保管，财务专用章由财务负责人保管"], ["meet", "会议机制", "每月召开一次经营例会，每季度召开一次股东会"]],
+    g: (v, p) => `${p.name}内部管理制度汇编\n\n目　录\n第一章　财务管理制度\n第二章　人事管理制度\n第三章　行政管理制度\n第四章　印章与合同管理制度\n第五章　附则\n\n第一章　财务管理制度\n第一条　为规范公司财务行为，加强财务管理和会计核算，依据《中华人民共和国会计法》《企业会计准则》等规定，结合本公司实际，制定本制度。\n第二条　公司设置财务部，配备财务负责人、会计和出纳，实行会计核算与资金支付岗位分离。公司统一使用财务软件核算，设置总账、明细账、现金日记账、银行存款日记账。\n第三条　公司基本存款账户及主营业务结算账户开立在横琴粤澳深度合作区，账户收付以公司名义办理，严禁使用个人账户收付公司款项。\n第四条　资金支付实行审批制：${v.finance || "单笔 5 万元以下由总经理审批，5 万元以上由股东会审批"}。所有付款须附合同、发票、审批单及银行回单。\n第五条　费用报销须取得合法有效票据，报销人填写报销单，经部门负责人、财务负责人审核后按权限审批，出纳付款并登记入账。\n第六条　公司按月编制财务报表，按季、按年开展经营分析，年度财务预算经股东会审议后执行。\n第七条　会计凭证、账簿、报表及其他会计资料按月装订成册，存放于公司办公场所财务档案室，由会计档案管理人员保管，查阅须登记。\n\n第二章　人事管理制度\n第一条　公司用工遵循公开招聘、平等自愿的原则，由综合管理部统一负责招聘、录用和入职办理。\n第二条　公司与员工自用工之日起一个月内签订书面劳动合同，合同载明工作地点（横琴粤澳深度合作区）、岗位、劳动报酬、社会保险等条款，劳动合同由人事专员统一归档保管。\n第三条　员工须遵守考勤制度，${v.hr || "每月 15 日前发放上月工资，按实际出勤计发"}。请假须履行书面审批手续。\n第四条　公司统一为在职员工在横琴粤澳深度合作区办理社会保险参保登记，按月申报缴费。\n第五条　员工考核分为试用期考核、年度考核，考核结果作为调岗、晋升和绩效发放的依据；奖惩情况记入员工档案。\n第六条　员工离职须提前三十日（试用期内提前三日）书面提出，办理工作交接、物品归还后，由人事部门出具离职证明并办理社保减员。\n\n第三章　行政管理制度\n第一条　公司办公场所实行门禁管理，员工上下班打卡，来访人员登记。\n第二条　办公设备、固定资产由综合管理部登记建卡，定期盘点，做到账实相符；资产领用、调拨、报废须办理审批手续。\n第三条　公司公文、合同、制度等文件分类归档，涉及合作区财税优惠备查资料的单独立卷保存。\n第四条　会议管理：${v.meet || "每月召开一次经营例会，每季度召开一次股东会"}。会议须形成会议纪要，参会人员签到，纪要经审批后归档。\n第五条　公司对外发生业务，应当以本公司名义签订合同并使用公司账户结算，不得由关联方代为签订或收付。\n\n第四章　印章与合同管理制度\n第一条　公司印章包括公章、财务专用章、合同专用章、法定代表人名章。${v.seal || "公章由综合管理部专人保管，财务专用章由财务负责人保管"}，印章保管人与审批人分离。\n第二条　用印须填写用印审批单，经部门负责人审核、总经理批准后，在用人监督下盖章，并登记用印台账。禁止在空白纸张上加盖印章。\n第三条　合同签订实行会签制度：业务部门起草，财务部门审核价款与结算条款，总经理（或按权限的股东会）审批后加盖合同专用章。\n第四条　合同份数至少一式两份，原件由综合管理部统一编号存档，财务部门留存复印件作为收付款依据。\n\n第五章　附则\n第一条　本制度经股东会（董事会）审议通过之日起执行，由公司综合管理部负责解释和修订。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+  c08: { title: "职工花名册", fields: [["count", "在职人数", "如 30"], ["dept", "部门构成", "如 研发 18 人、管理 6 人、财务 3 人、市场 3 人"], ["asof", "统计截止日期", "如 2026年12月31日"]],
+    g: (v, p) => {
+      const n = Math.max(1, Math.min(60, parseInt(v.count || p.staff, 10) || 10));
+      const rows = Array.from({length:n}, (_,i)=>`${i+1} |  |  |  |  |  |  |  |  | `).join("\n");
+      return `${p.name}职工花名册\n\n统计截止日期：${v.asof || ((p.year || "2026") + "年12月31日")}　　在职人数：${n} 人\n部门构成：${v.dept || "【填写各部门人数】"}\n\n序号 | 姓名 | 性别 | 身份证号 | 部门 | 岗位 | 入职日期 | 劳动合同期限 | 联系电话 | 社保缴纳地\n${rows}\n合计 | ${n} 人 |  |  |  |  |  |  |  | \n\n填表说明：1. 本表涵盖公司所有在职人员，一人一行，不得遗漏；2. 身份证号、劳动合同期限、社保缴纳地须与劳动合同和社保参保记录一致；3. 本表由人事部门填写，法定代表人或负责人签字并加盖公章后报送。\n\n填报人：　　　　　负责人：　　　　　（企业盖章）\n${p.name}\n${p.year || "2026"}年　　月　　日`;
+    } },
+  c17: { title: "固定资产清单", fields: [["total", "固定资产原值合计（万元）", "如 120"], ["place", "主要存放地点", "公司办公场所"], ["rows", "清单行数", "如 12"]],
+    g: (v, p) => {
+      const n = Math.max(1, Math.min(60, parseInt(v.rows || "12", 10) || 12));
+      const rows = Array.from({length:n}, (_,i)=>`${i+1} |  |  |  |  |  |  |  |  | `).join("\n");
+      return `${p.name}固定资产清单\n\n截至时间：${p.year || "2026"}年12月31日　　固定资产原值合计：${v.total || "【填写金额】"} 万元　　主要存放地点：${v.place || "公司办公场所"}\n\n序号 | 资产名称 | 规格型号 | 数量 | 购置时间 | 原值（元） | 累计折旧（元） | 净值（元） | 使用部门 | 存放地点\n${rows}\n合计 |  |  |  |  |  |  |  |  | \n\n填表说明：1. 本表涵盖房屋建筑物、机器设备、运输工具、电子设备、办公家具等全部固定资产，账实相符；2. 资产存放地点应与公司实际经营地址一致，设备须与生产经营活动相匹配；3. 购置发票、入账凭证、固定资产卡片另行附后。\n\n制表人：　　　　　财务负责人：　　　　　（企业盖章）\n${p.name}\n${p.year || "2026"}年　　月　　日`;
+    } },
+  c18: { title: "无形资产清单", fields: [["total", "无形资产原值合计（万元）", "如 50"], ["types", "资产类别", "专利权、商标权、著作权、非专利技术"], ["rows", "清单行数", "如 8"]],
+    g: (v, p) => {
+      const n = Math.max(1, Math.min(60, parseInt(v.rows || "8", 10) || 8));
+      const rows = Array.from({length:n}, (_,i)=>`${i+1} |  |  |  |  |  |  |  |  | `).join("\n");
+      return `${p.name}无形资产清单\n\n截至时间：${p.year || "2026"}年12月31日　　无形资产原值合计：${v.total || "【填写金额】"} 万元　　资产类别：${v.types || "专利权、商标权、著作权、非专利技术"}\n\n序号 | 资产名称 | 资产类别 | 取得方式 | 取得时间 | 原值（元） | 摊销年限 | 累计摊销（元） | 账面净值（元） | 权利证书编号\n${rows}\n合计 |  |  |  |  |  |  |  |  | \n\n填表说明：1. 逐项填列专利权、商标权、著作权、土地使用权、非专利技术、商誉等无形资产；2. 权利证书编号须与专利证书、商标注册证等权属证明一致，权属登记在本公司名下；3. 研发立项文件、权属证书、摊销入账凭证另行附后。\n\n制表人：　　　　　财务负责人：　　　　　（企业盖章）\n${p.name}\n${p.year || "2026"}年　　月　　日`;
+    } }
 };
+
+/* 需企业自行准备的实际材料指引（不生成内容，只列明应准备什么、去哪里取） */
+const SELF_GUIDE = {
+  c01: { need: ["不动产权证书（房产证）复印件（场所自有）", "房屋租赁合同复印件（场所租赁）", "出租方不动产权证明及主体资格证明", "近期水电或物业缴费凭证（辅助）"], from: "企业行政/法务、出租方", tip: "地址须与营业执照住所或实际经营地址一致，租赁合同须在有效期内并加盖公章；仅有合同无产权证明常被要求补正。" },
+  c02: { need: ["公司门头招牌或 Logo 背景墙照片", "前台、接待区照片", "会议室照片", "开放办公区及工位照片", "办公设备或研发设备区照片（合计不少于 5 张）"], from: "企业现场拍摄", tip: "照片须近期实拍，画面清晰，建议注明拍摄时间、地点、拍摄人；避免使用旧照片或与办公场所无关的网图。" },
+  c04: { need: ["现行有效的公司章程或合伙协议复印件", "历次章程修改决议及工商备案材料（如有）"], from: "工商登记档案 / 企业法务", tip: "须为与市场主体登记信息一致的现行有效版本，加盖企业公章；不要提交已失效的旧版章程。" },
+  c07: { need: ["房屋租赁费发票及付款回单", "水费、电费发票及缴费记录", "物业管理费发票及付款凭证"], from: "企业财务、物业公司、电子税务局", tip: "发票抬头须为本企业、地址与办公地址一致，付款主体与发票抬头一致。" },
+  c09: { need: ["享受个人所得税 15% 政策员工的劳动合同（逐份）", "其他在职员工任意 5 份劳动合同", "劳动合同签收登记表"], from: "企业人事", tip: "合同工作地点应为本公司实际经营地（合作区），岗位、薪酬、社保条款完整，双方签字盖章。" },
+  c10: { need: ["劳务派遣服务合同或协议", "劳务派遣公司经营许可证复印件", "派遣人员名单及费用结算凭证、发票"], from: "企业人事、劳务派遣公司", tip: "若不存在劳务派遣用工，本项可标注“不适用”，无需提交合同。" },
+  c11: { need: ["单位职工参保花名册（社保系统导出或经办机构盖章）", "参保险种、参保起止时间、缴费基数等完整信息"], from: "社保经办系统 / 企业人事", tip: "花名册须从社保系统实际数据导出，与职工花名册、劳动合同人员一致，不得手工编造。" },
+  c12: { need: ["社会保险费缴费汇总申报表", "社会保险费缴费凭证或完税证明", "社保缴费明细清单"], from: "电子税务局 / 社保费管理客户端", tip: "申报表须为税务或社保系统出具的原件或打印件，缴费期限须覆盖评估年度。" },
+  c13: { need: ["员工考勤记录汇总表", "工资表及银行代发回单", "工作证、门禁办理记录", "代表性工作痕迹（审批单、项目文档等）"], from: "企业人事、财务、开户银行", tip: "工资须由合作区开立的本企业账户代发，付款账户名称与本公司一致。" },
+  c14: { need: ["开户许可证或基本存款账户信息表", "已开立银行结算账户清单", "近一年银行流水（对账单）"], from: "开户银行 / 企业财务", tip: "基本存款账户及主营业务结算账户须开立在合作区，账户名称与公司名称一致。" },
+  c15: { need: ["总账、明细账、现金及银行存款日记账", "会计凭证（按月装订，可提供拍照打印件）", "财务会计报告及最末级科目余额明细表", "公司印章（备查）"], from: "企业财务 / 代理记账机构", tip: "账簿、凭证须在合作区办公场所保存，核算软件账套数据可现场演示备查。" },
+  c16: { need: ["银行对账单（近一年）", "增值税及企业所得税纳税申报表", "完税证明", "年度财务报表或审计报告（如有）"], from: "开户银行、电子税务局、企业财务", tip: "申报表、完税凭证须与账簿、银行对账单数据相互印证，形成完整财务证据链。" }
+};
+const GEN_IDS = Object.keys(DOC_TPL);
 
 function genVars(){ if(!S.vars) S.vars = {}; return S.vars; }
 function genProfile(){
@@ -1032,15 +1060,23 @@ function openDoc(id){ genCur = id; renderGen(); const el = document.getElementBy
 function renderGen(){
   const prof = genProfile();
   const docs = S.docs || (S.docs = {});
-  const made = CK.filter(x=>docs[x.id]).length;
-  const preset = sessionStorage.getItem('gen_open'); if(preset){ sessionStorage.removeItem('gen_open'); if(DOC_TPL[preset]) genCur = preset; }
-  if(!genCur || !DOC_TPL[genCur]) genCur = genCur || 'c03';
-  const items = CK.map(x=>{
+  const made = GEN_IDS.filter(id=>docs[id]).length;
+  const preset = sessionStorage.getItem('gen_open'); if(preset){ sessionStorage.removeItem('gen_open'); if(DOC_TPL[preset]||SELF_GUIDE[preset]) genCur = preset; }
+  if(!genCur || (!DOC_TPL[genCur] && !SELF_GUIDE[genCur])) genCur = 'c03';
+  const genItems = CK.filter(x=>DOC_TPL[x.id]).map(x=>{
     const d = DIMS[x.dim], has = !!docs[x.id];
     return `<div class="gen-item ${genCur===x.id?'on':''} ${has?'has':''}" onclick="openDoc('${x.id}')">
       <span class="gi-no" style="background:${d.color}14;color:${d.color}">${x.no}</span>
-      <span class="gi-main"><b>${esc(x.title)}</b><small>${esc(DOC_TPL[x.id]?DOC_TPL[x.id].title:'')}</small></span>
-      <span class="gi-tag">${has?'已生成':'待生成'}</span>
+      <span class="gi-main"><b>${esc(x.title)}</b><small>${esc(DOC_TPL[x.id].title)}</small></span>
+      <span class="gi-tag">${has?'已生成':'可生成'}</span>
+    </div>`;
+  }).join('');
+  const selfItems = CK.filter(x=>SELF_GUIDE[x.id]).map(x=>{
+    const d = DIMS[x.dim];
+    return `<div class="gen-item self ${genCur===x.id?'on':''}" onclick="openDoc('${x.id}')">
+      <span class="gi-no" style="background:${d.color}14;color:${d.color}">${x.no}</span>
+      <span class="gi-main"><b>${esc(x.title)}</b><small>企业自行准备</small></span>
+      <span class="gi-tag self">自行准备</span>
     </div>`;
   }).join('');
 
@@ -1059,14 +1095,14 @@ function renderGen(){
         <div><div class="kicker">对应清单 ${ck?ck.no:''} · ${ck?esc(ck.title):''}</div><h3 style="margin:4px 0 2px">${esc(tpl.title)}</h3>
         <p class="muted" style="margin:0;font-size:12.8px">${ck?esc(ck.text):''}</p></div>
         <div class="gen-actions">
-          <button class="btn primary" onclick="generateDoc('${genCur}',false)" ${genBusy?'disabled':''}>${genBusy?'生成中…':'AI 生成初稿'}</button>
+          <button class="btn primary" onclick="generateDoc('${genCur}',false)" ${genBusy?'disabled':''}>${genBusy?'生成中…':'生成材料初稿'}</button>
           <button class="btn ghost" onclick="generateDoc('${genCur}',true)" ${genBusy?'disabled':''}>按大模型润色</button>
         </div>
       </div>
       <div class="gen-form">${fields}</div>
       <div class="gen-outwrap">
-        <div class="gen-outbar"><span>生成结果（可直接修改，自动保存到本机）</span><span class="muted" id="genCount">${text?text.length:0} 字</span></div>
-        <textarea id="genText" class="gen-text" placeholder="填写上方信息后点击“AI 生成初稿”，将按合规口径生成正式文书草稿；也可直接把已有材料粘贴到这里保存。" oninput="onDocInput(this.value)">${esc(text)}</textarea>
+        <div class="gen-outbar"><span>材料正文（可直接修改，自动保存到本机；表格行可在 Word 中继续增删）</span><span class="muted" id="genCount">${text?text.length:0} 字</span></div>
+        <textarea id="genText" class="gen-text" placeholder="填写上方信息后点击“生成材料初稿”，将直接生成可打印、可导出的材料正文；也可把已有材料粘贴到这里修改保存。" oninput="onDocInput(this.value)">${esc(text)}</textarea>
       </div>
       <div class="gen-foot">
         <button class="btn primary" onclick="downloadDoc()">下载 Word (.doc)</button>
@@ -1074,16 +1110,36 @@ function renderGen(){
         <button class="btn ghost" onclick="markDoneFromDoc('${genCur}')">✓ 标记为已达成</button>
         <button class="btn ghost" onclick="clearDoc('${genCur}')">清空</button>
       </div>
-      <div class="refs" style="margin-top:10px">生成结果仅为材料草稿，请企业按实际情况核对补充后使用；涉及金额、人数、日期等空项需据实填写。</div>
+      <div class="refs" style="margin-top:10px">生成结果为企业自主编写材料的初稿，请按实际人数、金额、日期据实填写核对后，打印盖章使用；表格类材料导出 Word 后为可编辑表格。</div>
+    </div>`;
+  } else if(SELF_GUIDE[genCur]){
+    const g = SELF_GUIDE[genCur];
+    const ck = CK.find(x=>x.id===genCur);
+    editor = `<div class="card pad" id="gen-editor">
+      <div class="gen-head">
+        <div><div class="kicker">对应清单 ${ck?ck.no:''} · ${ck?esc(ck.title):''}</div><h3 style="margin:4px 0 2px">${ck?esc(ck.title):'自行准备材料'}</h3>
+        <p class="muted" style="margin:0;font-size:12.8px">${ck?esc(ck.text):''}</p></div>
+      </div>
+      <div class="self-box">
+        <b>本项需企业自行准备实际材料，系统不代为生成</b>
+        <p>以下为应提交的原始材料清单与取得渠道，请按清单收集、核对后归入佐证资料册。</p>
+      </div>
+      <div class="self-sec"><h4>需准备的材料</h4><ul>${g.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="self-sec"><h4>取得渠道</h4><p>${esc(g.from)}</p></div>
+      <div class="self-sec"><h4>整理提示</h4><p>${esc(g.tip)}</p></div>
+      <div class="gen-foot">
+        <button class="btn primary" onclick="goCk('${genCur}')">前往资料清单核对勾选</button>
+        <button class="btn ghost" onclick="markDoneFromDoc('${genCur}')">✓ 材料已备齐，标记为已达成</button>
+      </div>
     </div>`;
   }
 
   let html = `
-  <div class="sec-title" style="margin-top:4px"><h2>智能材料 · AI 辅助生成</h2><small>按 18 项清单逐项生成合规文书草稿，支持编辑与导出 Word</small></div>
+  <div class="sec-title" style="margin-top:4px"><h2>智能材料 · AI 辅助起草</h2><small>6 项可由 AI 起草材料 + 12 项企业自行准备材料</small></div>
   <div class="card pad" style="padding:14px 18px;margin-bottom:14px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <div style="font-size:13.2px;color:#3D5068"><b style="color:var(--blue)">工作方式：</b>填写企业档案与关键信息，一键生成对应文书初稿；也可在「模型设置」接入兼容 OpenAI 接口的大模型进行润色（不配置也可离线使用内置模板引擎）。已生成 <b>${made}/18</b> 份。</div>
-      <div style="display:flex;gap:8px"><button class="btn ghost sm" onclick="toggleAiPanel()">模型设置</button><button class="btn ghost sm" onclick="generateAll()">一键生成全部</button></div>
+      <div style="font-size:13.2px;color:#3D5068;max-width:860px"><b style="color:var(--blue)">分工说明：</b>AI 只辅助起草企业自主编写的制度、报告、组织架构、花名册、资产清单等材料；证照、合同、发票、照片、社保记录、银行流水、会计档案等应以实际原始材料提交，由企业自行准备并提供。已起草 <b>${made}/${GEN_IDS.length}</b> 份。</div>
+      <div style="display:flex;gap:8px"><button class="btn ghost sm" onclick="toggleAiPanel()">模型设置</button><button class="btn ghost sm" onclick="generateAll()">一键起草可生成材料</button></div>
     </div>
     <div id="aiPanel" style="display:none;margin-top:12px;border-top:1px dashed var(--line2);padding-top:12px">
       <div class="gen-form">
@@ -1095,25 +1151,58 @@ function renderGen(){
     </div>
   </div>
   <div class="gen-layout">
-    <div class="gen-list">${items}</div>
+    <div class="gen-list">
+      <div class="gen-sep">AI 可辅助生成 · ${GEN_IDS.length} 项</div>
+      ${genItems}
+      <div class="gen-sep">企业自行准备 · ${Object.keys(SELF_GUIDE).length} 项</div>
+      ${selfItems}
+    </div>
     <div class="gen-right">${editor}</div>
   </div>
-  <div class="footer">智能材料模块：依据清单条目与政策口径自动生成文书草稿，供企业参考。</div>`;
+  <div class="footer">智能材料模块：AI 仅起草企业自主编写的文字与台账类材料，实际凭证由企业据实提供；所有内容仅供辅导参考。</div>`;
   document.getElementById('v-gen').innerHTML = html;
   const ta = document.getElementById('genText');
   if(ta){ ta.style.height = Math.max(360, Math.min(680, ta.scrollHeight + 4)) + 'px'; }
 }
+function goCk(id){ if(id) ui.ckDim='all'; location.hash='#/checklist'; }
 
 function saveGenVar(k, v){ const g = genVars(); g[genCur] = g[genCur] || {}; g[genCur][k] = v; save(); }
 function onDocInput(v){ S.docs[genCur] = v; save(); const c=document.getElementById('genCount'); if(c) c.textContent = v.length + ' 字'; }
 function clearDoc(id){ if(!confirm('确定清空这份材料吗？')) return; delete S.docs[id]; save(); renderGen(); toast('已清空'); }
 function markDoneFromDoc(id){ record()[id] = record()[id] || {s:'',n:''}; record()[id].s='done'; save(); toast('已标记为“已达成”'); renderGen(); }
+
+/* 下载 Word：普通行按公文段落输出；连续的“a | b | c”行转为带框线表格（首行为表头） */
+function docToWord(title, text){
+  const lines = text.split('\n');
+  let body = '', i = 0, first = true, tableOpen = false;
+  const closeTable = ()=>{ if(tableOpen){ body += '</table>'; tableOpen = false; } };
+  while(i < lines.length){
+    const ln = lines[i];
+    if(ln.indexOf(' | ') >= 0){
+      if(!tableOpen){ body += '<table class="grid"><tr>'; tableOpen = true; }
+      else body += '<tr>';
+      const cells = ln.split('|').map(c=>c.trim());
+      const tag = (body.endsWith('<tr>') ? 'th' : 'td');
+      cells.forEach(c=>{ body += `<${tag}>${esc(c||' ')}</${tag}>`; });
+      body += '</tr>'; i++; continue;
+    }
+    closeTable();
+    if(first && ln.trim()){
+      body += '<p class="doc-title">'+esc(ln.trim())+'</p>'; first = false;
+    } else if(ln.trim()){
+      body += '<p>'+esc(ln)+'</p>';
+    } else {
+      body += '<p>&nbsp;</p>';
+    }
+    i++;
+  }
+  closeTable();
+  return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:2.8cm 2.6cm;mso-page-orientation:portrait}body{font-family:"仿宋","FangSong",serif;font-size:14pt;line-height:1.75;color:#000}p{margin:0;text-indent:2em;text-align:justify}table.grid{border-collapse:collapse;width:100%;margin:8pt 0;font-family:"宋体","SimSun",serif;font-size:9.5pt;line-height:1.3}table.grid th,table.grid td{border:1px solid #000;padding:3pt 4pt;text-align:center;text-indent:0;vertical-align:middle}table.grid th{font-weight:bold;background:#F2F2F2}table.grid td:nth-child(2),table.grid td:nth-child(3){text-align:left}.doc-title{font-family:"华文中宋","STZhongsong",serif;font-size:20pt;font-weight:bold;text-align:center;text-indent:0;letter-spacing:2pt;line-height:1.4;margin-bottom:14pt}</style></head><body>'+body+'</body></html>';
+}
 function downloadDoc(){
   const text = (S.docs||{})[genCur] || ''; if(!text.trim()){ toast('请先生成或填写材料内容'); return; }
   const title = (DOC_TPL[genCur]?DOC_TPL[genCur].title:'合规材料');
-  const body = text.split('\n').map(l=>'<p>'+esc(l||' ')+'</p>').join('');
-  const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:2.8cm 2.6cm}body{font-family:"仿宋","FangSong",serif;font-size:14pt;line-height:1.75;color:#000}p{margin:0;text-indent:2em;text-align:justify}p:first-child{font-family:"华文中宋",serif;font-size:20pt;font-weight:bold;text-align:center;text-indent:0;margin-bottom:16pt}</style></head><body>'+body+'</body></html>';
-  downloadBlob(title+'.doc', html, 'application/msword');
+  downloadBlob(title+'.doc', docToWord(title, text), 'application/msword');
 }
 function copyDoc(){
   const ta = document.getElementById('genText'); if(!ta || !ta.value.trim()){ toast('暂无可复制内容'); return; }
@@ -1132,7 +1221,7 @@ function localDoc(id){
 }
 function buildPrompt(id){
   const tpl = DOC_TPL[id], ck = CK.find(x=>x.id===id), p = genProfile(), vars = genVars()[id]||{};
-  return `你是横琴粤澳深度合作区企业合规辅导顾问。请以正式中文公文风格，为下列企业撰写《${tpl.title}》材料草稿。\n要求：1. 结构完整，包含标题、主送、正文分点、随附材料、承诺语、落款；2. 语气正式、简洁、无 emoji；3. 企业未提供的信息用【】占位，不得编造；4. 只输出文书正文。\n企业信息：${JSON.stringify(p)}\n清单要求：${ck?ck.title+'：'+ck.text:''}\n补充字段：${JSON.stringify(vars)}\n参考骨架：\n${localDoc(id)}`;
+  return `你是横琴粤澳深度合作区企业合规辅导顾问。请为下列企业直接起草一份可用的《${tpl.title}》成品初稿，而不是情况说明或介绍性散文。\n要求：1. 按参考骨架的结构与章节撰写，制度类写出具体可执行的条款，台账表格类保留“a | b | c”的竖线分列表格形式并用【】占位；2. 正式中文、简洁、无 emoji；3. 未提供的信息用【】占位，不得编造；4. 只输出材料正文，不要额外解释。\n企业信息：${JSON.stringify(p)}\n清单要求：${ck?ck.title+'：'+ck.text:''}\n补充字段：${JSON.stringify(vars)}\n参考骨架：\n${localDoc(id)}`;
 }
 async function callLLM(id, skeleton){
   const ai = S.ai || {};
@@ -1145,6 +1234,7 @@ async function callLLM(id, skeleton){
   return txt ? txt.trim() : null;
 }
 async function generateDoc(id, useLLM){
+  if(!DOC_TPL[id]){ toast('本项需企业自行准备实际材料'); return; }
   if(genBusy) return; genBusy = true; renderGen();
   try{
     let text = null;
@@ -1160,16 +1250,16 @@ async function generateDoc(id, useLLM){
   }catch(e){ genBusy = false; renderGen(); toast('生成失败：'+e.message); }
 }
 async function generateAll(){
-  if(!confirm('将为 18 项清单各生成一份材料初稿（已有内容会被覆盖），是否继续？')) return;
+  if(!confirm('将为 '+GEN_IDS.length+' 项可生成清单生成材料初稿（已有内容会被覆盖），是否继续？')) return;
   const ai = S.ai || {}; const useAI = !!(ai.baseUrl && ai.apiKey && ai.model);
   genBusy = true; renderGen();
-  for(const x of CK){
+  for(const id of GEN_IDS){
     let text = null;
-    if(useAI){ try{ text = await callLLM(x.id); }catch(e){} }
-    if(!text) text = localDoc(x.id);
-    S.docs[x.id] = text; save();
+    if(useAI){ try{ text = await callLLM(id); }catch(e){} }
+    if(!text) text = localDoc(id);
+    S.docs[id] = text; save();
   }
-  genBusy = false; renderGen(); toast('18 份材料初稿已生成，请逐项核对完善');
+  genBusy = false; renderGen(); toast(GEN_IDS.length+' 份材料初稿已生成，请逐项核对完善');
 }
 /* ================= 启动 ================= */
 route();
