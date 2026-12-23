@@ -363,6 +363,14 @@ body{background:linear-gradient(180deg,#EAF3FA 0,#F2F6FA 260px) no-repeat #F2F6F
 .rule-table th{background:#F0F5FA;color:#1E3A57;font-weight:700}
 .rule-table th,.rule-table td{border-color:#D6E2EC}
 .calc-res{border-radius:4px;border-style:solid;border-color:#D6E2EC;background:#F5F9FC}
+.pol-res{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.pol-res .res-label{font-size:12.5px;color:#5C7086;margin-right:2px}
+.pol-res a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:13px;font-weight:600;border-radius:4px;border:1px solid #C6D6E5;background:#fff;color:#14558C;transition:.15s}
+.pol-res a:hover{border-color:#1E82B8;background:#F3F9FC}
+.pol-res a.primary{background:#1465A8;border-color:#1465A8;color:#fff}
+.pol-res a.primary:hover{background:#0F558F}
+.pol-res a svg{width:14px;height:14px;flex-shrink:0}
+.pol-res .res-src{margin-left:auto;font-size:12px;color:#7B8CA0}
 .policy-hero{background:#fff;color:var(--text);border:1px solid #D3E1EE;border-left:5px solid var(--blue);border-radius:6px;box-shadow:none;padding:24px 28px}
 .policy-hero h2{color:var(--navy);font-size:21px;font-weight:800}
 .policy-hero p{color:#435970}
@@ -695,6 +703,12 @@ function renderPolicy(){
     <h2>${esc(P.docTitle)}</h2>
     <p>${esc(P.docIntro)}</p>
     <p style="margin-top:8px"><b>适用对象：</b>${esc(P.scope)}</p>
+    <div class="pol-res no-print">
+      <span class="res-label">政策原文：</span>
+      <a class="primary" href="assets/policy_notice_2023_1.pdf" download="横琴实质性运营公告2023年第1号.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>下载政策原文 PDF（6页）</a>
+      <a href="https://guangdong.chinatax.gov.cn/gdsw/gfxwjzhhq/2023-02/01/content_ea4943b603a548cc8ea0416a9f13ef4a.shtml" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>查看官网原文</a>
+      <span class="res-src">来源：国家税务总局横琴粤澳深度合作区税务局等五部门 · 2023年2月1日</span>
+    </div>
   </div>
   <div class="sec-title"><h2>三项判定原则</h2><small>核心条款 · 负面判定 · 特殊情形</small></div>
   <div class="prin-grid">
