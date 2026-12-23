@@ -3,1000 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>横琴粤澳深度合作区实质性运营 · 合规运营指导工作台</title>
+<title>横琴实质性运营合规自查 · 一步步教你准备材料</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
 :root{
-  --navy:#082B57; --navy2:#0E3F7E; --blue:#1560BD; --blue2:#2E7BE6; --cyan:#0FA3C2;
-  --bg:#EEF3FA; --card:#FFFFFF; --line:#DCE6F2; --line2:#C9D8EC;
-  --text:#17273D; --muted:#5B6E88; --soft:#F4F8FD;
-  --ok:#0C8A5E; --okbg:#E7F6EF; --part:#B96A00; --partbg:#FFF3DF; --no:#C23A2C; --nobg:#FCEBE9; --na:#65768C; --nabg:#EDF1F6;
-  --shadow:0 4px 18px rgba(12,52,105,.08); --shadow2:0 10px 34px rgba(8,43,87,.14);
-  --radius:14px;
+  --navy:#0B3A63; --blue:#1465A8; --blue2:#1E82B8; --cyan:#2A9DB0; --teal:#1D7F94;
+  --bg:#F2F6FA; --card:#fff; --line:#D9E4EF; --line2:#C6D6E5; --text:#1C2B3A; --muted:#5C7086; --soft:#F3F8FC;
+  --ok:#0C8A5E; --okbg:#E7F6EF; --part:#B96A00; --partbg:#FFF3DF; --no:#C23A2C; --nobg:#FCEBE9;
+  --radius:6px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15px;line-height:1.65}
+body{margin:0;background:linear-gradient(180deg,#EAF3FA 0,#F2F6FA 260px) no-repeat #F2F6FA;color:var(--text);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7}
 button{font-family:inherit;cursor:pointer}
-input,textarea{font-family:inherit}
+input,textarea,select{font-family:inherit}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-
-/* ===== 顶栏 ===== */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(10,50,100,.05)}
-.topbar-in{max-width:1180px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:18px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #D2E0EC}
+.topbar:before{content:"";display:block;height:3px;background:linear-gradient(90deg,#0E4C82,#15689F 45%,#2A9DB0)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.brand svg{width:34px;height:34px}
-.brand b{display:block;font-size:15px;font-weight:900;letter-spacing:.5px;color:var(--navy);line-height:1.2}
-.brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:1px}
-.nav{display:flex;align-items:center;gap:2px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{padding:8px 13px;border-radius:9px;font-size:14px;font-weight:500;color:#33475F;white-space:nowrap;transition:.15s}
-.nav a:hover{background:#EAF1FB;color:var(--blue)}
-.nav a.on{background:var(--blue);color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(21,96,189,.3)}
-.nav a em{font-style:normal;font-size:11px;opacity:.75;margin-left:2px}
-.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
-.mode-switch{display:flex;background:#E8EFF9;border-radius:10px;padding:3px}
-.mode-switch button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700;color:#3E5470}
-.mode-switch button.on{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(10,50,100,.12)}
-.mode-switch button.on.review{color:#0B7C93}
+.brand svg{width:30px;height:30px}
+.brand b{display:block;font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.25}
+.brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.5px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.savemark{display:inline-flex;align-items:center;gap:5px}
+.savemark i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.linkbtn{border:0;background:none;color:var(--blue);font-size:12.5px;font-weight:600;padding:4px 6px}
+.linkbtn:hover{text-decoration:underline}
 
-/* ===== 通用 ===== */
-.view{display:none;padding:24px 0 60px}
-.view.on{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+/* 步骤条 */
+.steps{background:#fff;border-bottom:1px solid #DCE6EF}
+.steps-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:0;overflow-x:auto}
+.stp{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;padding:6px 8px;cursor:pointer;border-bottom:3px solid transparent;color:#66798D;font-size:13px;font-weight:500;white-space:nowrap}
+.stp b{width:22px;height:22px;border-radius:50%;border:1.5px solid #B9CADB;display:grid;place-items:center;font-size:11.5px;font-weight:700;flex-shrink:0;background:#fff}
+.stp.done{color:#1C4E78}
+.stp.done b{background:#E8F2FA;border-color:#8CB4D2;color:#1465A8}
+.stp.on{color:var(--blue);font-weight:700;border-bottom-color:var(--blue)}
+.stp.on b{background:var(--blue);border-color:var(--blue);color:#fff}
+.stp small{display:block;font-size:11px;font-weight:400;color:#8A9BAE;line-height:1.2}
+
+.view{display:none;padding:26px 0 70px}
+.view.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(16,52,92,.05)}
 .pad{padding:22px 24px}
-.sec-title{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
-.sec-title:before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(180deg,var(--blue2),var(--blue))}
-.sec-title h2{margin:0;font-size:19px;font-weight:900;letter-spacing:.3px;color:var(--navy)}
-.sec-title small{color:var(--muted);font-weight:400;font-size:13px;margin-left:4px}
-.btn{border:0;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.15s}
-.btn.primary{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 4px 12px rgba(21,96,189,.28)}
-.btn.primary:hover{filter:brightness(1.06)}
+.btn{border:0;border-radius:4px;padding:9px 18px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#0F558F}
 .btn.ghost{background:#fff;border:1px solid var(--line2);color:#2C4260}
-.btn.ghost:hover{border-color:var(--blue2);color:var(--blue)}
-.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;line-height:1.7}
-.chip.blue{background:#E8F1FE;color:#1554A8}
-.chip.cyan{background:#E4F6FA;color:#0A7D96}
-.chip.green{background:var(--okbg);color:var(--ok)}
-.chip.amber{background:var(--partbg);color:var(--part)}
-.chip.red{background:var(--nobg);color:var(--no)}
-.chip.gray{background:var(--nabg);color:var(--na)}
-.muted{color:var(--muted)}
-.hr{height:1px;background:var(--line);margin:16px 0;border:0}
+.btn.ghost:hover{border-color:var(--blue2);color:var(--blue);background:#F5FAFD}
+.btn.sm{padding:6px 12px;font-size:12.5px}
+.btn.lg{padding:12px 26px;font-size:15.5px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.right{margin-left:auto}
 
-/* ===== 首页 Hero ===== */
-.hero{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(120deg,#08274F 0%,#0D3F7D 48%,#1461BC 100%);color:#fff;box-shadow:var(--shadow2);padding:34px 36px;display:flex;gap:28px;align-items:center}
-.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:22px 22px;opacity:.45;mask-image:linear-gradient(100deg,#000 20%,transparent 75%)}
-.hero:after{content:"";position:absolute;right:-90px;top:-110px;width:360px;height:360px;border-radius:50%;border:52px solid rgba(255,255,255,.06)}
-.hero-l{position:relative;z-index:1;flex:1;min-width:0}
-.hero-l .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:2px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;margin-bottom:14px}
-.hero-l h1{margin:0 0 8px;font-size:31px;font-weight:900;letter-spacing:1px;line-height:1.3}
-.hero-l p{margin:0 0 18px;color:rgba(255,255,255,.82);font-size:14px;max-width:640px}
-.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
-.hero-chips span{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:4px 12px;border-radius:8px}
-.hero-r{position:relative;z-index:1;display:flex;gap:18px;align-items:center;flex-shrink:0}
-.ringbox{text-align:center}
-.ring{--p:0;--c:#38D0E8;width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.16) 0);display:grid;place-items:center;margin:0 auto 8px}
-.ring .in{width:104px;height:104px;border-radius:50%;background:#0C3770;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.ring .in b{font-size:26px;font-weight:900;line-height:1.1}
-.ring .in small{font-size:11px;color:rgba(255,255,255,.72)}
-.ringbox p{margin:0;font-size:12.5px;color:rgba(255,255,255,.8);font-weight:700}
-.ring.sm .ring{width:100px;height:100px}.ring.sm .in{width:78px;height:78px}.ring.sm .in b{font-size:20px}
+/* 首屏 */
+.hero{border-radius:6px;background:linear-gradient(100deg,#0E4A7F 0%,#15669D 52%,#2B8FA5 100%);color:#fff;padding:34px 36px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-110px;top:-130px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 66%)}
+.hero .kicker{font-size:12px;letter-spacing:3px;border-left:3px solid #86D4DF;padding-left:9px;color:#D8F1F6;font-weight:600;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:32px;font-weight:800;letter-spacing:1.5px;line-height:1.3;position:relative;z-index:1}
+.hero p{margin:0 0 22px;max-width:650px;color:rgba(255,255,255,.88);position:relative;z-index:1}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.hero .btn.white{background:#fff;color:#0E4A7F}
+.hero .btn.line{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);color:#fff}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:rgba(255,255,255,.8);position:relative;z-index:1}
+.hero-meta b{color:#fff}
 
-/* ===== 企业信息 ===== */
-.info-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid #D3E1ED}
+.sec-h h2{margin:0;font-size:18px;font-weight:800;color:var(--navy)}
+.sec-h small{font-size:12.5px;color:var(--muted)}
+.flowgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.fc{padding:16px;position:relative}
+.fc .no{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:1px}
+.fc h3{margin:4px 0 6px;font-size:15.5px;font-weight:800;color:var(--navy)}
+.fc p{margin:0;font-size:12.8px;color:#566B81;line-height:1.65}
+.fc .out{margin-top:10px;padding-top:8px;border-top:1px dashed #E1E9F1;font-size:12px;color:#1465A8;font-weight:600}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note-box{background:#F4F8FC;border-left:3px solid var(--cyan);padding:14px 16px;font-size:13.5px;color:#33495F}
+.note-box b{color:var(--navy)}
+
+/* 表单/问题 */
 .field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.3px}
-.field input{border:1px solid var(--line2);background:#F8FBFF;border-radius:9px;padding:8px 11px;font-size:14px;color:var(--text);outline:none;transition:.15s;width:100%}
-.field input:focus{border-color:var(--blue2);background:#fff;box-shadow:0 0 0 3px rgba(46,123,230,.14)}
+.field label{font-size:12.5px;font-weight:600;color:#4E6379}
+.field input,.field select{border:1px solid #CFDDEB;background:#fff;border-radius:4px;padding:8px 10px;font-size:14px;color:var(--text);outline:none;width:100%}
+.field input:focus,.field select:focus{border-color:var(--blue2);box-shadow:0 0 0 2px rgba(30,130,184,.14)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px}
+.q-block{padding:18px 0;border-bottom:1px solid #E3EBF2}
+.q-block:last-child{border-bottom:0}
+.q-block h4{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--navy)}
+.q-block .hint{margin:0 0 10px;font-size:12.8px;color:var(--muted)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid #C9D9E8;background:#fff;border-radius:4px;padding:7px 14px;font-size:13.5px;color:#33495F;font-weight:500}
+.opt:hover{border-color:var(--blue2)}
+.opt.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.opt.on.warn{background:var(--no);border-color:var(--no)}
+.opt.on.ok{background:var(--ok);border-color:var(--ok)}
+.verdict{margin-top:14px;border-radius:4px;padding:14px 16px;font-size:13.8px;line-height:1.75;border:1px solid var(--line);background:#F5F9FC}
+.verdict.ok{background:var(--okbg);border-color:#9FDCC4}
+.verdict.warn{background:var(--partbg);border-color:#EBC995}
+.verdict.no{background:var(--nobg);border-color:#F0B5AD}
+.verdict b{display:block;font-size:15px;margin-bottom:2px}
 
-/* ===== 四维卡片 ===== */
-.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.dim-card{position:relative;overflow:hidden;padding:20px;cursor:pointer;transition:.18s}
-.dim-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2);border-color:var(--line2)}
-.dim-card .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.dim-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
-.dim-ico svg{width:22px;height:22px}
-.dim-card h3{margin:0;font-size:17px;font-weight:900}
-.dim-card .en{font-size:10px;letter-spacing:1.2px;color:var(--muted);font-weight:700}
-.dim-card p{margin:0 0 14px;font-size:12.8px;color:var(--muted);line-height:1.6;min-height:62px}
-.bar{height:8px;background:#E6EEF8;border-radius:99px;overflow:hidden;margin:6px 0 4px}
-.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
-.dim-stat{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:600}
-.dim-stat b{color:var(--text)}
-.dim-card .go{margin-top:12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px}
+/* 四要素自测 */
+.dim-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dtab{border:1px solid #C9D9E8;background:#fff;border-radius:4px;padding:7px 14px;font-size:13.5px;font-weight:500;color:#33495F}
+.dtab.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.dpanel h3{margin:0 0 4px;font-size:17px;font-weight:800;color:var(--navy)}
+.dpanel .desc{margin:0 0 14px;font-size:13.2px;color:#4E6379}
+.chk{border:1px solid #E0E9F1;border-radius:4px;padding:11px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chk .txt{flex:1;min-width:220px;font-size:13.8px}
+.chk .seg{display:flex;border:1px solid #C9D9E8;border-radius:4px;overflow:hidden}
+.chk .seg button{border:0;background:#fff;padding:4px 11px;font-size:12.5px;color:#54697E;border-left:1px solid #D5E0EB}
+.chk .seg button:first-child{border-left:0}
+.chk .seg button.on[data-v="yes"]{background:var(--ok);color:#fff}
+.chk .seg button.on[data-v="part"]{background:var(--part);color:#fff}
+.chk .seg button.on[data-v="no"]{background:var(--no);color:#fff}
+.dim-res{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#F5F9FC;border:1px solid #DCE6EF;border-radius:4px;font-size:13.5px}
+.dim-res b{font-size:14.5px}
 
-/* ===== 自测 ===== */
-.calc{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:center}
-.calc-inputs{display:flex;gap:12px;flex-wrap:wrap}
-.calc-inputs .field{flex:1;min-width:150px}
-.calc-res{border-radius:12px;padding:16px 18px;background:var(--soft);border:1px dashed var(--line2);font-size:13.5px}
-.calc-res .big{font-size:20px;font-weight:900;margin:2px 0 4px}
-.calc-res.ok{background:var(--okbg);border-color:#9FDCC4}.calc-res.ok .big{color:var(--ok)}
-.calc-res.no{background:var(--nobg);border-color:#F0B5AD}.calc-res.no .big{color:var(--no)}
-.rule-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-.rule-table th,.rule-table td{border:1px solid var(--line);padding:6px 10px;text-align:left}
-.rule-table th{background:#F0F6FD;font-weight:700;color:#2B4667}
+/* 资料准备 */
+.ck-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ck-filters{display:flex;gap:6px;flex-wrap:wrap}
+.fbtn{border:1px solid #C9D9E8;background:#fff;border-radius:3px;padding:5px 12px;font-size:13px;color:#39506E;font-weight:500}
+.fbtn.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.mat{border:1px solid #D9E4EF;border-radius:6px;background:#fff;margin-bottom:10px;overflow:hidden}
+.mat.done{border-left:3px solid var(--ok)}
+.mat.part{border-left:3px solid var(--part)}
+.mat.todo{border-left:3px solid var(--no)}
+.mat.na{border-left:3px solid #A9B7C9;opacity:.85}
+.mat-head{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;user-select:none}
+.mat-no{width:58px;height:34px;border-radius:4px;display:grid;place-items:center;font-weight:700;font-size:12.5px;flex-shrink:0}
+.mat-title{flex:1;min-width:0}
+.mat-title b{display:block;font-size:14.8px;font-weight:700;color:var(--navy)}
+.mat-title small{font-size:12px;color:var(--muted)}
+.mat-state{font-size:12.5px;font-weight:600;white-space:nowrap}
+.mat-state.done{color:var(--ok)}.mat-state.part{color:var(--part)}.mat-state.todo{color:var(--no)}.mat-state.none{color:#98A7B9}
+.mat-arrow{color:#8A9BAE;font-size:12px;transition:.2s}
+.mat.open .mat-arrow{transform:rotate(180deg)}
+.mat-body{display:none;padding:2px 16px 16px 86px;border-top:1px dashed #E1E9F1}
+.mat.open .mat-body{display:block}
+.mb-sec{margin-top:12px}
+.mb-sec h5{margin:0 0 4px;font-size:12.5px;color:#1465A8;font-weight:700;letter-spacing:.5px}
+.mb-sec p{margin:0;font-size:13.4px;color:#33495F}
+.mb-sec ul{margin:0;padding-left:18px;font-size:13.4px;color:#33495F}
+.mb-sec li{margin:3px 0}
+.mb-sec .from{font-size:13px;color:#33495F}
+.mb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.state-seg{display:flex;border:1px solid #C9D9E8;border-radius:4px;overflow:hidden}
+.state-seg button{border:0;background:#fff;padding:5px 11px;font-size:12.5px;color:#54697E;border-left:1px solid #D5E0EB}
+.state-seg button:first-child{border-left:0}
+.state-seg button.on[data-s="done"]{background:var(--ok);color:#fff}
+.state-seg button.on[data-s="part"]{background:var(--part);color:#fff}
+.state-seg button.on[data-s="todo"]{background:var(--no);color:#fff}
+.state-seg button.on[data-s="na"]{background:#8797AB;color:#fff}
+.mat-note{width:100%;border:1px solid var(--line2);border-radius:4px;padding:6px 9px;font-size:12.5px;background:#FBFDFE;outline:none;margin-top:8px;resize:vertical;min-height:34px}
+.mat-note:focus{border-color:var(--blue2)}
+.ops-mini{margin-top:10px;border-top:1px dashed #E1E9F1;padding-top:10px}
+.ops-mini summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--blue)}
+.op-row{display:flex;gap:10px;margin-top:8px;font-size:12.8px;color:#3D5068;align-items:flex-start}
+.op-row img{width:92px;height:70px;object-fit:cover;border-radius:3px;cursor:zoom-in;flex-shrink:0;border:1px solid #DCE6EF}
+.gen-area{margin-top:10px;background:#F7FAFD;border:1px solid #DCE6EF;border-radius:4px;padding:12px}
+.gen-area textarea{width:100%;border:1px solid var(--line2);border-radius:4px;padding:10px 12px;font-size:13px;line-height:1.8;font-family:"FangSong","仿宋","Songti SC",serif;background:#fff;outline:none;min-height:170px;resize:vertical}
+.gen-area .ga-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center;font-size:12.5px;color:#4E6379}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13.5px}
 
-/* ===== 政策 ===== */
-.policy-hero{background:linear-gradient(120deg,#0B3268,#1458B0);color:#fff;border-radius:18px;padding:26px 30px;box-shadow:var(--shadow2)}
-.policy-hero h2{margin:0 0 6px;font-size:22px;font-weight:900}
-.policy-hero p{margin:0;color:rgba(255,255,255,.85);font-size:14px}
-.prin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.prin{padding:18px 20px;border-top:4px solid var(--blue2)}
-.prin.warn{border-top-color:var(--no)}.prin.cyan{border-top-color:var(--cyan)}
-.prin h4{margin:2px 0 8px;font-size:17px;font-weight:900}
-.prin p{margin:0;font-size:13.5px;color:#3C4F68;line-height:1.7}
-.pol-block{margin-top:14px;overflow:hidden}
-.pol-head{display:flex;align-items:center;gap:10px;padding:16px 22px;background:linear-gradient(90deg,#EAF2FD,#F7FAFF);border-bottom:1px solid var(--line)}
-.pol-head h3{margin:0;font-size:16.5px;font-weight:900;color:var(--navy)}
-.pol-body{padding:18px 22px}
-.quote{background:#F3F8FF;border-left:4px solid var(--blue2);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px;color:#243A56;margin:0 0 14px}
-.quote b{color:var(--blue)}
-.pol-body ul{margin:0;padding-left:20px}
-.pol-body li{margin:6px 0;font-size:14px}
-.pol-note{font-size:12.5px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+/* 汇总 */
+.sum-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sum{padding:14px;border:1px solid var(--line);border-radius:4px;background:#fff;text-align:center}
+.sum b{display:block;font-size:24px;font-weight:800;color:var(--navy)}
+.sum small{font-size:12px;color:var(--muted)}
+.sum.ok b{color:var(--ok)}.sum.part b{color:var(--part)}.sum.todo b{color:var(--no)}
+.rep-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.rep-table th,.rep-table td{border:1px solid #D6E2EC;padding:8px 10px;text-align:left;vertical-align:top}
+.rep-table th{background:#EEF4FA;color:#163A5C;font-weight:700}
+.rep-wrap{margin-top:14px;border:1px solid var(--line);border-radius:4px;overflow:auto;background:#fff}
 
-/* ===== 清单/实操 ===== */
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.filters{display:flex;flex-wrap:wrap;gap:6px}
-.fbtn{border:1px solid var(--line2);background:#fff;color:#39506E;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600}
-.fbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.fbtn .n{font-size:11px;opacity:.75;margin-left:3px}
-.stat-pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:#fff;border:1px solid var(--line)}
-.pill b{font-size:14px}
-.pill.ok b{color:var(--ok)}.pill.part b{color:var(--part)}.pill.todo b{color:var(--no)}.pill.na b{color:var(--na)}.pill.all b{color:var(--blue)}
-
-.check-group{margin-bottom:8px}
-.check-dim{display:flex;align-items:center;gap:10px;margin:20px 0 10px}
-.check-dim h3{margin:0;font-size:16px;font-weight:900}
-.check-dim .line{flex:1;height:1px;background:var(--line)}
-.ck{display:grid;grid-template-columns:74px 1fr 300px;gap:14px;padding:16px 18px;margin-bottom:10px;transition:.15s}
-.ck.done{border-left:4px solid var(--ok)}
-.ck.part{border-left:4px solid var(--part)}
-.ck.todo{border-left:4px solid var(--no)}
-.ck.na{border-left:4px solid #A9B7C9;opacity:.82}
-.ck-no{width:68px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:13px;background:#EAF2FD;color:var(--blue);line-height:1;text-align:center;white-space:nowrap;letter-spacing:0}
-.ck-main h4{margin:0 0 4px;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ck-main p{margin:0;font-size:13.5px;color:#3D5068;line-height:1.7}
-.ck-side{display:flex;flex-direction:column;gap:8px}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);background:#EEF3FA;border-radius:9px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;border-radius:7px;padding:5px 0;font-size:12px;font-weight:700;color:#5A6E88;white-space:nowrap}
-.seg button.on[data-s="done"]{background:var(--ok);color:#fff}
-.seg button.on[data-s="part"]{background:var(--part);color:#fff}
-.seg button.on[data-s="todo"]{background:var(--no);color:#fff}
-.seg button.on[data-s="na"]{background:#8797AB;color:#fff}
-.note{width:100%;border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font-size:12.5px;resize:vertical;min-height:34px;background:#FAFCFF;outline:none;color:var(--text)}
-.note:focus{border-color:var(--blue2);background:#fff;box-shadow:0 0 0 3px rgba(46,123,230,.12)}
-.refs{margin-top:8px;font-size:12.5px;color:var(--muted)}
-.refs a{color:var(--blue);font-weight:600;margin-right:8px;cursor:pointer;border-bottom:1px dashed #A9C6EE}
-
-/* 实操卡片 */
-.ops-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.op{display:grid;grid-template-columns:210px 1fr;overflow:hidden;border-left:0}
-.op .pic{position:relative;background:#E9F0F9;cursor:zoom-in;overflow:hidden}
-.op .pic img{width:100%;height:100%;min-height:168px;object-fit:cover;display:block;transition:.3s}
-.op .pic:hover img{transform:scale(1.04)}
-.op-body{padding:13px 15px;display:flex;flex-direction:column;min-width:0}
-.op-body h4{margin:0 0 4px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.op-body .desc{font-size:12.8px;color:#3D5068;line-height:1.65;margin:0 0 10px;flex:1;word-break:break-word}
-.op-foot{display:flex;flex-direction:column;gap:6px}
-.seg.mini button{font-size:11.5px;padding:4px 0}
-.flag{font-size:12px;color:#9A5B00;background:#FFF6E5;border:1px solid #F2D49B;border-radius:8px;padding:5px 8px;margin-bottom:8px;line-height:1.55}
-
-/* ===== 汇总/导出 ===== */
-.rep-head{background:linear-gradient(120deg,#0B3268,#155BB8);color:#fff;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;gap:16px;align-items:center}
-.rep-head h2{margin:0 0 4px;font-size:21px;font-weight:900}
-.rep-head p{margin:0;font-size:13px;opacity:.85}
-.rep-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.rep-meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px}
-.rep-meta span{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
-.rep-meta b{font-size:14px;word-break:break-all}
-.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
-.stat{padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:center}
-.stat b{display:block;font-size:25px;font-weight:900;line-height:1.2}
-.stat small{font-size:12px;color:var(--muted);font-weight:700}
-.stat.ok b{color:var(--ok)}.stat.part b{color:var(--part)}.stat.todo b{color:var(--no)}.stat.na b{color:var(--na)}.stat.all b{color:var(--blue)}
-table.rep{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
-table.rep th,table.rep td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-table.rep th{background:#EFF5FC;color:#213D60;font-weight:800;white-space:nowrap}
-table.rep td.st{white-space:nowrap;font-weight:700}
-.st-done{color:var(--ok)}.st-part{color:var(--part)}.st-todo{color:var(--no)}.st-na{color:var(--na)}.st-none{color:#98A7B9;font-weight:500}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.empty{text-align:center;color:var(--muted);padding:34px 10px;font-size:14px}
-
-/* ===== 弹层/提示 ===== */
+/* 弹层/提示 */
 .modal{position:fixed;inset:0;background:rgba(6,22,44,.82);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
 .modal.on{display:flex}
-.modal img{max-width:92vw;max-height:84vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
-.modal .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.modal .x{position:absolute;top:18px;right:24px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0B2E5C;color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:120;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.modal img{max-width:92vw;max-height:84vh;border-radius:4px;background:#fff}
+.modal .x{position:absolute;top:18px;right:24px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0B3A63;color:#fff;padding:9px 18px;border-radius:4px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:120}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.footer{margin-top:34px;padding:18px 0 0;border-top:1px solid var(--line);font-size:12px;color:#7B8CA3;line-height:1.8}
+.footer{margin-top:34px;padding-top:14px;border-top:1px solid #DCE6EF;font-size:12px;color:#7B8CA0;line-height:1.8}
+.hidden{display:none!important}
 
-/* ===== 响应式 ===== */
 @media(max-width:980px){
+  .flowgrid{grid-template-columns:repeat(2,1fr)}
   .info-grid{grid-template-columns:repeat(2,1fr)}
-  .dims{grid-template-columns:repeat(2,1fr)}
-  .prin-grid{grid-template-columns:1fr}
-  .calc{grid-template-columns:1fr}
-  .ck{grid-template-columns:68px 1fr;gap:10px}
-  .ck-side{grid-column:1/-1}
-  .ops-grid{grid-template-columns:1fr}
-  .hero{flex-direction:column;align-items:stretch;padding:26px 22px}
-  .hero-r{justify-content:center}
-  .stat-grid{grid-template-columns:repeat(3,1fr)}
-  .rep-meta{grid-template-columns:1fr}
-  .topbar-in{height:auto;padding:8px 14px;flex-wrap:wrap;gap:8px}
-  .nav{order:3;width:100%;margin:0}
-  .top-right{margin-left:auto}
+  .twocol{grid-template-columns:1fr}
+  .sum-grid{grid-template-columns:repeat(3,1fr)}
+  .mat-body{padding-left:16px}
+  .stp small{display:none}
+  .top-right .savemark{display:none}
 }
 @media(max-width:600px){
-  .dims{grid-template-columns:1fr}
-  .info-grid{grid-template-columns:1fr}
-  .hero-l h1{font-size:23px}
-  .op{grid-template-columns:1fr}
-  .op .pic img{min-height:0;height:180px}
-  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .flowgrid,.info-grid,.twocol{grid-template-columns:1fr}
+  .sum-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:26px 20px}
+  .hero h1{font-size:24px}
   .wrap{padding:0 12px}
   .pad{padding:16px 14px}
-  .ck{padding:14px 12px}
-  .ck-no{width:62px;font-size:12px}
-  .tips3{grid-template-columns:1fr!important}
-  .calc-inputs{flex-direction:column}
+  .hero-meta{gap:10px}
 }
-
-/* ===== 打印 ===== */
 @media print{
-  @page{size:A4;margin:12mm 10mm}
-  body{background:#fff;font-size:12px}
-  .topbar,.no-print,.toast,.modal,.footer .no-print{display:none!important}
+  .topbar,.steps,.no-print,.toast,.modal{display:none!important}
+  body{background:#fff}
   .view{display:none!important;padding:0}
   .view.on{display:block!important}
-  .card{box-shadow:none;border:1px solid #bbb}
-  .rep-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .stat,.rep-head,.pill,table.rep th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sec-title{margin:14px 0 8px}
-  .hide-print{display:none!important}
-}
-
-/* ===== 智能材料 ===== */
-.gen-layout{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
-.gen-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;padding-right:2px}
-.gen-item{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;transition:.15s}
-.gen-item:hover{border-color:var(--blue2);box-shadow:0 2px 10px rgba(12,52,105,.08)}
-.gen-item.on{border-color:var(--blue);background:#F3F8FF;box-shadow:0 2px 10px rgba(21,96,189,.12)}
-.gi-no{flex-shrink:0;min-width:48px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:0 4px}
-.gi-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
-.gi-main b{font-size:12.8px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gi-main small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gi-tag{flex-shrink:0;font-size:11px;color:#1465A8}
-.gen-item.has .gi-tag{color:var(--ok);font-weight:700}
-.gen-item.self .gi-tag{color:#8A97A8}
-.gen-item.self{border-style:dashed;background:#FAFCFE}
-.gen-item.self.on{border-style:solid;border-color:#8FB0C8;background:#F3F8FC}
-.gen-sep{font-size:11.5px;font-weight:700;color:#5C7086;letter-spacing:.5px;padding:8px 4px 2px;border-bottom:1px solid #DCE6EF;margin-bottom:2px}
-.gen-sep:first-child{padding-top:0}
-.self-box{background:#F4F8FC;border-left:3px solid #2A8FA8;padding:12px 14px;border-radius:0 4px 4px 0;margin:6px 0 14px}
-.self-box b{display:block;color:#0B3A63;font-size:14.5px;margin-bottom:4px}
-.self-box p{margin:0;font-size:13px;color:#4A6078}
-.self-sec{margin:12px 0}
-.self-sec h4{margin:0 0 6px;font-size:14px;color:#0B3A63}
-.self-sec ul{margin:0;padding-left:20px}
-.self-sec li{font-size:13.5px;margin:5px 0;color:#2B3D52}
-.self-sec p{margin:0;font-size:13.5px;color:#37495E;line-height:1.75}
-.gen-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.gen-head h3{font-size:17px;color:var(--navy)}
-.gen-actions{display:flex;gap:8px;flex-wrap:wrap}
-.gen-form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px}
-.gen-form .field{display:flex;flex-direction:column;gap:4px}
-.gen-form .field label{font-size:12.5px;font-weight:700;color:#3D5068}
-.gen-form .field input{border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-size:13px;background:#FAFCFF;outline:none;width:100%}
-.gen-form .field input:focus{border-color:var(--blue2);background:#fff;box-shadow:0 0 0 3px rgba(46,123,230,.12)}
-.gen-outwrap{margin-top:14px}
-.gen-outbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#3D5068;font-weight:700;margin-bottom:6px}
-.gen-text{width:100%;border:1px solid var(--line2);border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.85;color:#1B2A3E;background:#FCFDFF;outline:none;resize:vertical;font-family:"FangSong","仿宋","Songti SC",serif}
-.gen-text:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(46,123,230,.12)}
-.gen-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-@media(max-width:980px){.gen-layout{grid-template-columns:1fr}.gen-list{position:static;max-height:220px}.gen-form{grid-template-columns:1fr}}
-
-/* ===== 政务门户风格（参考横琴粤澳深度合作区门户气质，独立设计） ===== */
-:root{
-  --navy:#0B3A63; --navy2:#0E4F86; --blue:#1465A8; --blue2:#1E82B8; --cyan:#2A9DB0;
-  --bg:#F2F6FA; --line:#D9E4EF; --line2:#C6D6E5; --text:#1C2B3A; --muted:#5C7086; --soft:#F3F8FC;
-  --shadow:0 1px 2px rgba(16,52,92,.05); --shadow2:0 6px 18px rgba(13,50,90,.10);
-  --radius:6px;
-}
-body{background:linear-gradient(180deg,#EAF3FA 0,#F2F6FA 260px) no-repeat #F2F6FA}
-.topbar{background:#fff;backdrop-filter:none;border-bottom:1px solid #D2E0EC;box-shadow:none}
-.topbar:before{content:"";display:block;height:3px;background:linear-gradient(90deg,#0E4C82 0%,#15689F 45%,#2A9DB0 100%)}
-.topbar-in{height:62px;gap:22px}
-.brand svg{width:32px;height:32px}
-.brand b{font-size:15px;font-weight:800;letter-spacing:.3px}
-.brand span{letter-spacing:.6px}
-.nav{margin-left:6px;gap:0;height:62px;align-items:stretch}
-.nav a{display:inline-flex;align-items:center;padding:0 14px;border-radius:0;font-size:14.5px;font-weight:500;color:#28405A;position:relative}
-.nav a:hover{background:#F2F7FC;color:var(--blue)}
-.nav a.on{background:transparent;color:var(--blue);font-weight:700;box-shadow:none}
-.nav a.on:after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--blue)}
-.nav a em{font-size:11px;opacity:.7;font-weight:500}
-.mode-switch{background:#F4F8FB;border:1px solid #CFDDEB;border-radius:4px;padding:2px}
-.mode-switch button{border-radius:3px;font-weight:600;color:#3E5470;padding:5px 11px}
-.mode-switch button.on{background:var(--blue);color:#fff;box-shadow:none;font-weight:700}
-.mode-switch button.on.review{background:#1D7F94;color:#fff}
-.card{border-radius:6px;border-color:#D9E4EF;box-shadow:0 1px 2px rgba(16,52,92,.05)}
-.card.pad{padding:20px 22px}
-.sec-title{margin:26px 0 12px;padding-bottom:8px;border-bottom:1px solid #D3E1ED}
-.sec-title:before{width:4px;height:17px;border-radius:1px;background:#2A8FA8}
-.sec-title h2{font-size:18px;font-weight:800;letter-spacing:.4px}
-.sec-title small{font-size:12.5px}
-.btn{border-radius:4px;font-weight:600}
-.btn.primary{background:var(--blue);box-shadow:none}
-.btn.primary:hover{background:#0F558F;filter:none}
-.btn.ghost{border-color:#C6D6E5}
-.btn.ghost:hover{border-color:var(--blue2);color:var(--blue);background:#F5FAFD}
-.btn.sm{border-radius:3px}
-.chip{border-radius:2px;font-weight:600;padding:1px 7px}
-.hero{border-radius:6px;background:linear-gradient(100deg,#0E4A7F 0%,#15669D 52%,#2B8FA5 100%);box-shadow:none;padding:30px 34px;gap:26px}
-.hero:before{display:none}
-.hero:after{content:"";position:absolute;right:-110px;top:-130px;width:460px;height:460px;border-radius:50%;border:0;background:radial-gradient(circle,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 66%)}
-.hero-l .kicker{background:none;border:0;border-left:3px solid #86D4DF;border-radius:0;padding:1px 0 1px 9px;letter-spacing:3px;font-weight:600;color:#D8F1F6;margin-bottom:12px}
-.hero-l h1{font-size:30px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
-.hero-l p{color:rgba(255,255,255,.86);line-height:1.8;margin-bottom:16px}
-.hero-chips span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);border-radius:3px;font-weight:500;padding:3px 10px;font-size:12px}
-.hero-r{flex-shrink:0}
-.hero-stats{display:flex;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.09);border-radius:4px;overflow:hidden}
-.hero-stats .hs{padding:14px 20px;min-width:112px;text-align:center;border-left:1px solid rgba(255,255,255,.22)}
-.hero-stats .hs:first-child{border-left:0;background:rgba(255,255,255,.10)}
-.hero-stats .hs b{display:block;font-size:27px;font-weight:800;line-height:1.25;letter-spacing:.5px}
-.hero-stats .hs span{display:block;font-size:12px;color:rgba(255,255,255,.82);margin-top:2px;white-space:nowrap}
-.info-grid{gap:12px 14px}
-.field label{font-size:12.5px;font-weight:600;color:#4E6379}
-.field input{border-radius:4px;border-color:#CFDDEB;background:#fff;padding:8px 10px}
-.field input:focus{border-color:var(--blue2);box-shadow:0 0 0 2px rgba(30,130,184,.14)}
-.dim-card{padding:18px 18px 16px;transition:border-color .18s,box-shadow .18s}
-.dim-card:hover{transform:none;border-color:#AFCBE0;box-shadow:0 4px 12px rgba(13,50,90,.08)}
-.dim-ico{border-radius:5px;width:38px;height:38px}
-.dim-card h3{font-weight:800}
-.dim-card .en{letter-spacing:1.8px;color:#8A9BAE;font-weight:500}
-.dim-card p{color:#566B81;min-height:60px}
-.bar{height:6px;border-radius:2px;background:#E8EFF6}
-.bar i{border-radius:2px}
-.dim-stat{font-weight:500}
-.dim-stat b{font-weight:700}
-.dim-card .go{margin-top:11px;padding-top:9px;border-top:1px dashed #E1E9F1;font-weight:600;justify-content:space-between}
-.tips3>div{background:#F5F9FC!important;border-radius:4px!important;border-left:3px solid #1465A8;padding:13px 15px!important}
-.tips3>div:nth-child(2){border-left-color:#0C8A5E!important}
-.tips3>div:nth-child(3){border-left-color:#B96A00!important}
-.rule-table th{background:#F0F5FA;color:#1E3A57;font-weight:700}
-.rule-table th,.rule-table td{border-color:#D6E2EC}
-.calc-res{border-radius:4px;border-style:solid;border-color:#D6E2EC;background:#F5F9FC}
-.pol-res{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
-.pol-res .res-label{font-size:12.5px;color:#5C7086;margin-right:2px}
-.pol-res a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:13px;font-weight:600;border-radius:4px;border:1px solid #C6D6E5;background:#fff;color:#14558C;transition:.15s}
-.pol-res a:hover{border-color:#1E82B8;background:#F3F9FC}
-.pol-res a.primary{background:#1465A8;border-color:#1465A8;color:#fff}
-.pol-res a.primary:hover{background:#0F558F}
-.pol-res a svg{width:14px;height:14px;flex-shrink:0}
-.pol-res .res-src{margin-left:auto;font-size:12px;color:#7B8CA0}
-.policy-hero{background:#fff;color:var(--text);border:1px solid #D3E1EE;border-left:5px solid var(--blue);border-radius:6px;box-shadow:none;padding:24px 28px}
-.policy-hero h2{color:var(--navy);font-size:21px;font-weight:800}
-.policy-hero p{color:#435970}
-.policy-hero b{color:var(--navy)}
-.prin{border-top-width:3px;padding:16px 18px}
-.prin h4{font-size:16.5px;font-weight:800}
-.pol-head{background:#F4F8FC;border-bottom:1px solid #DCE6EF}
-.pol-head h3{font-weight:800}
-.quote{background:#F4F8FC;border-left:3px solid #2A8FA8;border-radius:0;color:#263C52}
-.fbtn{border-radius:3px;border-color:#C9D9E8;font-weight:500;padding:5px 12px}
-.fbtn.on{background:var(--blue);border-color:var(--blue);font-weight:600}
-.pill{border-radius:3px;border-color:#D5E1EC;font-weight:500}
-.pill b{font-weight:700}
-.ck{border-radius:4px}
-.ck.done{border-left:3px solid var(--ok)}.ck.part{border-left:3px solid var(--part)}.ck.todo{border-left:3px solid var(--no)}.ck.na{border-left:3px solid #A9B7C9}
-.ck-no{border-radius:4px;font-weight:700}
-.ck-main h4{font-weight:700}
-.seg{border-radius:4px;background:#E9F0F7}
-.seg button{border-radius:2px;font-weight:600}
-.note{border-radius:4px;background:#FBFDFE}
-.note:focus{box-shadow:0 0 0 2px rgba(30,130,184,.12)}
-.refs a{color:var(--blue);font-weight:500;border-bottom:1px solid #BFD5EA}
-.op{border-radius:6px}
-.flag{border-radius:3px}
-.rep-head{background:linear-gradient(90deg,#EAF4FB,#F7FBFE);color:var(--text);border:1px solid #D3E1EE;border-left:5px solid var(--blue);border-radius:6px;padding:22px 26px}
-.rep-head h2{color:var(--navy);font-weight:800}
-.rep-head p{color:#4A6078;opacity:1}
-.rep-head>div:last-child{color:#4A6078!important}
-.rep-head b{color:var(--navy)}
-.rep-meta div{border-radius:4px;border-color:#D9E4EF}
-.stat{border-radius:4px;border-color:#D9E4EF}
-.stat b{font-weight:800}
-table.rep th{background:#EEF4FA;color:#163A5C;font-weight:700}
-table.rep th,table.rep td{border-color:#D6E2EC}
-.empty{color:#7B8CA0}
-.modal img{border-radius:4px}
-.toast{border-radius:4px;background:#0B3A63}
-.footer{margin-top:28px;padding-top:14px;border-top:1px solid #DCE6EF;color:#7B8CA0;font-size:12px}
-.gen-item{border-radius:4px}
-.gen-item:hover{box-shadow:none;border-color:var(--blue2)}
-.gen-item.on{background:#F1F8FC;border-color:var(--blue);box-shadow:none}
-.gi-no{border-radius:3px;font-weight:700}
-.gi-main b{font-weight:700}
-.gen-text{border-radius:4px;background:#FDFEFE}
-.gen-form .field input{border-radius:4px;background:#fff}
-.gen-form .field label{font-weight:600}
-@media(max-width:980px){
-  .topbar-in{height:auto;padding:8px 14px}
-  .nav{height:auto;order:3;width:100%}
-  .nav a{padding:8px 11px}
-  .nav a.on:after{left:8px;right:8px}
-  .hero-stats{flex-wrap:wrap}
-  .hero-stats .hs{flex:1;min-width:96px;padding:10px 12px}
+  .card{box-shadow:none}
 }
 </style>
 </head>
 <body>
 
-<!-- ===== 顶栏 ===== -->
 <header class="topbar no-print">
   <div class="topbar-in">
-    <a class="brand" href="#/home">
-      <svg viewBox="0 0 48 48" fill="none"><path d="M24 3 41 9v13c0 11-7.2 19-17 23C14.2 41 7 33 7 22V9l17-6z" fill="url(#g1)"/><path d="M15.5 24.5l6 6 11.5-12.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g1" x1="7" y1="3" x2="41" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#2E86F0"/><stop offset="1" stop-color="#0A3A7C"/></linearGradient></defs></svg>
-      <span><b>实质性运营 · 合规工作台</b><span>ZAIC提供服务</span></span>
+    <a class="brand" href="#" onclick="goStep(0);return false">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M24 3 41 9v13c0 11-7.2 19-17 23C14.2 41 7 33 7 22V9l17-6z" fill="#1465A8"/><path d="M15.5 24.5l6 6 11.5-12.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>实质性运营合规自查</b><span>横琴粤澳深度合作区 · ZAIC提供服务</span></span>
     </a>
-    <nav class="nav" id="nav">
-      <a href="#/home" data-v="home">总览</a>
-      <a href="#/policy" data-v="policy">政策解读</a>
-      <a href="#/checklist" data-v="checklist">资料清单<em>18</em></a>
-      <a href="#/ops" data-v="ops">实操参考<em>65</em></a>
-      <a href="#/gen" data-v="gen">智能材料</a>
-      <a href="#/report" data-v="report">汇总导出</a>
-    </nav>
     <div class="top-right">
-      <div class="mode-switch" title="企业自查与核查评估分别独立记录，互不覆盖">
-        <button id="modeSelf" onclick="setMode('self')">企业自查</button>
-        <button id="modeReview" onclick="setMode('review')">核查评估</button>
-      </div>
+      <span class="savemark"><i></i>内容自动保存在本机</span>
+      <button class="linkbtn" onclick="resetAll()">重新开始</button>
     </div>
   </div>
 </header>
 
+<nav class="steps no-print" id="stepbar"><div class="steps-in" id="stepbarIn"></div></nav>
+
 <main class="wrap">
-  <!-- ===== 视图：总览 ===== -->
-  <section class="view" id="v-home"></section>
-  <!-- ===== 视图：政策解读 ===== -->
-  <section class="view" id="v-policy"></section>
-  <!-- ===== 视图：资料清单 ===== -->
-  <section class="view" id="v-checklist"></section>
-  <!-- ===== 视图：实操参考 ===== -->
-  <section class="view" id="v-ops"></section>
-  <!-- ===== 视图：智能材料 ===== -->
-  <section class="view" id="v-gen"></section>
-  <!-- ===== 视图：汇总导出 ===== -->
-  <section class="view" id="v-report"></section>
+  <section class="view" id="v0"></section>
+  <section class="view" id="v1"></section>
+  <section class="view" id="v2"></section>
+  <section class="view" id="v3"></section>
+  <section class="view" id="v4"></section>
+  <section class="view" id="v5"></section>
 </main>
 
-<div class="modal" id="modal" onclick="closeModal(event)">
-  <button class="x" onclick="closeModal(event,true)">×</button>
-  <img id="modalImg" src="" alt="">
-  <div class="cap" id="modalCap"></div>
+<div class="modal" id="modal" onclick="if(event.target.id==='modal')this.classList.remove('on')">
+  <button class="x" onclick="document.getElementById('modal').classList.remove('on')">×</button>
+  <img id="modalImg" alt="">
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ================= 数据 ================= */
 const DATA = {"meta": {"title": "横琴粤澳深度合作区实质性运营辅导", "subtitle": "实质性运营 · 合规运营指导工作台", "source": "横琴粤澳深度合作区实质性运营辅导", "doc": "《关于横琴粤澳深度合作区符合条件的产业企业实质性运营有关问题的公告》（2023年第1号）"}, "dims": [{"key": "prod", "name": "生产经营", "en": "PRODUCTION & OPERATION", "desc": "固定场所、设备设施、主要生产经营地点或实质性全面管理控制机构在合作区，并以本企业名义对外订立合同", "color": "#1F5FBF", "icon": "building"}, {"key": "staff", "name": "人员", "en": "STAFF", "desc": "有满足生产经营需要的从业人员在合作区实际工作，工资薪金通过合作区开立账户发放，并在合作区缴满规定期限社保", "color": "#0E8A9E", "icon": "users"}, {"key": "fin", "name": "账务", "en": "ACCOUNTING", "desc": "会计凭证、账簿、财务报表等会计档案存放在合作区，基本存款账户和主营业务结算账户开立在合作区", "color": "#2E7D32", "icon": "ledger"}, {"key": "prop", "name": "财产", "en": "PROPERTY", "desc": "企业拥有所有权或使用权的财产在合作区实际使用或受合作区机构实质性全面管理控制，且与生产经营相匹配", "color": "#B26A00", "icon": "box"}], "tips": {"advice": "以下实质性运营的相关资料和图片，仅供企业参考，便于企业整理，不做强制要求，企业可自行整理佐证资料。建议：企业在准备资料时请按资料清单顺序整理，编制清晰目录、标注页码并装订成册，一方面留存备查，以提升核查效率。", "liability": "企业应对所提供佐证资料的真实性、完整性和有效性承担全部法律责任。", "principle": "资料准备以真实反映企业运营情况为核心，合规留存、有据可查是关键。", "closing": "企业对提供的佐证资料真实性承担责任，由合作区税务局、财政局、商事服务局、产业发展局、金融发展局等部门组成合作区实质性运营联合工作小组（以下简称联合工作组），对享受合作区优惠政策企业（含享受合作区个人所得税优惠政策的自然人所属企业，下同）的实质性运营情况开展联合核查及判定。"}, "policy": {"docTitle": "核心政策文件（一）：2023年第1号公告", "docIntro": "《关于横琴粤澳深度合作区符合条件的产业企业实质性运营有关问题的公告》——实质性运营判定的基础纲领性文件。", "scope": "注册在合作区的居民企业、居民企业设立在合作区的分支机构以及非居民企业设立在合作区的机构、场所。", "principles": [{"tag": "核心条款", "title": "四要素合一", "text": "注册在合作区的居民企业，从事符合条件产业项目的，其生产经营、人员、账务、财产等在合作区，属于在合作区实质性运营。"}, {"tag": "负面判定", "title": "一票否决制", "text": "仅在合作区注册登记，若生产经营、人员、账务、财产中任一项不在合作区，不属于在合作区实质性运营，不得享受合作区企业所得税优惠和个人所得税优惠政策。"}, {"tag": "特殊情形", "title": "分支机构", "text": "注册在合作区之外的居民企业在合作区设立分支机构的，或者非居民企业在合作区设立机构、场所的，该分支机构或机构、场所具备生产经营职能，并具备与其生产经营职能相匹配的营业收入、职工薪酬和资产总额，属于在合作区实质性运营。"}], "dims": {"staff": {"q": "如何界定“人员在合作区”？", "quote": "《公告》第二条所称“人员在合作区”，是指企业有满足生产经营需要的从业人员在合作区实际工作，从业人员的工资薪金通过本企业在合作区开立的银行账户发放；根据企业规模、从业人员的情况，一个纳税年度内至少需有3名（含）至30名（含）从业人员当年度在合作区缴纳六个月（含）以上基本养老保险等社会保险。", "points": ["从业人数≤10人：年度需满足人数≥3人；", "10人＜从业人数≤100人：年度需≥30%；", "从业人数＞100人：年度需≥30人。", "从业人数，包括与企业建立劳动关系的用工人数和接受劳务派遣用工人数，按企业全年的季度平均值确定。"], "note": "工资薪金必须通过本企业在合作区开立的银行账户发放；社保须在合作区缴纳六个月（含）以上。"}, "prod": {"q": "如何界定“生产经营在合作区”？", "quote": "《公告》第二条所称“生产经营在合作区”，是指企业在合作区拥有固定生产经营场所和必要的生产经营设备设施等，主要生产经营地点在合作区，或对生产经营实施实质性全面管理和控制的机构在合作区；以本企业名义对外订立相关合同。", "points": ["业务层面：要求主要生产经营地点在合作区。", "管控层面：对生产经营实施实质性全面管理和控制的机构在合作区，即企业的生产经营决策（如计划、控制、考核、评价等）、财务决策（如借款、放款、融资、财务风险管理等）、人事决策（如任命、解聘和薪酬等）由设立在合作区的机构作出或执行。"], "note": "固定场所 + 必要设备设施 + 主要经营地点或管控机构在合作区 + 以本企业名义对外签约。"}, "fin": {"q": "如何界定“账务在合作区”？", "quote": "《公告》第二条所称“财务在合作区”，是指企业会计凭证、会计账簿和财务报表等会计档案资料存放在合作区，基本存款账户和进行主营业务结算的银行账户开立在合作区。", "points": ["会计档案资料如果是纸质保存的，应存放在合作区；如果是电子形式保存的，应该能够提供查阅。", "企业的基本存款账户和进行主营业务结算的银行账户开立在合作区。"], "note": "会计档案可查 + 基本户与主营结算户均在合作区开立。"}, "prop": {"q": "如何界定“财产在合作区”？", "quote": "《公告》第二条所称“财产在合作区”，是指企业拥有所有权或使用权的财产，该财产在合作区实际使用或对财产实施实质性全面管理和控制的机构在合作区，且该财产需与企业的生产经营相匹配。", "points": ["强调的是企业为开展生产经营活动而持有的必要资产在合作区，包括但不限于办公桌、椅、配套办公设施（打印机、固定电话等）。"], "note": "自有或使用的财产 + 在合作区实际使用或受合作区机构管控 + 与生产经营相匹配。"}}}, "checklistMeta": {"requirement": "享受优惠政策企业的实质性运营，采取“自行判定、申报承诺、相关资料留存备查”的管理方式。企业在年度汇算清缴时对实质性运营进行承诺，并填写《实质性运营自评承诺表》。企业应对纳税申报资料及相关证明材料的真实性、准确性、完整性负责。", "requirementShort": "资料完整归档，装订成册备查", "advice": "建议将各类证明材料按清单顺序系统化整理，统一装订成册，形成完整的证据链，以备监管部门核查。", "purpose": {"prod": "通过完整的管理架构文件，佐证企业的经营决策与管理中心位于横琴，符合实质性运营要求。", "fin": "通过完整的账务资料闭环，充分证明企业的财务决策、会计核算、资金管理等核心财务职能均在横琴实质性落地。", "prop": "财产清单是企业经营状况的重要支撑，需做到分类明确、数据精准，为财产评估与合规管理提供坚实依据。"}}, "checklist": [{"id": "c01", "dim": "prod", "no": "（一）", "title": "经营场所产权或租赁证明", "short": "场所产权/租赁证明", "text": "办公场所如果是自有的，提供产权证明；如果是租赁的，提供租赁合同。"}, {"id": "c02", "dim": "prod", "no": "（二）", "title": "办公场所情况", "short": "办公场所照片", "text": "提供公司招牌或标志，或者前台、会议室、现场办公的照片，至少5张。"}, {"id": "c03", "dim": "prod", "no": "（三）", "title": "生产经营概况说明", "short": "经营概况说明", "text": "企业关于生产经营概况的说明，包括业务类型、业务范围、业务发生地、业务运作模式等内容。"}, {"id": "c04", "dim": "prod", "no": "（四）", "title": "公司章程或合伙协议", "short": "公司章程/合伙协议", "text": "公司章程或合伙协议。"}, {"id": "c05", "dim": "prod", "no": "（五）", "title": "机构设置和高管履职说明", "short": "机构设置与高管履职说明", "text": "企业机构设置和高管人员履行职责的说明（高管人员是指企业的董事、监事、企业正、副（总）经理、各职能总师、总监及其他类似公司管理层的职务）。"}, {"id": "c06", "dim": "prod", "no": "（六）", "title": "全面管理和控制相关资料", "short": "全面管理控制资料", "text": "证明企业对生产经营活动、财务、人事进行全面管理和控制的相关资料。例如：股东会、股东大会和董事会会议记录、纪要、决议等；企业发展规划、经营战略决策文件，生产经营计划、总结、报告等；签订的业务合同等；财务管理制度、规定、办法、月度或者年度财务预算和借款、放款合同等；人员编制预算、人力成本规划和人事聘用合同、任免文件等。"}, {"id": "c07", "dim": "prod", "no": "（七）", "title": "其他证明资料", "short": "其他证明资料", "text": "例如房产租赁、用水、用电等发票资料。"}, {"id": "c08", "dim": "staff", "no": "（八）", "title": "职工花名册", "short": "职工花名册", "text": "需提供完整的职工花名册，涵盖企业所有在职人员的基础信息，确保人员信息真实、准确、无遗漏。"}, {"id": "c09", "dim": "staff", "no": "（九）", "title": "劳动合同", "short": "劳动合同", "text": "享受个人所得税15%政策的员工必须提供对应合同；其他人员可不提供，若无相关个税政策享受人员，提供任意5份在职员工劳动合同即可。"}, {"id": "c10", "dim": "staff", "no": "（十）", "title": "劳务派遣服务合同（协议）", "short": "劳务派遣服务合同", "text": "若企业存在劳务派遣用工形式，需提供与正规劳务派遣公司签订的正式服务合同或协议，明确双方权利义务及用工细节。"}, {"id": "c11", "dim": "staff", "no": "（十一）", "title": "单位职工参保花名册", "short": "单位职工参保花名册", "text": "需提供单位职工参保花名册，佐证企业依法为员工缴纳社会保险的实际情况。"}, {"id": "c12", "dim": "staff", "no": "（十二）", "title": "社保缴费申报表", "short": "社保缴费申报表", "text": "需提供社保缴费汇总申报表，佐证企业依法为员工缴纳社会保险的实际情况。"}, {"id": "c13", "dim": "staff", "no": "（十三）", "title": "其他辅助证明资料", "short": "人员其他辅助资料", "text": "可补充提供人员考勤记录、工资发放凭证、工作证等材料，进一步佐证企业人员的实际工作状态与劳动关系真实性。"}, {"id": "c14", "dim": "fin", "no": "（十四）", "title": "企业账户开立说明", "short": "企业账户开立说明", "text": "需提供企业在横琴开立银行基本存款账户、一般存款账户等相关证明文件，明确账户开户银行、账号、账户性质及资金结算情况，证明企业资金结算中心位于横琴。"}, {"id": "c15", "dim": "fin", "no": "（十五）", "title": "会计档案资料", "short": "会计档案资料", "text": "核心材料：会计凭证、会计账簿、财务会计报告及公司印章。注：资料较多时，提供总账、明细账、会计凭证的拍照打印件即可，同时需附最末级科目的余额明细表。"}, {"id": "c16", "dim": "fin", "no": "（十六）", "title": "其他证明资料", "short": "财务其他证明资料", "text": "补充提供银行对账单、纳税申报表、完税证明等材料，形成完整的财务证据链，佐证企业财务核算、资金往来均在横琴本地完成，充分体现财务中心的实质运营。"}, {"id": "c17", "dim": "prop", "no": "（十七）", "title": "固定资产清单", "short": "固定资产清单", "text": "需涵盖房屋建筑物、机器设备、运输工具、电子设备等各类固定资产，详细列明资产名称、规格型号、购置时间、原始价值、累计折旧、净值、使用部门及存放地点等关键信息，确保资产底数清晰、账实相符。"}, {"id": "c18", "dim": "prop", "no": "（十八）", "title": "无形资产清单", "short": "无形资产清单", "text": "需梳理专利权、商标权、著作权、土地使用权、非专利技术、商誉等各类无形资产，明确资产的取得方式、取得时间、法律保护期限、账面价值及摊销情况，完善无形资产的权属证明与管理台账。"}], "ops": [{"id": "o01", "dim": "prod", "title": "签署租赁合同", "desc": "与有合法出租权的主体签署租赁合同。", "ref": "（一）", "page": 10, "img": "assets/op01.jpg"}, {"id": "o02", "dim": "prod", "title": "制作企业LOGO", "desc": "入驻横琴企业定制Logo背景墙。", "ref": "（二）", "page": 10, "img": "assets/op02.jpg"}, {"id": "o03", "dim": "prod", "title": "空间运营维护", "desc": "办公设备、用水、用电、灯具等日常维护，保证商务空间正常运营。", "ref": "（二）", "page": 11, "img": "assets/op03.jpg"}, {"id": "o04", "dim": "prod", "title": "制作企业门牌", "desc": "办公室玻璃门均印有入驻企业全称的防撞条。", "ref": "（二）", "page": 11, "img": "assets/op04.jpg"}, {"id": "o05", "dim": "prod", "title": "申请固定电话", "desc": "建议入驻企业的独立办公室内申请独立的固定电话号码，用于日常政府填写联系信息。", "ref": "（二）", "page": 12, "img": "assets/op05.jpg"}, {"id": "o06", "dim": "prod", "title": "维护打印系统", "desc": "公共办公区域放置打印机，做好日常维护保养工作；其他凭证、发票打印工作由各企业单独购买，安置于独立办公区，联系打印服务商做好维护保养工作。", "ref": "（二）", "page": 12, "img": "assets/op06.jpg"}, {"id": "o07", "dim": "prod", "title": "分类存档文书", "desc": "办公室内有档案柜，保存入驻企业实质性运营的包括但不限于行政、人事、会议等各项文书。", "ref": "（六）", "page": 13, "img": "assets/op07.jpg"}, {"id": "o08", "dim": "prod", "title": "留存公司章程", "desc": "企业在横琴设立或迁入时提交工商局的公司章程（或合伙协议）。", "ref": "（四）", "page": 13, "img": "assets/op08.jpg"}, {"id": "o09", "dim": "prod", "title": "编制行政制度", "desc": "编制行政管理制度文书，包括全体员工的日常工作、考勤安排、外派工作记录等管理制度。", "ref": "（六）", "page": 14, "img": "assets/op09.jpg"}, {"id": "o10", "dim": "prod", "title": "编制人事制度", "desc": "编制人力资源管理制度文书，包括聘用、考核、离职、任免、人员编制、薪酬福利制度等。", "ref": "（六）", "page": 14, "img": "assets/op10.jpg"}, {"id": "o11", "dim": "prod", "title": "组织架构文书", "desc": "编制公司组织架构文书。", "ref": "（五）", "page": 15, "img": "assets/op11.jpg"}, {"id": "o12", "dim": "prod", "title": "编制股东会决议", "desc": "股东会（股东）在横琴召开公司设立、变更及重大事项的相关会议，履行职责和维护权益形成的会议文书。", "ref": "（六）", "page": 15, "img": "assets/op12.jpg"}, {"id": "o13", "dim": "prod", "title": "编制董事会决议", "desc": "董事会（执行董事）在横琴召开公司设立、变更及重大事项的相关会议，履行职责和维护权益形成的会议文书。", "ref": "（六）", "page": 16, "img": "assets/op13.jpg"}, {"id": "o14", "dim": "prod", "title": "参会人员签到", "desc": "入驻企业参与会议的人员均需要在会议出席列表上签到，作为在横琴参加会议的佐证材料。", "ref": "（六）", "page": 16, "img": "assets/op14.jpg"}, {"id": "o15", "dim": "prod", "title": "编制表决文书", "desc": "涉及重要事项表决的，形成表决结果文书。", "ref": "（六）", "page": 17, "img": "assets/op15.jpg"}, {"id": "o16", "dim": "prod", "title": "记录会议纪要", "desc": "针对公司内部、客商等日常会议，形成在横琴召开会议的会议纪要，记载和传达会议情况和议定事项。", "ref": "（六）", "page": 17, "img": "assets/op16.jpg"}, {"id": "o17", "dim": "prod", "title": "留存请示批复", "desc": "本企业直属单位、所属、控股、参股、境外企业和机构报送的关于重要问题的报告、请示和批复等文件材料。", "ref": "（六）", "page": 18, "img": "assets/op17.jpg"}, {"id": "o18", "dim": "prod", "title": "编制经营说明", "desc": "经营情况说明内容包括：企业基本情况、经营情况的主营业务范围、业务类型、业务发生地、业务运营模式、行业展望等。", "ref": "（三）", "page": 18, "img": "assets/op18.jpg"}, {"id": "o19", "dim": "prod", "title": "编制年度计划", "desc": "包括公司整体经营计划、各部门经营计划。", "ref": "（六）", "page": 19, "img": "assets/op19.jpg"}, {"id": "o20", "dim": "prod", "title": "编制年度总结", "desc": "包括公司整体经营总结、各部门经营总结。", "ref": "（六）", "page": 19, "img": "assets/op20.jpg"}, {"id": "o21", "dim": "prod", "title": "存档合同协议", "desc": "与公司业务有关的合同协议保存在横琴办公室。", "ref": "（六）", "page": 20, "img": "assets/op21.jpg"}, {"id": "o22", "dim": "prod", "title": "召开股东会", "desc": "全体股东出席召开，决议公司经营管理重大事项的会议，分为定期会议和临时会议。主要内容不限于：1.会议议案；2.会议通知；3.股东签到；4.议事规则；5.议案表决；6.表决统计；7.会议记录；8.会议纪要。", "ref": "（六）", "page": 20, "img": "assets/op22.jpg"}, {"id": "o23", "dim": "prod", "title": "总经理办公会", "desc": "解决公司运营过程中存在的主要问题和矛盾，以及重大事项的协商沟通、重要人事任命、重要任务布置召开的会议。主要内容不限于：1.会议议题；2.议事规则；3.人员签到；4.事项决策；5.会议记录；6.会议纪要。", "ref": "（六）", "page": 21, "img": "assets/op23.jpg"}, {"id": "o24", "dim": "prod", "title": "公司高管会议", "desc": "组织实施公司各项决议、决策、执行情况及跟踪反馈召开的会议。主要内容不限于：1.会议议题；2.人员签到；3.会议记录；4.会议纪要。", "ref": "（六）", "page": 21, "img": "assets/op24.jpg"}, {"id": "o25", "dim": "prod", "title": "实质运营会议", "desc": "通过现场、在线方式举办实质运营总结会议。", "ref": "（六）", "page": 22, "img": "assets/op25.jpg"}, {"id": "o26", "dim": "prod", "title": "公司日常例会", "desc": "月度、季度、年中、年度各主管部门召开的公司例会。主要内容不限于：1.会议议题；2.人员签到；3.会议记录；4.会议纪要。", "ref": "（六）", "page": 22, "img": "assets/op26.jpg"}, {"id": "o27", "dim": "prod", "title": "财务分析会议", "desc": "召开财务分析会议，年度预算结算会议。主要内容不限于：1.会场布置；2.会议记录；3.人员签到；4.会议纪要。", "ref": "（六）", "page": 23, "img": "assets/op27.jpg"}, {"id": "o28", "dim": "prod", "title": "营销策划会议", "desc": "营销策划会议，市场开发会议。主要内容不限于：1.会场布置；2.会议记录；3.人员签到；4.会议纪要。", "ref": "（六）", "page": 23, "img": "assets/op28.jpg"}, {"id": "o29", "dim": "prod", "title": "年度工作总结会", "desc": "单位集中开展上年度工作全面复盘、组织先进经验交流分享、研究发布下一年整体工作规划部署的专项会议。主要内容不限于：1.人员签到；2.总裁致辞；3.年度报告；4.代表致辞；5.员工致辞；6.先进表彰；7.会议记录；8.会议纪要。", "ref": "（六）", "page": 24, "img": "assets/op29.jpg"}, {"id": "o30", "dim": "prod", "title": "开业仪式", "desc": "迁入合作区后，举行小型开业仪式，公司管理层、员工代表可参加，并在办公区及孵化楼门口等合影留念，会议室提前做好背景的制作。", "ref": "（二）", "page": 24, "img": "assets/op30.jpg"}, {"id": "o31", "dim": "staff", "title": "设立人事档案", "desc": "为花名册员工设立独立的人事档案，存档入职登记表、身份证复印件、劳动合同、学历学位证书、横琴居住天数统计表、任免文书等人事档案。", "ref": "（八）", "page": 25, "img": "assets/op31.jpg"}, {"id": "o32", "dim": "staff", "title": "签署劳动合同", "desc": "企业在横琴签署劳动合同，同时确保花名册与劳动合同名单同步。“工作地点”是作为劳动合同的必备条款，合同中的工作地点应当包括横琴。", "ref": "（九）", "page": 25, "img": "assets/op32.jpg"}, {"id": "o33", "dim": "staff", "title": "更新员工花名册", "desc": "动态更新并核对单位在职员工花名册，与企业参保花名册、劳动合同名单保持一致。", "ref": "（八）", "page": 26, "img": "assets/op33.jpg"}, {"id": "o34", "dim": "staff", "title": "购买五险一金", "desc": "参考现场招聘人员名单、花名册名单、劳动合同名单，动态更新所有员工在横琴社会参保及住房公积金缴存。", "ref": "（十一）", "page": 26, "img": "assets/op34.jpg"}, {"id": "o35", "dim": "staff", "title": "更新参保花名册", "desc": "企业参保花名册与职工花名册名单、劳动合同名单保持一致，动态更新所有在横琴参保人员信息。", "ref": "（十一）", "page": 27, "img": "assets/op35.jpg"}, {"id": "o36", "dim": "staff", "title": "发放员工工资", "desc": "企业有满足生产经营需要的从业人员在合作区实际工作，从业人员的工资薪金通过本企业在合作区开立的银行账户发放。", "ref": "（十三）", "page": 27, "img": "assets/op36.jpg"}, {"id": "o37", "dim": "staff", "title": "工作痕迹", "desc": "每位成员来合作区时，可以在写字楼门口、办公工位、会议室等拍照记录，留下其在合作区工作痕迹。", "ref": "（十三）", "page": 28, "img": "assets/op37.jpg"}, {"id": "o38", "dim": "staff", "title": "招聘培训人员", "desc": "对现场工作人员进行入职培训，熟悉本企业生产经营状况，熟悉企业花名册人员，熟悉实质性运营文书的编制和存放。", "ref": "（十三）", "page": 28, "img": "assets/op38.jpg"}, {"id": "o39", "dim": "staff", "title": "屏风工位铭牌", "desc": "为员工制作屏风名牌（屏风风格将根据企业Logo的色系不同请设计师进行设计），标识该座位的办公人员，以保存工作痕迹。", "ref": "（十三）", "page": 29, "img": "assets/op39.jpg"}, {"id": "o40", "dim": "staff", "title": "制作员工台牌", "desc": "为花名册内员工制作台牌（台牌风格将根据企业Logo的色系请设计师进行设计），开会时放置在会议桌，日常工作时摆放在工位，作为在合作区工作痕迹的重要标识。", "ref": "（十三）", "page": 29, "img": "assets/op40.jpg"}, {"id": "o41", "dim": "staff", "title": "员工工作证", "desc": "为公司人员花名册内员工制作工作证（工作证风格将根据企业Logo的色系请设计师进行设计），如总部已有现成版本，提交名单由总部统一订制。", "ref": "（十三）", "page": 30, "img": "assets/op41.jpg"}, {"id": "o42", "dim": "staff", "title": "录入人脸门禁", "desc": "将在人脸门禁系统中收录花名册内人员的人脸、指纹或其他个人信息记录、人事信息，记录进出办公室的出入记录，保存相关数据备查。", "ref": "（十三）", "page": 30, "img": "assets/op42.jpg"}, {"id": "o43", "dim": "staff", "title": "统计考勤记录", "desc": "人脸识别考勤门禁系统附带考勤功能，成员来合作区进出办公场所时，系统将识别花名册人员人脸信息，同时存入考勤记录系统，并随时与写字楼物业考勤系统共享数据。", "ref": "（十三）", "page": 31, "img": "assets/op43.jpg"}, {"id": "o44", "dim": "staff", "title": "留存高管履职文书", "desc": "编制并留存高管履职承诺书。", "ref": "（五）", "page": 31, "img": "assets/op44.jpg"}, {"id": "o45", "dim": "staff", "title": "管理离职事务", "desc": "现场员工如有离职意向，将向横琴现场管理人员申请，并经审批同意后，报送企业人事部门，并协助办理相关离职手续及工作交接。", "ref": "（八）", "page": 32, "img": "assets/op45.jpg"}, {"id": "o46", "dim": "staff", "title": "编制工作清单", "desc": "现场招聘的工作人员，将实行工作清单制，参考本工作指引的要求，对横琴办公空间实际工作的人员编制详细的工作清单。", "ref": "（十三）", "page": 32, "img": "assets/op46.jpg"}, {"id": "o47", "dim": "staff", "title": "组织集体活动", "desc": "不定期为在合作区工作的现场人员举行集体活动。", "ref": "", "page": 32, "img": "assets/op47.jpg"}, {"id": "o48", "dim": "fin", "title": "编制财管制度", "desc": "为入驻企业编制财务管理制度，并存档于横琴办公室。", "ref": "（六）", "page": 33, "img": "assets/op48.jpg"}, {"id": "o49", "dim": "fin", "title": "账务在合作区核算", "desc": "所有账务处理、纳税申报、发票开具均在横琴进行。", "ref": "（十五）", "page": 34, "img": "assets/op49.jpg"}, {"id": "o50", "dim": "fin", "title": "发票在合作区开具", "desc": "所有发票保证在合作区开具，将在办公室安装入驻企业税控开票系统的电脑及发票打印机，同步列入固定资产清单。", "ref": "（十六）", "page": 34, "img": "assets/op50.jpg"}, {"id": "o51", "dim": "fin", "title": "存档财务资料", "desc": "企业凭证、报表、账簿、发票、收入结算底稿等保存在横琴办公室，包括计算机等电子设备形成、传输和存储的电子会计档案，保证现场可以提供电子账套等（拍照打印凭证照片）。", "ref": "（十五）", "page": 35, "img": "assets/op51.jpg"}, {"id": "o52", "dim": "fin", "title": "存档机构报告", "desc": "中介机构等对本企业做出的重要报告、出具的审计、评估等重要文件材料。", "ref": "（十六）", "page": 35, "img": "assets/op52.jpg"}, {"id": "o53", "dim": "fin", "title": "证照印章管理", "desc": "包括公司证照、印章、各级政府批文等，编制使用审批流程、使用登记表，严格做好印章使用和保管工作，编制印章使用登记表，确保先授权再使用后留存的制度。", "ref": "（十五）", "page": 36, "img": "assets/op53.jpg"}, {"id": "o54", "dim": "fin", "title": "编制预算决算", "desc": "年度开始前编制下一年度财务预算；年度结束后进行上一年度财务结算。", "ref": "（六）", "page": 36, "img": "assets/op54.jpg"}, {"id": "o55", "dim": "fin", "title": "借款放款合同", "desc": "存档与公司经营有关的资金借贷合同。", "ref": "（六）", "page": 37, "img": "assets/op55.jpg"}, {"id": "o56", "dim": "fin", "title": "银行账户说明", "desc": "说明企业在银行开立账户的情况（在基本户打印企业存款结算账户明细）、企业进行主营业务结算的账户及相关说明。", "ref": "（十四）", "page": 37, "img": "assets/op56.jpg"}, {"id": "o57", "dim": "fin", "title": "银行对账单等", "desc": "说明企业主营业务结算相关证明材料。", "ref": "（十六）", "page": 38, "img": "assets/op57.jpg"}, {"id": "o58", "dim": "fin", "title": "登记档案使用", "desc": "对公司财务档案形成严格的借阅登记制度。", "ref": "（十五）", "page": 38, "img": "assets/op58.jpg"}, {"id": "o59", "dim": "fin", "title": "配置保险柜", "desc": "独立办公室档案柜配置保险箱，专门保管企业印章及其他重要物品。", "ref": "（十五）", "page": 39, "img": "assets/op59.jpg"}, {"id": "o60", "dim": "prop", "title": "编制固定资产清单", "desc": "盘点固定资产，编制固定资产清单收录保存。一些企业的资产已登记在其名下但不在合作区，如果符合行业生产经营活动常规或者符合相关资产特征，对该部分资产是否在合作区不作硬性要求。", "ref": "（十七）", "page": 39, "img": "assets/op60.jpg"}, {"id": "o61", "dim": "prop", "title": "编制无形资产清单", "desc": "跟进专利申请进度，存档专利申请回执、受理回执，并编制无形资产清单收录保存。", "ref": "（十八）", "page": 40, "img": "assets/op61.jpg"}, {"id": "o62", "dim": "prop", "title": "权属登记证书", "desc": "相关资产登记在企业名下的权属登记证书或相关证明文件等资料。", "ref": "（十七）（十八）", "page": 40, "img": "assets/op62.jpg"}, {"id": "o63", "dim": "prop", "title": "制作固定资产标签", "desc": "包括但不限于电脑等归属于企业的固定资产，统一标识所属企业的固定资产标签。", "ref": "（十七）", "page": 41, "img": "assets/op63.jpg"}, {"id": "o64", "dim": "prop", "title": "打印系统", "desc": "盘点固定资产，编制固定资产清单收录保存。一些企业的资产已登记在其名下但不在合作区，如果符合行业生产经营活动常规或者符合相关资产特征，对该部分资产是否在合作区不作硬性要求。", "ref": "（十七）", "page": 41, "img": "assets/op64.jpg", "flag": "该条说明文字与“编制固定资产清单”相同，疑为内容重复，请以主管部门口径为准。"}, {"id": "o65", "dim": "prop", "title": "员工办公设备", "desc": "为来自合作区的现场工作人员配备工位、电脑设备等。", "ref": "（十七）", "page": 42, "img": "assets/op65.jpg"}]};
-
-/* ================= 存储 ================= */
-const STORE_KEY = 'hq_ssyy_workbench_v1';
-const STATUS_LABEL = {done:'已达成', part:'部分达成', todo:'未达成', na:'不适用'};
-const OP_LABEL = {done:'已落实', part:'进行中', todo:'未开展', na:'不适用'};
-const STATUS_ORDER = ['done','part','todo','na'];
-
-function blankState(){
-  return {mode:'self', info:{name:'',code:'',year:'',owner:'',phone:'',addr:'',regaddr:'',industry:'',legal:'',staff:'',social:'',contact:''}, self:{}, review:{}, docs:{}, vars:{}, ai:{baseUrl:'',apiKey:'',model:''}};
-}
-let S = load();
-function load(){
-  try{
-    const raw = localStorage.getItem(STORE_KEY);
-    if(!raw) return blankState();
-    const o = JSON.parse(raw), b = blankState();
-    return {mode:o.mode==='review'?'review':'self', info:Object.assign(b.info,o.info||{}), self:o.self||{}, review:o.review||{}, docs:o.docs||{}, vars:o.vars||{}, ai:Object.assign(b.ai,o.ai||{})};
-  }catch(e){ return blankState(); }
-}
-function save(){
-  try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){}
-}
-function record(){ return S[S.mode] || (S[S.mode] = {}); }
-function getRec(id){ return record()[id] || {s:'', n:''}; }
-function setStatus(id, s){
-  const r = record(); const cur = r[id] || {s:'', n:''};
-  cur.s = (cur.s === s) ? '' : s;
-  r[id] = cur; save(); render();
-}
-function setNote(id, n){
-  const r = record(); const cur = r[id] || {s:'', n:''};
-  cur.n = n; r[id] = cur; save();
-}
-function setInfo(k, v){ S.info[k] = v; save(); }
-function setMode(m){ S.mode = m; save(); render(); }
-
-/* ================= 工具 ================= */
-const DIMS = Object.fromEntries(DATA.dims.map(d=>[d.key,d]));
 const CK = DATA.checklist, OPS = DATA.ops;
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function pct(a,b){ return b? Math.round(a/b*100) : 0; }
-function isReview(){ return S.mode==='review'; }
-function statusLabel(type, s){ if(!s) return '未标记'; return (type==='op'?OP_LABEL:STATUS_LABEL)[s] || s; }
-function toast(msg){
-  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on');
-  clearTimeout(window.__tt); window.__tt = setTimeout(()=>t.classList.remove('on'), 1800);
-}
-function dimIcon(key, color){
-  const c = color || '#1560BD';
-  const paths = {
-    building:'<path d="M5 21V7l7-4v18M12 21V10l7 3v8M3 21h18M8 10h1M8 14h1M8 18h1M15 15h1M15 18h1" stroke="'+c+'" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    users:'<circle cx="9" cy="8" r="3.2" stroke="'+c+'" stroke-width="1.9" fill="none"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M16 5.2a3 3 0 010 5.8M17.5 14.8c1.7.7 3 2.5 3 5.2" stroke="'+c+'" stroke-width="1.9" fill="none" stroke-linecap="round"/>',
-    ledger:'<rect x="4.5" y="3.5" width="15" height="17" rx="2.5" stroke="'+c+'" stroke-width="1.9" fill="none"/><path d="M8 8h8M8 12h8M8 16h5" stroke="'+c+'" stroke-width="1.9" stroke-linecap="round"/>',
-    box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="'+c+'" stroke-width="1.9" fill="none" stroke-linejoin="round"/>'
-  };
-  return '<svg viewBox="0 0 24 24">'+(paths[key]||'')+'</svg>';
-}
-function stats(scope){
-  // scope: 'ck' | 'op'
-  const list = scope==='ck'? CK : OPS;
-  const r = record(); let c = {done:0,part:0,todo:0,na:0,none:0,total:list.length};
-  list.forEach(x=>{ const s = (r[x.id]||{}).s; if(s && c[s]!==undefined) c[s]++; else c.none++; });
-  c.marked = c.done+c.part+c.todo+c.na;
-  c.score = c.total - c.na > 0 ? (c.done + c.part*0.5) / (c.total - c.na) : 0;
-  c.pct = Math.round(c.score*100);
-  return c;
-}
-function dimStats(scope, dim){
-  const list = (scope==='ck'?CK:OPS).filter(x=>x.dim===dim);
-  const r = record(); let c={done:0,part:0,todo:0,na:0,none:0,total:list.length};
-  list.forEach(x=>{ const s=(r[x.id]||{}).s; if(s&&c[s]!==undefined)c[s]++; else c.none++; });
-  c.marked=c.done+c.part+c.todo+c.na;
-  c.score = c.total-c.na>0 ? (c.done+c.part*0.5)/(c.total-c.na) : 0;
-  c.pct = Math.round(c.score*100);
-  return c;
-}
+const DIMS = {}; DATA.dims.forEach(d=>DIMS[d.key]=d);
+const STATUS_LABEL = {done:'已达成',part:'部分达成',todo:'未达成',na:'不适用'};
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ================= 路由 ================= */
-const VIEWS = ['home','policy','checklist','ops','gen','report'];
-let ui = {ckDim:'all', ckStatus:'all', opDim:'all', opStatus:'all'};
-function route(){
-  let h = (location.hash||'#/home').replace('#/','');
-  if(!VIEWS.includes(h)) h='home';
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
-  document.getElementById('v-'+h).classList.add('on');
-  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.v===h));
-  render();
-  window.scrollTo({top:0,behavior:'instant'});
+const KEY='hq_guided_flow_v1';
+function blank(){
+  return { step:0, info:{name:'',code:'',year:'',owner:'',phone:'',industry:'',legal:'',addr:'',regaddr:'',staff:'',social:''},
+    judge:{reg:'yes',type:'resident',onlyReg:'no',biz:'yes'},
+    assess:{prod:{},staff:{},fin:{},prop:{}},
+    rec:{}, docs:{}, vars:{},
+    ai:{baseUrl:'',apiKey:'',model:''} };
 }
-window.addEventListener('hashchange', route);
+let S = blank();
+try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); S=Object.assign(blank(),o); S.info=Object.assign(blank().info,o.info||{}); S.judge=Object.assign(blank().judge,o.judge||{}); S.assess=Object.assign(blank().assess,o.assess||{}); S.ai=Object.assign(blank().ai,o.ai||{}); } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2200); }
+function record(){ return S.rec; }
 
-function render(){
-  document.getElementById('modeSelf').classList.toggle('on', !isReview());
-  document.getElementById('modeReview').classList.toggle('on', isReview());
-  document.getElementById('modeSelf').classList.toggle('review', false);
-  document.getElementById('modeReview').classList.toggle('review', isReview());
-  const h = (location.hash||'#/home').replace('#/','');
-  if(h==='home') renderHome();
-  if(h==='policy') renderPolicy();
-  if(h==='checklist') renderChecklist();
-  if(h==='ops') renderOps();
-  if(h==='gen') renderGen();
-  if(h==='report') renderReport();
-}
+/* 四要素自测题目与关联材料 */
+const ASSESS = {
+  prod: { checks:[['p1','在合作区拥有固定的生产经营场所'],['p2','拥有必要的生产经营设备设施'],['p3','主要生产经营地点在合作区，或实施实质性全面管理和控制的机构在合作区'],['p4','以本企业名义对外订立合同']], mat:['c01','c02','c03','c04','c05','c06','c07'] },
+  staff:{ checks:[['s1','有满足生产经营需要的从业人员在合作区实际工作'],['s2','与员工依法签订劳动合同'],['s3','工资薪金通过合作区开立的银行账户发放'],['s4','在合作区缴满规定期限社会保险']], mat:['c08','c09','c10','c11','c12','c13'] },
+  fin:  { checks:[['f1','会计凭证、账簿、财务报表等会计档案存放在合作区'],['f2','基本存款账户开立在合作区'],['f3','主营业务结算账户开立在合作区'],['f4','账务核算完整，能提供完整财务资料']], mat:['c14','c15','c16'] },
+  prop: { checks:[['r1','企业拥有所有权或使用权的财产在合作区实际使用'],['r2','或接受合作区机构实质性全面管理和控制'],['r3','财产与生产经营活动相匹配']], mat:['c17','c18'] }
+};
+const DIM_NAMES={prod:'生产经营',staff:'人员',fin:'账务',prop:'财产'};
+const STEPS=['开始','企业信息','适用判定','四要素自测','准备材料','汇总导出'];
+const STEP_SUB=['先看流程','2 分钟','3 分钟','5 分钟','按项对照','导出留档'];
 
-/* ================= 视图：首页 ================= */
-function renderHome(){
-  const ck = stats('ck'), op = stats('op');
-  const overall = Math.round(((ck.score*CK.length)+(op.score*OPS.length))/(CK.length+OPS.length)*100);
-  const i = S.info;
-  const modeName = isReview()? '核查评估' : '企业自查';
-  let html = `
-  <div class="hero">
-    <div class="hero-l">
-      <div class="kicker">横琴粤澳深度合作区 · 实质性运营辅导</div>
-      <h1>企业合规运营指导工作台</h1>
-      <p>依据 2023 年第 1 号公告“四要素合一”判定要求，把政策口径、18 项核查资料清单与 65 条实操参考整理为可逐项对照的工作台。当前记录层：<b>${modeName}</b>，所有勾选与备注自动保存在本机浏览器。</p>
-      <div class="hero-chips"><span>四要素合一</span><span>负面判定一票否决</span><span>自行判定 · 申报承诺 · 留存备查</span><span>企业所得税 / 个人所得税优惠</span></div>
-    </div>
-    <div class="hero-r">
-      <div class="hero-stats">
-        <div class="hs"><b>${overall}%</b><span>综合达成度</span></div>
-        <div class="hs"><b>${ck.done}/${CK.length}</b><span>资料清单达成</span></div>
-        <div class="hs"><b>${op.done}/${OPS.length}</b><span>实操参考达成</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sec-title"><h2>企业基本信息</h2><small>用于汇总表与打印页眉，仅保存在本机</small></div>
-  <div class="card pad">
-    <div class="info-grid">
-      <div class="field"><label>企业名称</label><input value="${esc(i.name)}" oninput="setInfo('name',this.value)" placeholder="请输入企业全称"></div>
-      <div class="field"><label>统一社会信用代码</label><input value="${esc(i.code)}" oninput="setInfo('code',this.value)" placeholder="18 位代码"></div>
-      <div class="field"><label>评估年度</label><input value="${esc(i.year)}" oninput="setInfo('year',this.value)" placeholder="如 2025 年度"></div>
-      <div class="field"><label>填报人 / 核查人</label><input value="${esc(i.owner)}" oninput="setInfo('owner',this.value)" placeholder="姓名"></div>
-      <div class="field"><label>联系电话</label><input value="${esc(i.phone)}" oninput="setInfo('phone',this.value)" placeholder="手机或座机"></div>
-      <div class="field"><label>所属行业</label><input value="${esc(i.industry)}" oninput="setInfo('industry',this.value)" placeholder="如 集成电路设计"></div>
-      <div class="field"><label>法定代表人</label><input value="${esc(i.legal)}" oninput="setInfo('legal',this.value)" placeholder="姓名"></div>
-      <div class="field"><label>实际经营地址</label><input value="${esc(i.addr)}" oninput="setInfo('addr',this.value)" placeholder="横琴粤澳深度合作区…"></div>
-      <div class="field"><label>注册地址</label><input value="${esc(i.regaddr)}" oninput="setInfo('regaddr',this.value)" placeholder="营业执照住所"></div>
-      <div class="field"><label>在职人数（人）</label><input value="${esc(i.staff)}" oninput="setInfo('staff',this.value)" placeholder="如 30"></div>
-      <div class="field"><label>在合作区参保人数（人）</label><input value="${esc(i.social)}" oninput="setInfo('social',this.value)" placeholder="如 28"></div>
-    </div>
-  </div>
-
-  <div class="sec-title"><h2>四要素达标总览</h2><small>点击卡片进入对应维度清单</small></div>
-  <div class="dims">
-    ${DATA.dims.map(d=>{
-      const a=dimStats('ck',d.key), b=dimStats('op',d.key);
-      return `<div class="card dim-card" onclick="goDim('${d.key}')">
-        <div class="top"><div class="dim-ico" style="background:${d.color}1a">${dimIcon(d.icon,d.color)}</div><div><h3 style="color:${d.color}">${d.name}</h3><div class="en">${d.en}</div></div></div>
-        <p>${esc(d.desc)}</p>
-        <div class="bar"><i style="width:${a.pct}%;background:${d.color}"></i></div>
-        <div class="dim-stat"><span>资料清单 <b>${a.done+a.part}/${a.total}</b></span><span>${a.pct}%</span></div>
-        <div class="bar" style="height:5px;margin-top:9px"><i style="width:${b.pct}%;background:${d.color};opacity:.55"></i></div>
-        <div class="dim-stat"><span>实操参考 <b>${b.done+b.part}/${b.total}</b></span><span>${b.pct}%</span></div>
-        <div class="go" style="color:${d.color}">查看资料清单 →</div>
-      </div>`;
-    }).join('')}
-  </div>
-
-  <div class="sec-title"><h2>从业人员达标自测</h2><small>依据公告“人员在合作区”口径</small></div>
-  <div class="card pad">
-    <div class="calc">
-      <div>
-        <div class="calc-inputs">
-          <div class="field"><label>全年季度平均从业人数（人）</label><input id="calcN" type="number" min="0" step="1" placeholder="含劳动关系 + 劳务派遣" oninput="calc()"></div>
-          <div class="field"><label>其中在合作区缴满 6 个月以上社保人数</label><input id="calcM" type="number" min="0" step="1" placeholder="当年度" oninput="calc()"></div>
-        </div>
-        <table class="rule-table">
-          <tr><th>企业规模（从业人数）</th><th>年度内需满足人数</th></tr>
-          <tr><td>≤ 10 人</td><td>≥ 3 人</td></tr>
-          <tr><td>10 人 &lt; 人数 ≤ 100 人</td><td>≥ 30%</td></tr>
-          <tr><td>&gt; 100 人</td><td>≥ 30 人</td></tr>
-        </table>
-        <div class="pol-note">从业人数包括与企业建立劳动关系的用工人数和接受劳务派遣用工人数，按企业全年的季度平均值确定。工资薪金须通过本企业在合作区开立的银行账户发放。</div>
-      </div>
-      <div class="calc-res" id="calcRes">
-        <div class="muted" style="font-size:12.5px;font-weight:700">自测结果</div>
-        <div class="big" style="color:#5B6E88">请输入人数</div>
-        <div>系统将按上表规则自动计算达标所需人数，并判断当前参保人数是否满足要求。</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sec-title"><h2>使用说明与重要提示</h2></div>
-  <div class="card pad">
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px" class="tips3">
-      <div style="background:#F3F8FF;border-radius:12px;padding:14px 16px"><b style="color:var(--blue)">01 先看政策再对照</b><p style="margin:6px 0 0;font-size:13px;color:#3D5068">“政策解读”页给出四要素的公告条款与深度解读，先明确判定口径，再逐项准备。</p></div>
-      <div style="background:#F0FAF7;border-radius:12px;padding:14px 16px"><b style="color:var(--ok)">02 清单为导向</b><p style="margin:6px 0 0;font-size:13px;color:#3D5068">18 项资料清单是核查对照主线；65 条实操参考为资料整理与日常佐证提供做法，均为“仅供参考、不作强制要求”。</p></div>
-      <div style="background:#FFF7EA;border-radius:12px;padding:14px 16px"><b style="color:var(--part)">03 留痕可查</b><p style="margin:6px 0 0;font-size:13px;color:#3D5068">企业自行判定、申报承诺、资料留存备查；建议按清单顺序整理、编制目录、标注页码并装订成册。</p></div>
-    </div>
-    <div class="hr"></div>
-    <p style="margin:0 0 6px;font-size:13.5px"><b>核心原则：</b>${esc(DATA.tips.principle)}</p>
-    <p style="margin:0;font-size:13.5px"><b>责任声明：</b>${esc(DATA.tips.liability)}</p>
-    <div class="footer">本工作台围绕实质性运营判定口径整理，仅作辅导参考，不替代现行政策文件及主管部门口径。</div>
-  </div>`;
-  document.getElementById('v-home').innerHTML = html;
-  calc();
-}
-function goDim(k){ ui.ckDim = k; ui.ckStatus='all'; location.hash='#/checklist'; }
-
-function calc(){
-  const n = parseFloat(document.getElementById('calcN')?.value);
-  const m = parseFloat(document.getElementById('calcM')?.value);
-  const box = document.getElementById('calcRes'); if(!box) return;
-  if(isNaN(n) || n<=0){ box.className='calc-res'; box.innerHTML='<div class="muted" style="font-size:12.5px;font-weight:700">自测结果</div><div class="big" style="color:#5B6E88">请输入人数</div><div>系统将按上表规则自动计算达标所需人数，并判断当前参保人数是否满足要求。</div>'; return; }
-  let need, rule;
-  if(n<=10){ need=3; rule='从业人数 ≤ 10 人，年度需满足人数 ≥ 3 人'; }
-  else if(n<=100){ need=Math.ceil(n*0.3-1e-9); rule='10 人 ＜ 从业人数 ≤ 100 人，年度需 ≥ 30%（即 ≥ '+need+' 人）'; }
-  else { need=30; rule='从业人数 ＞ 100 人，年度需 ≥ 30 人'; }
-  if(isNaN(m)){ box.className='calc-res'; box.innerHTML='<div class="muted" style="font-size:12.5px;font-weight:700">第一步 · 达标门槛</div><div class="big" style="color:var(--blue)">需 ≥ '+need+' 人</div><div>'+rule+'。请继续填写在合作区缴满 6 个月以上社保的人数。</div>'; return; }
-  const ok = m>=need;
-  box.className='calc-res '+(ok?'ok':'no');
-  box.innerHTML='<div class="muted" style="font-size:12.5px;font-weight:700">自测结果</div><div class="big">'+(ok?'✓ 人数条件达标':'✗ 人数条件未达标')+'</div><div>'+rule+'；当前在合作区缴满 6 个月以上社保人数 <b>'+m+'</b> 人，'+(ok?'满足人数下限要求。仍须同时满足：人员在合作区实际工作、工资由合作区开立账户发放。':'尚缺 <b>'+(need-m)+'</b> 人。请注意：人数达标不等于自动达标，还须人员在合作区实际工作、工资由合作区开立账户发放。')+'</div>';
-}
-
-/* ================= 视图：政策 ================= */
-function renderPolicy(){
-  const P = DATA.policy;
-  let html = `
-  <div class="policy-hero">
-    <h2>${esc(P.docTitle)}</h2>
-    <p>${esc(P.docIntro)}</p>
-    <p style="margin-top:8px"><b>适用对象：</b>${esc(P.scope)}</p>
-    <div class="pol-res no-print">
-      <span class="res-label">政策原文：</span>
-      <a class="primary" href="assets/policy_notice_2023_1.pdf" download="横琴实质性运营公告2023年第1号.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>下载政策原文 PDF（16页 · 含附件）</a>
-      <a href="https://guangdong.chinatax.gov.cn/gdsw/gfxwjzhhq/2023-02/01/content_ea4943b603a548cc8ea0416a9f13ef4a.shtml" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>查看官网原文</a>
-      <span class="res-src">来源：国家税务总局横琴粤澳深度合作区税务局等五部门 · 2023年2月1日</span>
-    </div>
-  </div>
-  <div class="sec-title"><h2>三项判定原则</h2><small>核心条款 · 负面判定 · 特殊情形</small></div>
-  <div class="prin-grid">
-    ${P.principles.map((p,idx)=>`<div class="card prin ${idx===1?'warn':idx===2?'cyan':''}"><span class="chip ${idx===1?'red':idx===2?'cyan':'blue'}">${esc(p.tag)}</span><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p></div>`).join('')}
-  </div>
-  <div class="sec-title"><h2>四要素深度解读</h2><small>如何界定“在合作区”</small></div>
-  ${DATA.dims.map(d=>{ const q=P.dims[d.key]; return `
-    <div class="card pol-block">
-      <div class="pol-head"><div class="dim-ico" style="background:${d.color}1a;width:34px;height:34px">${dimIcon(d.icon,d.color)}</div><h3 style="color:${d.color}">${d.name} · ${esc(q.q)}</h3></div>
-      <div class="pol-body">
-        <div class="quote">${esc(q.quote)}</div>
-        <b style="font-size:13.5px;color:var(--navy)">核心内涵深度解读</b>
-        <ul>${q.points.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
-        <div class="pol-note"><b>要点：</b>${esc(q.note)}</div>
-      </div>
-    </div>`; }).join('')}
-  <div class="sec-title"><h2>核心合规要求与重要提示</h2></div>
-  <div class="card pad">
-    <p style="margin:0 0 10px"><span class="chip blue">资料完整归档 · 装订成册备查</span></p>
-    <p style="margin:0 0 10px;font-size:14px">${esc(DATA.checklistMeta.requirement)}</p>
-    <p style="margin:0 0 10px;font-size:13.5px;color:#3D5068"><b>整理建议：</b>${esc(DATA.checklistMeta.advice)}</p>
-    <div class="hr"></div>
-    <p style="margin:0 0 8px;font-size:13.5px"><b>参考与建议：</b>${esc(DATA.tips.advice)}</p>
-    <p style="margin:0 0 8px;font-size:13.5px"><b>责任声明与争议解决：</b>${esc(DATA.tips.liability)}</p>
-    <p style="margin:0 0 8px;font-size:13.5px"><b>核心原则：</b>${esc(DATA.tips.principle)}</p>
-    <p style="margin:0;font-size:13.5px"><b>联合核查：</b>${esc(DATA.tips.closing)}</p>
-  </div>`;
-  document.getElementById('v-policy').innerHTML = html;
-}
-
-/* ================= 视图：资料清单 ================= */
-function renderChecklist(){
-  const c = stats('ck');
-  const dims = ['all', ...DATA.dims.map(d=>d.key)];
-  const statuses = [['all','全部'],['done','已达成'],['part','部分达成'],['todo','未达成'],['na','不适用'],['none','未标记']];
-  let list = CK.filter(x=> (ui.ckDim==='all'||x.dim===ui.ckDim) );
-  list = list.filter(x=>{
-    const s=(record()[x.id]||{}).s || 'none';
-    return ui.ckStatus==='all' || s===ui.ckStatus;
-  });
-  let groups = DATA.dims.map(d=>({d, items:list.filter(x=>x.dim===d.key)})).filter(g=>g.items.length);
-  let html = `
-  <div class="sec-title" style="margin-top:4px"><h2>企业实质性运营核查资料清单</h2><small>共 ${CK.length} 项 · 逐项对照勾选</small></div>
-  <div class="card pad" style="padding:14px 18px;margin-bottom:14px">
-    <div style="font-size:13.2px;color:#3D5068"><b style="color:var(--blue)">管理方式：</b>${esc(DATA.checklistMeta.requirementShort)}——“自行判定、申报承诺、相关资料留存备查”。${esc(DATA.checklistMeta.advice)}</div>
-  </div>
-  <div class="toolbar no-print">
-    <div class="filters">
-      ${dims.map(k=>{ const n = k==='all'? ckDimCount(k) : ckDimCount(k); return `<button class="fbtn ${ui.ckDim===k?'on':''}" onclick="ui.ckDim='${k}';render()">${k==='all'?'全部维度':DIMS[k].name}<span class="n">${n}</span></button>`; }).join('')}
-    </div>
-    <div class="stat-pills">
-      <span class="pill all">合计 <b>${c.total}</b></span><span class="pill ok">已达成 <b>${c.done}</b></span><span class="pill part">部分 <b>${c.part}</b></span><span class="pill todo">未达成 <b>${c.todo}</b></span><span class="pill na">不适用 <b>${c.na}</b></span>
-    </div>
-  </div>
-  <div class="toolbar no-print" style="margin-top:-4px">
-    <div class="filters">${statuses.map(([k,t])=>`<button class="fbtn ${ui.ckStatus===k?'on':''}" onclick="ui.ckStatus='${k}';render()">${t}</button>`).join('')}</div>
-    <span class="muted" style="font-size:12.5px">当前显示 ${list.length} 项 · 记录层：${isReview()?'核查评估':'企业自查'}</span>
-  </div>
-  ${groups.length? groups.map(g=>`
-    <div class="check-group">
-      <div class="check-dim"><span class="dim-ico" style="background:${g.d.color}1a;width:30px;height:30px">${dimIcon(g.d.icon,g.d.color)}</span><h3 style="color:${g.d.color}">${g.d.name}方面</h3><span class="line"></span><span class="muted" style="font-size:12.5px">${g.items.length} 项</span></div>
-      ${g.items.map(x=>ckCard(x)).join('')}
-    </div>`).join('') : '<div class="card pad empty">当前筛选条件下没有事项，可切换维度或状态查看。</div>'}
-  <div class="footer">清单条目整理自企业实质性运营核查资料清单。</div>`;
-  document.getElementById('v-checklist').innerHTML = html;
-}
-function ckDimCount(k){ return k==='all'? CK.length : CK.filter(x=>x.dim===k).length; }
-function ckCard(x){
-  const r = getRec(x.id), s = r.s||'';
-  const d = DIMS[x.dim];
-  const ops = OPS.filter(o=>o.dim===x.dim && o.ref.includes(x.no));
-  const cls = s? s : '';
-  return `<div class="card ck ${cls}" id="card-${x.id}">
-    <div class="ck-no" style="background:${d.color}14;color:${d.color}">${x.no}</div>
-    <div class="ck-main">
-      <h4>${esc(x.title)} <span class="chip" style="background:${d.color}14;color:${d.color}">${d.name}</span></h4>
-      <p>${esc(x.text)}</p>
-      ${ops.length?`<div class="refs">相关实操参考：${ops.slice(0,8).map(o=>`<a onclick="jumpOp('${o.id}')">${esc(o.title)}</a>`).join('')}${ops.length>8?' 等 '+ops.length+' 条':''}</div>`:''}
-      ${DATA.checklistMeta.purpose[x.dim] && (x.no==='（七）'||x.no==='（十三）'||x.no==='（十六）'||x.no==='（十八）')?`<div class="refs">维度目的：${esc(DATA.checklistMeta.purpose[x.dim])}</div>`:''}
-    </div>
-    <div class="ck-side">
-      <div class="seg" role="group" aria-label="达成状态">
-        ${STATUS_ORDER.map(k=>`<button data-s="${k}" class="${s===k?'on':''}" onclick="setStatus('${x.id}','${k}')">${STATUS_LABEL[k]}</button>`).join('')}
-      </div>
-      <textarea class="note" rows="2" placeholder="${isReview()?'核查意见 / 问题记录':'佐证存放位置 / 责任人 / 备注'}" oninput="setNote('${x.id}',this.value)">${esc(r.n||'')}</textarea>
-      <button class="btn ghost sm" style="width:100%;justify-content:center" onclick="gotoGen('${x.id}')">${typeof DOC_TPL!=='undefined'&&DOC_TPL['${x.id}']?'AI 辅助生成材料'+(S.docs&&S.docs['${x.id}']?' · 已生成':''):'查看准备要求'}</button>
-    </div>
-  </div>`;
-}
-
-/* ================= 视图：实操参考 ================= */
-function renderOps(){
-  const c = stats('op');
-  const dims = ['all', ...DATA.dims.map(d=>d.key)];
-  const statuses = [['all','全部'],['done','已落实'],['part','进行中'],['todo','未开展'],['na','不适用'],['none','未标记']];
-  let list = OPS.filter(x=> ui.opDim==='all'||x.dim===ui.opDim );
-  list = list.filter(x=>{ const s=(record()[x.id]||{}).s||'none'; return ui.opStatus==='all'||s===ui.opStatus; });
-  let groups = DATA.dims.map(d=>({d, items:list.filter(x=>x.dim===d.key)})).filter(g=>g.items.length);
-  let html = `
-  <div class="sec-title" style="margin-top:4px"><h2>实操指南 · 资料参考</h2><small>共 ${OPS.length} 条 · 仅供参考、不作强制要求</small></div>
-  <div class="card pad" style="padding:14px 18px;margin-bottom:14px">
-    <div style="font-size:13.2px;color:#3D5068"><b style="color:var(--blue)">使用提示：</b>以下 65 条是各类佐证材料的整理思路与日常动作示例，<b>仅供参考、不作强制要求</b>。每条标注了对应的资料清单条目（括号编号），点击图片可放大查看。</div>
-  </div>
-  <div class="toolbar no-print">
-    <div class="filters">
-      ${dims.map(k=>`<button class="fbtn ${ui.opDim===k?'on':''}" onclick="ui.opDim='${k}';render()">${k==='all'?'全部维度':DIMS[k].name}<span class="n">${k==='all'?OPS.length:OPS.filter(o=>o.dim===k).length}</span></button>`).join('')}
-    </div>
-    <div class="stat-pills">
-      <span class="pill all">合计 <b>${c.total}</b></span><span class="pill ok">已落实 <b>${c.done}</b></span><span class="pill part">进行中 <b>${c.part}</b></span><span class="pill todo">未开展 <b>${c.todo}</b></span><span class="pill na">不适用 <b>${c.na}</b></span>
-    </div>
-  </div>
-  <div class="toolbar no-print" style="margin-top:-4px">
-    <div class="filters">${statuses.map(([k,t])=>`<button class="fbtn ${ui.opStatus===k?'on':''}" onclick="ui.opStatus='${k}';render()">${t}</button>`).join('')}</div>
-    <span class="muted" style="font-size:12.5px">当前显示 ${list.length} 条 · 记录层：${isReview()?'核查评估':'企业自查'}</span>
-  </div>
-  ${groups.length? groups.map(g=>`
-    <div class="check-dim"><span class="dim-ico" style="background:${g.d.color}1a;width:30px;height:30px">${dimIcon(g.d.icon,g.d.color)}</span><h3 style="color:${g.d.color}">Part ${['01','02','03','04'][DATA.dims.findIndex(z=>z.key===g.d.key)]} · ${g.d.name}在合作区</h3><span class="line"></span><span class="muted" style="font-size:12.5px">${g.items.length} 条</span></div>
-    <div class="ops-grid">${g.items.map(x=>opCard(x)).join('')}</div>`).join('') : '<div class="card pad empty">当前筛选条件下没有条目，可切换维度或状态查看。</div>'}
-  <div class="footer">条目文字与示例配图为配套整理的参考示例，仅供企业参考。</div>`;
-  document.getElementById('v-ops').innerHTML = html;
-}
-function opCard(x){
-  const r = getRec(x.id), s = r.s||'';
-  return `<div class="card op ${''}" id="card-${x.id}">
-    <div class="pic" onclick="openModal('${x.img}','${esc(x.title)}')"><img loading="lazy" src="${x.img}" alt="${esc(x.title)}"></div>
-    <div class="op-body">
-      <h4>${esc(x.title)} ${x.ref?`<span class="chip gray" title="对应资料清单条目">清单${esc(x.ref)}</span>`:''}</h4>
-      <p class="desc">${esc(x.desc)}</p>
-      ${x.flag?`<div class="flag">注：${esc(x.flag)}</div>`:''}
-      <div class="op-foot">
-        <div class="seg mini">${STATUS_ORDER.map(k=>`<button data-s="${k}" class="${s===k?'on':''}" onclick="setStatus('${x.id}','${k}')">${OP_LABEL[k]}</button>`).join('')}</div>
-        <textarea class="note" rows="1" placeholder="${isReview()?'核查意见 / 问题记录':'落实情况 / 佐证说明'}（选填）" oninput="setNote('${x.id}',this.value)">${esc(r.n||'')}</textarea>
-      </div>
-    </div>
-  </div>`;
-}
-function jumpOp(id){
-  ui.opDim='all'; ui.opStatus='all'; location.hash='#/ops';
-  setTimeout(()=>{ const el=document.getElementById('card-'+id); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.style.boxShadow='0 0 0 3px rgba(46,123,230,.45)'; setTimeout(()=>el.style.boxShadow='',2200);} },120);
-}
-
-/* ================= 视图：汇总导出 ================= */
-function renderReport(){
-  const ck = stats('ck'), op = stats('op');
-  const overall = Math.round(((ck.score*CK.length)+(op.score*OPS.length))/(CK.length+OPS.length)*100);
-  const i = S.info, modeName = isReview()?'核查评估':'企业自查';
-  const now = new Date(); const ts = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-  const gaps = CK.filter(x=>{const s=(record()[x.id]||{}).s; return s==='todo'||s==='part'||!s;});
-  let html = `
-  <div class="rep-head">
-    <div><h2>${modeName}汇总表</h2><p>横琴粤澳深度合作区实质性运营 · 合规运营指导工作台</p></div>
-    <div style="text-align:right;font-size:12.5px;opacity:.9">生成时间<br><b style="font-size:14px">${ts}</b></div>
-  </div>
-  <div class="rep-meta">
-    <div><span>企业名称</span><b>${esc(i.name)||'—'}</b></div>
-    <div><span>统一社会信用代码</span><b>${esc(i.code)||'—'}</b></div>
-    <div><span>评估年度</span><b>${esc(i.year)||'—'}</b></div>
-    <div><span>填报人 / 核查人</span><b>${esc(i.owner)||'—'}</b></div>
-    <div><span>联系电话</span><b>${esc(i.phone)||'—'}</b></div>
-    <div><span>记录层</span><b>${modeName}</b></div>
-  </div>
-  <div class="stat-grid">
-    <div class="stat all"><b>${overall}%</b><small>综合达成度</small></div>
-    <div class="stat ok"><b>${ck.done+op.done}</b><small>已达成分项（清单${ck.done}+实操${op.done}）</small></div>
-    <div class="stat part"><b>${ck.part+op.part}</b><small>部分达成 / 进行中</small></div>
-    <div class="stat todo"><b>${ck.todo+op.todo}</b><small>未达成 / 未开展</small></div>
-    <div class="stat na"><b>${ck.na+op.na}</b><small>不适用</small></div>
-  </div>
-
-  <div class="sec-title"><h2>资料清单达成明细（18 项）</h2><small>按维度分组</small></div>
-  <table class="rep">
-    <thead><tr><th style="width:74px">编号</th><th style="width:110px">维度</th><th>资料事项</th><th style="width:92px">状态</th><th style="width:26%">${isReview()?'核查意见 / 问题记录':'佐证存放位置 / 备注'}</th></tr></thead>
-    <tbody>
-      ${CK.map(x=>{ const r=getRec(x.id); const s=r.s||''; return `<tr><td>${x.no}</td><td>${DIMS[x.dim].name}</td><td><b>${esc(x.title)}</b><br><span class="muted" style="font-size:12px">${esc(x.text)}</span></td><td class="st ${s?'st-'+s:'st-none'}">${s?STATUS_LABEL[s]:'未标记'}</td><td>${esc(r.n||'')||'—'}</td></tr>`; }).join('')}
-    </tbody>
-  </table>
-
-  <div class="sec-title"><h2>实操参考达成统计（65 条）</h2></div>
-  <table class="rep">
-    <thead><tr><th>维度</th><th>条目数</th><th>已落实</th><th>进行中</th><th>未开展</th><th>不适用</th><th>未标记</th><th>达成率</th></tr></thead>
-    <tbody>
-      ${DATA.dims.map(d=>{ const s=dimStats('op',d.key); return `<tr><td><b>${d.name}</b></td><td>${s.total}</td><td>${s.done}</td><td>${s.part}</td><td>${s.todo}</td><td>${s.na}</td><td>${s.none}</td><td>${s.pct}%</td></tr>`; }).join('')}
-      <tr style="background:#F5F9FF;font-weight:800"><td>合计</td><td>${op.total}</td><td>${op.done}</td><td>${op.part}</td><td>${op.todo}</td><td>${op.na}</td><td>${op.none}</td><td>${op.pct}%</td></tr>
-    </tbody>
-  </table>
-
-  <div class="sec-title"><h2>重点缺项清单</h2><small>资料清单中未达成、部分达成或尚未标记的条目</small></div>
-  <div class="card pad">
-    ${gaps.length? `<ul style="margin:0;padding-left:20px;font-size:13.5px">${gaps.map(x=>{const s=(record()[x.id]||{}).s; return `<li style="margin:5px 0"><b>${x.no} ${esc(x.title)}</b>（${DIMS[x.dim].name}）— ${s?STATUS_LABEL[s]:'未标记'}</li>`;}).join('')}</ul>` : '<div class="empty" style="padding:14px">资料清单 18 项均已标记为“已达成”或“不适用”。</div>'}
-  </div>
-
-  <div class="actions no-print">
-    <button class="btn primary" onclick="window.print()">打印 / 另存为 PDF</button>
-    <button class="btn ghost" onclick="exportCSV()">导出 CSV 明细</button>
-    <button class="btn ghost" onclick="copySummary()">复制文字摘要</button>
-    <button class="btn ghost" onclick="exportJSON()">备份数据（JSON）</button>
-    <button class="btn ghost" onclick="document.getElementById('importFile').click()">恢复备份</button>
-    <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
-    <button class="btn ghost" style="color:var(--no);border-color:#F0B5AD;margin-left:auto" onclick="resetLayer()">清空当前记录层</button>
-  </div>
-  <p class="muted" style="font-size:12px;margin-top:10px">提示：打印前请在浏览器打印设置中勾选“背景图形”，纸张建议 A4、纵向。企业自查与核查评估为两套独立记录，可在右上角切换后分别导出。</p>
-  <div class="footer">企业应对所提供佐证资料的真实性、完整性和有效性承担全部法律责任。本汇总表由工作台根据填报记录自动生成，仅供辅导参考。</div>`;
-  document.getElementById('v-report').innerHTML = html;
-}
-
-/* ================= 导出/导入 ================= */
-function downloadBlob(name, text, type){
-  const blob = new Blob([text], {type: type||'text/plain;charset=utf-8'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = name; a.style.display='none';
-  document.body.appendChild(a); a.click();
-  setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 400);
-}
-function exportCSV(){
-  const r = record(); const rows = [['类型','编号','维度','事项','状态','备注/佐证']];
-  CK.forEach(x=>{ const q=r[x.id]||{}; rows.push(['资料清单', x.no+x.title, DIMS[x.dim].name, x.text, q.s?STATUS_LABEL[q.s]:'未标记', q.n||'']); });
-  OPS.forEach(x=>{ const q=r[x.id]||{}; rows.push(['实操参考', x.id.toUpperCase()+' '+x.title, DIMS[x.dim].name, x.desc, q.s?OP_LABEL[q.s]:'未标记', q.n||'']); });
-  const csv = '\uFEFF' + rows.map(row=>row.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  downloadBlob('横琴实质性运营_'+(isReview()?'核查评估':'企业自查')+'_明细.csv', csv, 'text/csv;charset=utf-8');
-  toast('CSV 已导出');
-}
-function exportJSON(){
-  downloadBlob('横琴实质性运营_工作台备份_'+new Date().toISOString().slice(0,10)+'.json', JSON.stringify(S, null, 2), 'application/json');
-  toast('备份文件已导出');
-}
-function importJSON(inp){
-  const f = inp.files && inp.files[0]; if(!f) return;
-  const rd = new FileReader();
-  rd.onload = ()=>{ try{ const o=JSON.parse(rd.result); if(!o || typeof o!=='object' || !('self' in o) && !('review' in o)) throw 0; S={mode:o.mode==='review'?'review':'self', info:Object.assign(blankState().info,o.info||{}), self:o.self||{}, review:o.review||{}}; save(); render(); toast('备份已恢复'); }catch(e){ toast('文件格式不正确，恢复失败'); } };
-  rd.readAsText(f); inp.value='';
-}
-function summaryText(){
-  const ck=stats('ck'), op=stats('op'), i=S.info;
-  const overall = Math.round(((ck.score*CK.length)+(op.score*OPS.length))/(CK.length+OPS.length)*100);
-  const gaps = CK.filter(x=>{const s=(record()[x.id]||{}).s; return s==='todo'||s==='part'||!s;});
-  let t = '【横琴实质性运营 · '+(isReview()?'核查评估':'企业自查')+'汇总】\n';
-  t += '企业：'+(i.name||'—')+'｜年度：'+(i.year||'—')+'\n';
-  t += '综合达成度：'+overall+'%\n';
-  t += '资料清单：已达成 '+ck.done+'，部分达成 '+ck.part+'，未达成 '+ck.todo+'，不适用 '+ck.na+'，未标记 '+ck.none+'\n';
-  t += '实操参考：已落实 '+op.done+'，进行中 '+op.part+'，未开展 '+op.todo+'，不适用 '+op.na+'，未标记 '+op.none+'\n';
-  t += '重点缺项：'+(gaps.length? gaps.map(x=>x.no+x.title+'（'+(STATUS_LABEL[(record()[x.id]||{}).s]||'未标记')+'）').join('；') : '无')+'\n';
-  t += '生成时间：'+new Date().toLocaleString('zh-CN');
-  return t;
-}
-function copySummary(){
-  const t = summaryText();
-  const ta = document.createElement('textarea'); ta.value = t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.focus(); ta.select();
-  let ok = false;
-  try{ ok = document.execCommand('copy'); }catch(e){}
-  if(!ok && navigator.clipboard){ navigator.clipboard.writeText(t).then(()=>toast('摘要已复制'),()=>toast('复制失败，请手动选择文本')); }
-  else toast(ok?'摘要已复制':'复制失败，请手动选择文本');
-  document.body.removeChild(ta);
-}
-function resetLayer(){
-  if(!confirm('确定清空“'+(isReview()?'核查评估':'企业自查')+'”记录层中的全部勾选与备注吗？另一记录层不受影响。')) return;
-  S[S.mode] = {}; save(); render(); toast('已清空当前记录层');
-}
-
-/* ================= 弹层 ================= */
-function openModal(src, cap){
-  document.getElementById('modalImg').src = src;
-  document.getElementById('modalCap').textContent = cap||'';
-  document.getElementById('modal').classList.add('on');
-}
-function closeModal(e, force){
-  if(force || e.target.id==='modal'){ document.getElementById('modal').classList.remove('on'); }
-}
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.getElementById('modal').classList.remove('on'); });
-
+/* ===== 引入 AI 材料模板模块（DOC_TPL / SELF_GUIDE / localDoc 等） ===== */
 /* ================= 视图：智能材料（AI 辅助起草 + 自行准备指引） ================= */
 /* 设计口径：AI 只生成企业自主编写的制度、报告、组织架构、花名册、资产清单等材料；
    证照、合同、发票、照片、社保记录、银行流水、会计凭证等实际材料由企业自行准备，不代为生成。 */
 const DOC_TPL = {
   c03: { title: "生产经营概况报告", fields: [["bizType", "企业类型", "有限责任公司 / 外商投资企业"], ["bizScope", "经营范围", "如 集成电路设计、软件开发"], ["mainBiz", "主营业务及产品", "如 芯片设计服务"], ["model", "业务运作模式", "自主研发、委托加工、直销"], ["bizPlace", "主要业务发生地", "横琴粤澳深度合作区"], ["clients", "主要客户及供应商", "如 境内集成电路设计企业"]],
-    g: (v, p) => `${p.name}生产经营概况报告\n\n一、企业基本情况\n${p.name}（统一社会信用代码：${p.code}）企业类型为${v.bizType || "有限责任公司"}，注册地址为${p.regaddr || "【填写注册地址】"}，实际经营地址为${p.addr || "【填写实际经营地址】"}，所属行业为${p.industry || "【填写行业】"}，在职员工${p.staff || "【填写人数】"}人。\n\n二、经营范围与主营业务\n经营范围：${v.bizScope || p.industry || "【填写经营范围】"}。\n主要业务及产品：${v.mainBiz || "【填写主要产品/服务】"}。\n\n三、生产经营场所与设施\n公司实际经营场所位于${p.addr || "【填写实际经营地址】"}，设有办公区、会议室、财务档案存放区等，配备与${p.industry || "主营业务"}相适应的办公及研发设备，场所由本公司实际占有使用。\n\n四、业务运作模式\n${v.model || "公司自主开展产品研发、采购、销售及售后服务，以本公司名义对外签订并履行合同，收入、成本、费用均通过本公司账户核算。"}\n\n五、业务发生地与经营管理\n公司生产经营决策、财务决策、人事决策均在合作区作出，研发、销售、管理等核心业务活动及主要业务发生地为${v.bizPlace || "横琴粤澳深度合作区"}。主要客户及供应商包括：${v.clients || "【填写主要客户、供应商】"}。\n\n六、经营情况\n${p.year || "2026"}年度公司实现营业收入约【填写金额】万元，纳税总额约【填写金额】万元，经营情况与人员配置、场所规模相匹配。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
+    g: (v, p) => `${p.name}生产经营概况报告\n\n一、企业基本情况\n${p.name}（统一社会信用代码：${p.code}）企业类型为${v.bizType || "有限责任公司"}，注册地址为${p.regaddr || "【填写注册地址】"}，实际经营地址为${p.addr || "【填写实际经营地址】"}，所属行业为${p.industry || "【填写行业】"}，在职员工${p.staff || "【填写人数】"}人。\n\n二、经营范围与主营业务\n经营范围：${v.bizScope || p.industry || "【填写经营范围】"}。\n主要业务及产品：${v.mainBiz || "【填写主要产品/服务】"}。\n\n三、生产经营场所与设施\n公司实际经营场所位于${p.addr || "【填写实际经营地址】"}，设有办公区、会议室、财务档案存放区等，配备与${p.industry || "主营业务"}相适应的办公及研发设备，场所由本公司实际占有使用。\n\n四、业务运作模式\n${v.model || "公司自主开展产品研发、采购、销售及售后服务，以本公司名义对外签订并履行合同，收入、成本、费用均通过本公司账户核算。"}\n\n五、业务发生地与经营管理\n公司生产经营决策、财务决策、人事决策均在合作区作出，研发、销售、管理等核心业务活动及主要业务发生地为${v.bizPlace || "横琴粤澳深度合作区"}。主要客户及供应商包括：${v.clients || "【填写主要客户、供应商】"}。\n\n六、经营情况\n${p.year || "2026"}年度公司实现营业收入约【填写金额】万元，纳税总额约【填写金额】万元，经营情况与人員配置、场所规模相匹配。\n\n${p.name}\n${p.year || "2026"}年　　月　　日` },
   c05: { title: "机构设置与高管履职材料", fields: [["org", "内设部门", "综合管理部、财务部、研发部、市场部"], ["execs", "高管名单", "如 张三 执行董事；李四 经理；王五 财务负责人"], ["duty", "履职方式", "在合作区办公，负责经营决策、财务审批、人事任免"], ["meet", "会议机制", "每月召开经营例会，重大事项召开股东会/董事会"]],
     g: (v, p) => {
       const depts = (v.org || "综合管理部、财务部、研发部、市场部").split(/[、,，;；]/).map(s=>s.trim()).filter(Boolean);
@@ -1261,41 +551,338 @@ async function generateAll(){
   }
   genBusy = false; renderGen(); toast(GEN_IDS.length+' 份材料初稿已生成，请逐项核对完善');
 }
-/* ================= 启动 ================= */
-route();
-</script>
-<style id="wmHideCss">
-  [class*="watermark" i],[id*="watermark" i],[class*="doubao-badge" i],[class*="ai-badge" i]{display:none!important}
-</style>
-<script>
-/* 清理宿主页面可能叠加的外部水印标识（仅隐藏位于最上层、文字含“豆包生成/豆包AI”的浮层，不影响本工作台内容） */
-(function(){
-  var RE=/^(豆包生成|豆包.?AI|内容由豆包|由豆包生成|豆包制作)/;
-  var SKIP='.topbar,.view,.footer,.modal,.toast,.sheet';
-  function scan(root){
-    var list;
-    try{ list=(root||document).querySelectorAll('div,span,a,button,img,svg'); }catch(e){ return; }
-    for(var i=0;i<list.length;i++){
-      var e=list[i];
-      if(e.closest && e.closest(SKIP)) continue;
-      var st; try{ st=getComputedStyle(e); }catch(err){ continue; }
-      if(st.position!=='fixed' && st.position!=='absolute') continue;
-      if(st.display==='none' || st.visibility==='hidden') continue;
-      var t=''; try{ t=(e.innerText||e.getAttribute('alt')||'').trim(); }catch(err2){}
-      if(t && t.length<=20 && RE.test(t)){ e.style.setProperty('display','none','important'); }
+/* 覆盖模板模块中依赖旧渲染的函数 */
+function docWord(id){ genCur=id; downloadDoc(); }
+
+let step = S.step||0;
+if(step>5) step=0;
+let curDim='prod', ckFilter='all';
+let openMats={};
+
+function goStep(n){ if(n<0)n=0; if(n>5)n=5; step=n; S.step=n; save(); render(); window.scrollTo({top:0,behavior:'instant'}); }
+function setInfo(k,v){ S.info[k]=v; save(); }
+function setJudge(k,v){ S.judge[k]=v; save(); render(); }
+function setAssess(dim,k,v){ S.assess[dim]=S.assess[dim]||{}; S.assess[dim][k]=v; save(); render(); }
+function setRec(id,field,v){ S.rec[id]=S.rec[id]||{}; S.rec[id][field]=v; save(); }
+function resetAll(){ if(!confirm('确定清空本机保存的全部填写内容，重新开始吗？')) return; S=blank(); S.ai=Object.assign(blank().ai, S.ai); save(); step=0; render(); }
+
+function dimScore(k){ const a=S.assess[k]||{}; const c=ASSESS[k].checks; let sc=0; c.forEach(([id])=>{ const v=a[id]||'no'; sc += v==='yes'?1:v==='part'?0.5:0; }); return {pct:Math.round(sc/c.length*100), allYes:c.every(([id])=>a[id]==='yes'), done:c.filter(([id])=>a[id]).length}; }
+function judgeResult(){
+  const j=S.judge;
+  if(j.reg==='no') return {cls:'no', t:'不适用本公告', d:'本公告适用于注册在合作区的居民企业、居民企业设立在合作区的分支机构以及非居民企业设立在合作区的机构、场所。未在合作区注册的企业不属于本工作台适用范围。'};
+  if(j.onlyReg==='yes') return {cls:'no', t:'负面判定：不属于在合作区实质性运营', d:'仅在合作区注册登记，生产经营、人员、账务、财产任一项不在合作区的居民企业，不得享受合作区企业所得税优惠政策。请先补齐实际经营条件。'};
+  if(j.biz==='no') return {cls:'warn', t:'可能不符合产业项目条件', d:'企业须从事符合条件产业项目，且生产经营、人员、账务、财产均在合作区，才可享受合作区企业所得税优惠政策。建议先向主管部门确认所属产业是否在优惠目录内。'};
+  if(j.type==='branch') return {cls:'ok', t:'需按分支机构口径准备', d:'注册在合作区之外的居民企业在合作区设立分支机构的，该分支机构或机构、场所应当具有生产经营职能，并具备与其生产经营职能相匹配的营业收入、职工薪酬和资产总额，属于在合作区实质性运营。请继续完成四要素自测。'};
+  return {cls:'ok', t:'适用：请继续完成四要素自测', d:'企业从事符合条件产业项目，且生产经营、人员、账务、财产均在合作区，属于在合作区实质性运营。下一步逐项确认四个要素是否满足，并按结果准备材料。'};
+}
+
+/* ===== 渲染 ===== */
+function renderSteps(){
+  document.getElementById('stepbarIn').innerHTML = STEPS.map((s,i)=>{
+    const cls = i===step?'on':(i<step?'done':'');
+    return `<div class="stp ${cls}" onclick="goStep(${i})"><b>${i===0?'·':i}</b><span>${s}<small>${STEP_SUB[i]}</small></span></div>`;
+  }).join('');
+  document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on', i===step));
+}
+
+function render0(){
+  const v=document.getElementById('v0');
+  v.innerHTML = `
+  <div class="hero">
+    <div class="kicker">横琴粤澳深度合作区 · 实质性运营辅导</div>
+    <h1>企业合规自查，跟着 5 步走</h1>
+    <p>不知道从哪开始？打开这个页面，按步骤填写企业信息、判断适用情形、逐项确认四个要素，再按清单准备材料。每一步都告诉你“要做什么、要准备什么、去哪里拿”。</p>
+    <div class="hero-actions">
+      <button class="btn lg white" onclick="goStep(1)">开始自查</button>
+      <button class="btn lg line" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">先看怎么用</button>
+    </div>
+    <div class="hero-meta"><span>预计 <b>15–30 分钟</b></span><span>全程 <b>自动保存</b>，可随时中断</span><span>内容仅保存在<b>本机浏览器</b></span></div>
+  </div>
+
+  <div class="sec-h" id="how"><h2>这个工作台怎么用</h2><small>从上到下 5 步，每一步完成后自动进入下一步</small></div>
+  <div class="flowgrid">
+    <div class="card fc"><div class="no">STEP 1</div><h3>填写企业信息</h3><p>填企业名称、信用代码、地址、人数等基础信息，后续材料和汇总表会自动带入。</p><div class="out">得到：企业档案</div></div>
+    <div class="card fc"><div class="no">STEP 2</div><h3>判断是否适用</h3><p>回答 4 个问题，确认是否注册在合作区、是否存在“仅注册不运营”等一票否决情形。</p><div class="out">得到：适用性结论</div></div>
+    <div class="card fc"><div class="no">STEP 3</div><h3>四要素自测</h3><p>对生产经营、人员、账务、财产 4 个维度逐一勾选“是 / 部分 / 否”，找出薄弱环节。</p><div class="out">得到：薄弱项提示</div></div>
+    <div class="card fc"><div class="no">STEP 4</div><h3>按清单准备材料</h3><p>18 项材料逐项展开：是什么、要准备哪些、去哪里拿。可 AI 起草的 6 项一键生成。</p><div class="out">得到：材料清单与文档</div></div>
+    <div class="card fc"><div class="no">STEP 5</div><h3>生成汇总表</h3><p>自动汇总达成情况与缺项，支持打印、另存 PDF、导出明细，用于内部汇报或留存备查。</p><div class="out">得到：自查汇总表</div></div>
+  </div>
+
+  <div class="sec-h"><h2>材料由谁准备？先分清两类</h2><small>避免“写一堆说明，却拿不出证据”</small></div>
+  <div class="twocol">
+    <div class="card pad">
+      <h3 style="margin:0 0 8px;font-size:16px;color:var(--navy)">AI 可以帮你起草的（6 项）</h3>
+      <p style="margin:0 0 8px;font-size:13.5px;color:#435970">企业自己编写的文字、制度和台账类材料：</p>
+      <ul style="margin:0;padding-left:20px;font-size:13.5px;color:#33495F">
+        <li>生产经营概况报告</li><li>机构设置与高管履职材料（组织架构、任职文件）</li><li>内部管理制度汇编</li><li>职工花名册</li><li>固定资产清单、无形资产清单</li>
+      </ul>
+      <div class="note-box" style="margin-top:12px">在“准备材料”里标有 <b>可 AI 起草</b>，填几个字段即可生成，导出 Word 后可继续修改。</div>
+    </div>
+    <div class="card pad">
+      <h3 style="margin:0 0 8px;font-size:16px;color:var(--navy)">必须企业自己准备的（12 项）</h3>
+      <p style="margin:0 0 8px;font-size:13.5px;color:#435970">证照、合同、发票、照片、社保、银行、账套等原始凭证：</p>
+      <ul style="margin:0;padding-left:20px;font-size:13.5px;color:#33495F">
+        <li>产权或租赁证明、办公场所照片、水电物业发票</li><li>公司章程、劳动合同、劳务派遣合同</li><li>参保花名册、社保缴费申报表、考勤工资凭证</li><li>银行开户资料、会计档案、对账单及纳税申报表</li>
+      </ul>
+      <div class="note-box" style="margin-top:12px">系统不代写这类材料，只告诉你 <b>要准备什么、去哪里取、注意什么</b>；无此项可标“不适用”。</div>
+    </div>
+  </div>
+
+  <div class="sec-h"><h2>开始前建议放在手边的东西</h2></div>
+  <div class="card pad" style="font-size:13.5px;color:#33495F">
+    营业执照、公司章程、办公场所租赁合同、员工名册与社保人数、基本存款账户信息、上年度财务报表或纳税数据。没有也不影响开始，可以边填边补。
+  </div>
+  <div class="footer">本工作台围绕实质性运营判定口径整理，仅作辅导参考，不替代现行政策文件及主管部门口径；所有填写内容仅保存在本机浏览器。</div>`;
+}
+
+function render1(){
+  const i=S.info;
+  const F=(k,label,ph)=>`<div class="field"><label>${label}</label><input value="${esc(i[k]||'')}" oninput="setInfo('${k}',this.value)" placeholder="${ph}"></div>`;
+  document.getElementById('v1').innerHTML = `
+  <div class="sec-h" style="margin-top:0"><h2>第 1 步 · 填写企业基本信息</h2><small>带 * 的信息会用于后续材料和汇总表抬头，其余可留空稍后补</small></div>
+  <div class="card pad">
+    <div class="info-grid">
+      ${F('name','企业名称 *','请输入营业执照上的全称')}
+      ${F('code','统一社会信用代码','18 位代码')}
+      ${F('year','评估年度','如 2026 年度')}
+      ${F('industry','所属行业','如 集成电路设计')}
+      ${F('legal','法定代表人','姓名')}
+      ${F('owner','填报人','姓名')}
+      ${F('phone','联系电话','手机或座机')}
+      ${F('addr','实际经营地址','横琴粤澳深度合作区…')}
+      ${F('regaddr','注册地址','营业执照住所')}
+      ${F('staff','在职人数（人）','如 30')}
+      ${F('social','在合作区参保人数（人）','如 28')}
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:18px">
+    <button class="btn ghost" onclick="goStep(0)">返回</button>
+    <button class="btn primary right" onclick="next1()">保存并进入第 2 步：适用判定</button>
+  </div>`;
+}
+function next1(){ if(!(S.info.name||'').trim()){ if(!confirm('还没有填写企业名称，后续材料抬头会显示【企业名称】。确定继续吗？')) return; } goStep(2); }
+
+function render2(){
+  const j=S.judge, r=judgeResult();
+  const opt=(k,v,label,cls)=>`<button class="opt ${j[k]===v?'on '+(cls||''):''}" onclick="setJudge('${k}','${v}')">${label}</button>`;
+  document.getElementById('v2').innerHTML = `
+  <div class="sec-h" style="margin-top:0"><h2>第 2 步 · 判断是否适用</h2><small>回答 4 个问题，系统给出结论</small></div>
+  <div class="card pad">
+    <div class="q-block"><h4>1. 企业是否注册在横琴粤澳深度合作区？</h4><p class="hint">包括注册在合作区的居民企业、居民企业设立在合作区的分支机构、非居民企业设立在合作区的机构场所。</p>
+      <div class="opts">${opt('reg','yes','是','ok')}${opt('reg','no','否','warn')}</div></div>
+    <div class="q-block"><h4>2. 企业属于哪种类型？</h4>
+      <div class="opts">${opt('type','resident','居民企业')}${opt('type','branch','居民企业设立的分支机构')}${opt('type','nonresident','非居民企业设立的机构、场所')}</div></div>
+    <div class="q-block"><h4>3. 是否仅在合作区注册登记，但实际不在合作区经营？</h4><p class="hint">例如生产经营、人员、账务、财产中任一项不在合作区，属于负面判定情形，一票否决。</p>
+      <div class="opts">${opt('onlyReg','no','否，实际在合作区经营','ok')}${opt('onlyReg','yes','是，仅注册未实际运营','warn')}</div></div>
+    <div class="q-block"><h4>4. 企业是否从事符合条件产业项目？</h4><p class="hint">享受合作区企业所得税优惠的企业，须属于合作区优惠产业目录范围内的产业项目。</p>
+      <div class="opts">${opt('biz','yes','是','ok')}${opt('biz','no','否/不确定','warn')}</div></div>
+    <div class="verdict ${r.cls}"><b>${r.t}</b>${r.d}</div>
+  </div>
+  <div class="btn-row" style="margin-top:18px">
+    <button class="btn ghost" onclick="goStep(1)">上一步</button>
+    <button class="btn primary right" onclick="goStep(3)">继续第 3 步：四要素自测</button>
+  </div>`;
+}
+
+function render3(){
+  const a=S.assess[curDim]||{}, cfg=ASSESS[curDim];
+  const tabs=DATA.dims.map(d=>`<button class="dtab ${curDim===d.key?'on':''}" onclick="curDim='${d.key}';render()">${d.name} <span style="opacity:.75;font-size:11px">${dimScore(d.key).pct}%</span></button>`).join('');
+  const chks=cfg.checks.map(([id,t])=>{
+    const v=a[id]||'';
+    return `<div class="chk"><span class="txt">${t}</span><div class="seg">
+      <button class="${v==='yes'?'on':''}" data-v="yes" onclick="setAssess('${curDim}','${id}','yes')">是</button>
+      <button class="${v==='part'?'on':''}" data-v="part" onclick="setAssess('${curDim}','${id}','part')">部分</button>
+      <button class="${v==='no'?'on':''}" data-v="no" onclick="setAssess('${curDim}','${id}','no')">否 / 还没有</button>
+    </div></div>`;
+  }).join('');
+  const ds=dimScore(curDim);
+  const allDone=DATA.dims.every(d=>dimScore(d.key).done===ASSESS[d.key].checks.length);
+  document.getElementById('v3').innerHTML = `
+  <div class="sec-h" style="margin-top:0"><h2>第 3 步 · 四要素自测</h2><small>逐项如实选择；选“否 / 还没有”的项目就是接下来要补的材料</small></div>
+  <div class="dim-tabs">${tabs}</div>
+  <div class="card pad dpanel">
+    <h3>${DIMS[curDim].name}在合作区</h3>
+    <p class="desc">${DIMS[curDim].desc}</p>
+    ${chks}
+    <div class="dim-res">
+      <span>本维度自评：<b style="color:${ds.allYes?'var(--ok)':'var(--part)'}">${ds.allYes?'已满足':ds.pct+'%'}</b>（已确认 ${ds.done}/${cfg.checks.length} 项）</span>
+      <button class="btn sm primary right" onclick="goPrep('${curDim}')">去准备“${DIM_NAMES[curDim]}”相关材料（${cfg.mat.length} 项）</button>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:18px">
+    <button class="btn ghost" onclick="goStep(2)">上一步</button>
+    <button class="btn primary right" onclick="goStep(4)">${allDone?'继续第 4 步：准备材料':'进入第 4 步：按清单准备材料'}</button>
+  </div>`;
+}
+function goPrep(dim){ curDim=dim; ckFilter='all'; openMats={}; goStep(4); }
+
+function matStatus(id){ const r=S.rec[id]||{}; return r.s||'none'; }
+function render4(){
+  const cfg=ASSESS[curDim];
+  let list = CK.filter(x=>curDim==='all'||x.dim===curDim);
+  const counts={done:0,part:0,todo:0,na:0,none:0}; CK.forEach(x=>{counts[matStatus(x.id)]++;});
+  if(ckFilter==='open') list=list.filter(x=>{const s=matStatus(x.id);return s!=='done'&&s!=='na';});
+  else if(ckFilter!=='all') list=list.filter(x=>matStatus(x.id)===ckFilter);
+  const groups=DATA.dims.map(d=>({d,items:list.filter(x=>x.dim===d.key)})).filter(g=>g.items.length);
+  const mat=(x)=>{
+    const d=DIMS[x.dim], s=matStatus(x.id), r=S.rec[x.id]||{}, isGen=!!DOC_TPL[x.id], guide=SELF_GUIDE[x.id], open=!!openMats[x.id];
+    const hasDoc = !!(S.docs[x.id]||'').trim();
+    let inner='';
+    if(isGen){
+      const tpl=DOC_TPL[x.id];
+      const fields=tpl.fields.map(([k,label,ph])=>`<div class="field"><label>${label}</label><input data-gv="${k}" value="${esc((S.vars[x.id]||{})[k]||'')}" placeholder="${esc(ph)}" oninput="setGenVar('${x.id}','${k}',this.value)"></div>`).join('');
+      inner=`<div class="mb-sec"><h5>这一项要提交什么</h5><p>${esc(x.text)}</p></div>
+      <div class="mb-sec"><h5>AI 可帮你起草：${esc(tpl.title)}</h5>
+        <div class="gen-area">
+          <div class="gen-form" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px">${fields}</div>
+          <div class="ga-bar" style="margin-top:10px"><button class="btn sm primary" onclick="makeDoc('${x.id}',false)">生成材料初稿</button><button class="btn sm ghost" onclick="makeDoc('${x.id}',true)">按大模型润色</button><span>${hasDoc?'已起草，可在下方修改':'生成后可直接编辑并导出 Word'}</span></div>
+          <textarea id="gta-${x.id}" placeholder="点击“生成材料初稿”后，可在这里修改；也可粘贴已有内容保存。" oninput="onDocEdit('${x.id}',this.value)">${esc(S.docs[x.id]||'')}</textarea>
+          <div class="ga-bar" style="margin:8px 0 0"><button class="btn sm ghost" onclick="docWord('${x.id}')">下载 Word</button><button class="btn sm ghost" onclick="copyDocTxt('${x.id}')">复制全文</button><span style="color:var(--muted)">请按实际人数、金额、日期填写后打印盖章</span></div>
+        </div>
+      </div>`;
+    } else if(guide){
+      inner=`<div class="mb-sec"><h5>这一项要提交什么</h5><p>${esc(x.text)}</p></div>
+      <div class="mb-sec"><h5>要准备的材料</h5><ul>${guide.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="mb-sec"><h5>去哪里拿</h5><p class="from">${esc(guide.from)}</p></div>
+      <div class="mb-sec"><h5>整理提示</h5><p>${esc(guide.tip)}</p></div>
+      <div class="note-box" style="margin-top:12px;font-size:12.8px">本项属于企业实际提供的原始材料，系统不代为生成；备齐后由企业自行归档。</div>`;
     }
+    const ops=OPS.filter(o=>o.dim===x.dim && o.ref.includes(x.no));
+    const opsHtml = ops.length?`<details class="ops-mini"><summary>看参考做法与示例图（${ops.length} 条，仅供参考）</summary>${ops.slice(0,6).map(o=>`<div class="op-row"><img loading="lazy" src="${o.img}" onclick="zoom('${o.img}')" alt=""><div><b>${esc(o.title)}</b><br>${esc(o.desc)}</div></div>`).join('')}</details>`:'';
+    return `<div class="mat ${s==='none'?'':s} ${open?'open':''}" id="mat-${x.id}">
+      <div class="mat-head" onclick="toggleMat('${x.id}')">
+        <div class="mat-no" style="background:${d.color}14;color:${d.color}">${x.no}</div>
+        <div class="mat-title"><b>${esc(x.title)} ${isGen?'<span style="font-size:11px;color:#1465A8;font-weight:600;border:1px solid #BFD5EA;padding:0 5px;border-radius:2px;margin-left:4px">可 AI 起草</span>':'<span style="font-size:11px;color:#7B8CA0;font-weight:500;border:1px solid #D5E0EB;padding:0 5px;border-radius:2px;margin-left:4px">自行准备</span>'}</b><small>${d.name} · ${isGen?'AI 生成初稿后打印盖章':(guide?guide.need[0]:'')}</small></div>
+        <span class="mat-state ${s}">${s==='none'?'未开始':STATUS_LABEL[s]}</span><span class="mat-arrow">▼</span>
+      </div>
+      <div class="mat-body">
+        ${inner}
+        <div class="mb-actions no-print">
+          <div class="state-seg">
+            ${['done','part','todo','na'].map(k=>`<button data-s="${k}" class="${s===k?'on':''}" onclick="setRec('${x.id}','s','${k}')">${STATUS_LABEL[k]}</button>`).join('')}
+          </div>
+          <button class="btn sm ghost" onclick="setRec('${x.id}','s','')">清除状态</button>
+        </div>
+        <textarea class="mat-note" rows="2" placeholder="备注：材料放在哪个文件夹 / 责任人 / 待补内容" oninput="setRec('${x.id}','n',this.value)">${esc(r.n||'')}</textarea>
+        ${opsHtml}
+      </div>
+    </div>`;
+  };
+  document.getElementById('v4').innerHTML = `
+  <div class="sec-h" style="margin-top:0"><h2>第 4 步 · 按清单准备材料</h2><small>共 18 项。点开每一项看“要准备什么、去哪里拿”，准备好后标状态</small></div>
+  <div class="ck-tools no-print">
+    <div class="ck-filters">
+      <button class="fbtn ${curDim==='all'?'on':''}" onclick="curDim='all';render()">全部 18</button>
+      ${DATA.dims.map(d=>`<button class="fbtn ${curDim===d.key?'on':''}" onclick="curDim='${d.key}';render()">${d.name} ${CK.filter(x=>x.dim===d.key).length}</button>`).join('')}
+    </div>
+    <div class="ck-filters">
+      <button class="fbtn ${ckFilter==='all'?'on':''}" onclick="ckFilter='all';render()">全部状态</button>
+      <button class="fbtn ${ckFilter==='open'?'on':''}" onclick="ckFilter='open';render()">只看未完成</button>
+      <button class="fbtn ${ckFilter==='todo'?'on':''}" onclick="ckFilter='todo';render()">未达成 ${counts.todo}</button>
+      <button class="fbtn ${ckFilter==='done'?'on':''}" onclick="ckFilter='done';render()">已达成 ${counts.done}</button>
+    </div>
+  </div>
+  <div class="card pad" style="padding:11px 16px;margin-bottom:12px;font-size:13px;color:#33495F">
+    当前进度：已达成 <b style="color:var(--ok)">${counts.done}</b> · 部分达成 <b style="color:var(--part)">${counts.part}</b> · 未达成 <b style="color:var(--no)">${counts.todo}</b> · 不适用 <b>${counts.na}</b> · 未开始 <b>${counts.none}</b>
+  </div>
+  ${groups.length?groups.map(g=>`<div style="display:flex;align-items:center;gap:8px;margin:18px 0 8px"><span style="width:4px;height:16px;background:${g.d.color};border-radius:1px"></span><b style="font-size:15.5px;color:${g.d.color}">${g.d.name}方面</b><span style="font-size:12.5px;color:var(--muted)">${g.items.length} 项</span></div>${g.items.map(mat).join('')}`).join('') : '<div class="card empty">当前筛选下没有事项，可切换分类查看。</div>'}
+  <div class="btn-row" style="margin-top:18px">
+    <button class="btn ghost" onclick="goStep(3)">上一步</button>
+    <button class="btn ghost" onclick="openAiPanel()">模型设置（可选）</button>
+    <button class="btn ghost" onclick="makeAllDocs()">一键起草 6 份可生成材料</button>
+    <button class="btn primary right" onclick="goStep(5)">继续第 5 步：生成汇总表</button>
+  </div>
+  <div id="aiPanel" class="card pad hidden" style="margin-top:12px">
+    <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px">大模型接口设置（可选，仅存本机浏览器）</div>
+    <div class="info-grid">
+      <div class="field"><label>接口地址（Base URL）</label><input id="aiBaseUrl" value="${esc(S.ai.baseUrl||'')}" placeholder="https://api.example.com/v1"></div>
+      <div class="field"><label>API Key</label><input id="aiKey" type="password" value="${esc(S.ai.apiKey||'')}" placeholder="sk-..."></div>
+      <div class="field"><label>模型名称</label><input id="aiModel" value="${esc(S.ai.model||'')}" placeholder="如 doubao-seed"></div>
+    </div>
+    <div class="btn-row" style="margin-top:8px"><button class="btn sm primary" onclick="saveAiCfg()">保存设置</button><span style="font-size:12px;color:var(--muted)">不配置也可使用内置离线模板生成。</span></div>
+  </div>
+  <div class="footer">AI 仅起草企业自主编写的文字与台账类材料；证照、合同、发票、照片、社保、银行、账套等原始材料由企业自行准备。</div>`;
+}
+function toggleMat(id){ openMats[id]=!openMats[id]; render(); }
+function setGenVar(id,k,v){ S.vars[id]=S.vars[id]||{}; S.vars[id][k]=v; save(); }
+function onDocEdit(id,v){ S.docs[id]=v; save(); }
+function zoom(src){ document.getElementById('modalImg').src=src; document.getElementById('modal').classList.add('on'); }
+function copyDocTxt(id){ const t=(S.docs[id]||'').trim(); if(!t){ toast('还没有生成内容'); return; } const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} document.body.removeChild(ta); if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast('已复制'),()=>toast('复制失败，请手动选择'));return;} toast(ok?'已复制':'复制失败，请手动选择'); }
+async function makeDoc(id, useLLM){
+  const ai=S.ai||{}; let text=null;
+  if(useLLM || (ai.baseUrl&&ai.apiKey&&ai.model)){
+    if(ai.baseUrl&&ai.apiKey&&ai.model){ try{ text=await callLLM(id); if(text) toast('已由大模型生成'); }catch(e){ toast('接口失败，已改用离线模板'); } }
+    else if(useLLM) toast('未配置模型，已用离线模板生成');
   }
-  function boot(){
-    scan(document);
-    try{
-      var mo=new MutationObserver(function(){ scan(document); });
-      mo.observe(document.body,{childList:true,subtree:true});
-    }catch(e){}
-    setTimeout(function(){scan(document);},1200);
-    setTimeout(function(){scan(document);},3000);
-  }
-  if(document.readyState==='complete') boot(); else window.addEventListener('load',boot);
-})();
+  if(!text) text=localDoc(id);
+  S.docs[id]=text; save();
+  const ta=document.getElementById('gta-'+id); if(ta){ ta.value=text; ta.style.height=Math.min(420,Math.max(200,ta.scrollHeight+4))+'px'; }
+  toast('已生成《'+(DOC_TPL[id]?DOC_TPL[id].title:'材料')+'》初稿');
+}
+async function makeAllDocs(){
+  if(!confirm('将为 6 项可 AI 起草的材料各生成一份初稿（已有内容会被覆盖），是否继续？')) return;
+  const ai=S.ai||{}; const useAI=!!(ai.baseUrl&&ai.apiKey&&ai.model);
+  for(const id of GEN_IDS){ let t=null; if(useAI){try{t=await callLLM(id);}catch(e){}} if(!t)t=localDoc(id); S.docs[id]=t; }
+  save(); render(); toast('6 份可生成材料已起草，请逐项核对');
+}
+function openAiPanel(){ const p=document.getElementById('aiPanel'); if(p) p.classList.toggle('hidden'); }
+function saveAiCfg(){ S.ai.baseUrl=(document.getElementById('aiBaseUrl').value||'').trim(); S.ai.apiKey=(document.getElementById('aiKey').value||'').trim(); S.ai.model=(document.getElementById('aiModel').value||'').trim(); save(); toast('模型设置已保存'); }
+
+function render5(){
+  const counts={done:0,part:0,todo:0,na:0,none:0}; CK.forEach(x=>{counts[matStatus(x.id)]++;});
+  const gaps=CK.filter(x=>['todo','none','part'].includes(matStatus(x.id)));
+  const jr=judgeResult();
+  const dimRows=DATA.dims.map(d=>{const ds=dimScore(d.key); return `<tr><td><b>${d.name}</b></td><td>${ds.pct}%</td><td>${ds.allYes?'已满足':(ds.done? '部分满足':'未完成自测')}</td><td>${CK.filter(x=>x.dim===d.key&&['done'].includes(matStatus(x.id))).length} / ${CK.filter(x=>x.dim===d.key).length}</td></tr>`;}).join('');
+  document.getElementById('v5').innerHTML = `
+  <div class="sec-h" style="margin-top:0"><h2>第 5 步 · 自查汇总</h2><small>${esc(S.info.name||'【未填写企业名称】')} · ${esc(S.info.year||'【未填写年度】')}</small></div>
+  <div class="card pad" style="border-left:5px solid var(--blue)">
+    <div style="font-size:12.5px;color:var(--muted);font-weight:600">适用性判定</div>
+    <div style="font-size:16px;font-weight:800;color:var(--navy);margin:2px 0 4px">${jr.t}</div>
+    <div style="font-size:13.2px;color:#435970">${jr.d}</div>
+  </div>
+  <div class="sum-grid" style="margin-top:12px">
+    <div class="sum ok"><b>${counts.done}</b><small>已达成</small></div>
+    <div class="sum part"><b>${counts.part}</b><small>部分达成</small></div>
+    <div class="sum todo"><b>${counts.todo}</b><small>未达成</small></div>
+    <div class="sum"><b>${counts.na}</b><small>不适用</small></div>
+    <div class="sum"><b>${counts.none}</b><small>未开始</small></div>
+  </div>
+  <div class="sec-h"><h2>四要素自测结果</h2></div>
+  <div class="rep-wrap"><table class="rep-table"><thead><tr><th>维度</th><th style="width:90px">自评得分</th><th style="width:130px">结论</th><th style="width:130px">材料已达成</th></tr></thead><tbody>${dimRows}</tbody></table></div>
+  <div class="sec-h"><h2>还需要补的事项（${gaps.length} 项）</h2><small>按清单顺序排列，点“去准备”可直接展开对应条目</small></div>
+  <div class="rep-wrap"><table class="rep-table"><thead><tr><th style="width:72px">编号</th><th style="width:90px">维度</th><th>事项</th><th style="width:96px">状态</th><th style="width:88px" class="no-print">操作</th></tr></thead><tbody>
+    ${gaps.length?gaps.map(x=>`<tr><td>${x.no}</td><td>${DIMS[x.dim].name}</td><td><b>${esc(x.title)}</b></td><td>${matStatus(x.id)==='none'?'未开始':STATUS_LABEL[matStatus(x.id)]}</td><td class="no-print"><button class="btn sm ghost" onclick="openFromSummary('${x.id}')">去准备</button></td></tr>`).join(''):'<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--muted)">18 项材料均已达成或不适用。</td></tr>'}
+  </tbody></table></div>
+  <div class="btn-row no-print" style="margin-top:16px">
+    <button class="btn ghost" onclick="goStep(4)">返回修改材料</button>
+    <button class="btn primary" onclick="window.print()">打印 / 另存为 PDF</button>
+    <button class="btn ghost" onclick="copySummary()">复制文字摘要</button>
+    <button class="btn ghost" onclick="downloadAllDocs()">下载已起草材料</button>
+  </div>
+  <div class="footer">企业应对所提供佐证资料的真实性、完整性和有效性承担全部法律责任。本汇总表仅作辅导参考，不替代现行政策文件及主管部门口径。</div>`;
+}
+function openFromSummary(id){ curDim='all'; ckFilter='all'; openMats={}; openMats[id]=true; goStep(4); setTimeout(()=>{const el=document.getElementById('mat-'+id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});},150); }
+function copySummary(){
+  const counts={done:0,part:0,todo:0,na:0,none:0}; CK.forEach(x=>{counts[matStatus(x.id)]++;});
+  const t='【横琴实质性运营自查摘要】\n企业：'+(S.info.name||'—')+'｜年度：'+(S.info.year||'—')+'\n判定：'+judgeResult().t+'\n材料清单：已达成 '+counts.done+'，部分 '+counts.part+'，未达成 '+counts.todo+'，不适用 '+counts.na+'，未开始 '+counts.none+'\n生成时间：'+new Date().toLocaleString('zh-CN');
+  const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast('摘要已复制'),()=>toast('复制失败，请手动选择'));return;}
+  toast(ok?'摘要已复制':'复制失败，请手动选择');
+}
+function downloadAllDocs(){ const ids=GEN_IDS.filter(id=>(S.docs[id]||'').trim()); if(!ids.length){ toast('还没有已起草的材料'); return; } ids.forEach((id,idx)=>setTimeout(()=>{genCur=id;downloadDoc();},idx*400)); toast('开始下载 '+ids.length+' 份 Word'); }
+
+function render(){
+  renderSteps();
+  const fns=[render0,render1,render2,render3,render4,render5];
+  fns[step]();
+  document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on', i===step));
+}
+
+/* 兼容 gen_section 中依赖的函数 */
+function downloadBlob(name, text, type){ const blob=new Blob([text],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.style.display='none'; document.body.appendChild(a); a.click(); setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(a.href);},400); }
+/* 原 gen_section 的 generateAll / markDoneFromDoc 等不在本页使用 */
+
+render();
 </script>
 </body>
 </html>
