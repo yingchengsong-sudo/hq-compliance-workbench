@@ -748,7 +748,7 @@ function render4(){
       <div class="note-box" style="margin-top:12px;font-size:12.8px">本项属于企业实际提供的原始材料，系统不代为生成；备齐后由企业自行归档。</div>`;
     }
     const ops=OPS.filter(o=>o.dim===x.dim && o.ref.includes(x.no));
-    const opsHtml = ops.length?`<details class="ops-mini"><summary>看参考做法与示例图（${ops.length} 条，仅供参考）</summary>${ops.slice(0,6).map(o=>`<div class="op-row"><img loading="lazy" src="${o.img}" onclick="zoom('${o.img}')" alt=""><div><b>${esc(o.title)}</b><br>${esc(o.desc)}</div></div>`).join('')}</details>`:'';
+    const opsHtml = ops.length?`<details class="ops-mini" open><summary>参考做法与示例图（${ops.length} 条，仅供参考）</summary>${ops.slice(0,6).map(o=>`<div class="op-row"><img loading="lazy" src="${o.img}" onclick="zoom('${o.img}')" alt=""><div><b>${esc(o.title)}</b><br>${esc(o.desc)}</div></div>`).join('')}</details>`:'';
     return `<div class="mat ${s==='none'?'':s} ${open?'open':''}" id="mat-${x.id}">
       <div class="mat-head" onclick="toggleMat('${x.id}')">
         <div class="mat-no" style="background:${d.color}14;color:${d.color}">${x.no}</div>
