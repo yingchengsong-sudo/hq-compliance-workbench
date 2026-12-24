@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>横琴实质性运营合规自查 · 一步步教你准备材料</title>
+<title>横琴粤澳深度合作区实质性运营合规自查</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
 :root{
@@ -277,8 +277,8 @@ const ASSESS = {
   prop: { checks:[['r1','企业拥有所有权或使用权的财产在合作区实际使用'],['r2','或接受合作区机构实质性全面管理和控制'],['r3','财产与生产经营活动相匹配']], mat:['c17','c18'] }
 };
 const DIM_NAMES={prod:'生产经营',staff:'人员',fin:'账务',prop:'财产'};
-const STEPS=['开始','企业信息','适用判定','四要素自测','准备材料','汇总导出'];
-const STEP_SUB=['先看流程','2 分钟','3 分钟','5 分钟','按项对照','导出留档'];
+const STEPS=['首页','企业信息','适用情形','四要素自评','材料准备','汇总导出'];
+const STEP_SUB=['办理说明','约 2 分钟','约 3 分钟','约 5 分钟','按项对照','导出留存'];
 
 /* ===== 引入 AI 材料模板模块（DOC_TPL / SELF_GUIDE / localDoc 等） ===== */
 /* ================= 视图：智能材料（AI 辅助起草 + 自行准备指引） ================= */
@@ -569,7 +569,7 @@ function resetAll(){ if(!confirm('确定清空本机保存的全部填写内容�
 function dimScore(k){ const a=S.assess[k]||{}; const c=ASSESS[k].checks; let sc=0; c.forEach(([id])=>{ const v=a[id]||'no'; sc += v==='yes'?1:v==='part'?0.5:0; }); return {pct:Math.round(sc/c.length*100), allYes:c.every(([id])=>a[id]==='yes'), done:c.filter(([id])=>a[id]).length}; }
 function judgeResult(){
   const j=S.judge;
-  if(j.reg==='no') return {cls:'no', t:'不适用本公告', d:'本公告适用于注册在合作区的居民企业、居民企业设立在合作区的分支机构以及非居民企业设立在合作区的机构、场所。未在合作区注册的企业不属于本工作台适用范围。'};
+  if(j.reg==='no') return {cls:'no', t:'不适用本公告', d:'本公告适用于注册在合作区的居民企业、居民企业设立在合作区的分支机构以及非居民企业设立在合作区的机构、场所。未在合作区注册的企业不属于本页面适用范围。'};
   if(j.onlyReg==='yes') return {cls:'no', t:'负面判定：不属于在合作区实质性运营', d:'仅在合作区注册登记，生产经营、人员、账务、财产任一项不在合作区的居民企业，不得享受合作区企业所得税优惠政策。请先补齐实际经营条件。'};
   if(j.biz==='no') return {cls:'warn', t:'可能不符合产业项目条件', d:'企业须从事符合条件产业项目，且生产经营、人员、账务、财产均在合作区，才可享受合作区企业所得税优惠政策。建议先向主管部门确认所属产业是否在优惠目录内。'};
   if(j.type==='branch') return {cls:'ok', t:'需按分支机构口径准备', d:'注册在合作区之外的居民企业在合作区设立分支机构的，该分支机构或机构、场所应当具有生产经营职能，并具备与其生产经营职能相匹配的营业收入、职工薪酬和资产总额，属于在合作区实质性运营。请继续完成四要素自测。'};
@@ -590,56 +590,56 @@ function render0(){
   v.innerHTML = `
   <div class="hero">
     <div class="kicker">横琴粤澳深度合作区 · 实质性运营辅导</div>
-    <h1>企业合规自查，跟着 5 步走</h1>
-    <p>不知道从哪开始？打开这个页面，按步骤填写企业信息、判断适用情形、逐项确认四个要素，再按清单准备材料。每一步都告诉你“要做什么、要准备什么、去哪里拿”。</p>
+    <h1>实质性运营合规自查</h1>
+    <p>本页面依据《关于横琴粤澳深度合作区符合条件的产业企业实质性运营有关问题的公告》（2023 年第 1 号）及配套资料清单编制，按办理顺序列出五个环节，提供逐项说明、材料准备要求和参考做法。企业按提示填写并保存自查记录，可形成汇总表。</p>
     <div class="hero-actions">
-      <button class="btn lg white" onclick="goStep(1)">开始自查</button>
-      <button class="btn lg line" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">先看怎么用</button>
+      <button class="btn lg white" onclick="goStep(1)">开始填写</button>
+      <button class="btn lg line" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">查看办理流程</button>
     </div>
-    <div class="hero-meta"><span>预计 <b>15–30 分钟</b></span><span>全程 <b>自动保存</b>，可随时中断</span><span>内容仅保存在<b>本机浏览器</b></span></div>
+    <div class="hero-meta"><span>共 <b>5 个环节</b></span><span>填写内容<b>自动保存于本机</b></span><span><b>无需注册登录</b></span></div>
   </div>
 
-  <div class="sec-h" id="how"><h2>这个工作台怎么用</h2><small>从上到下 5 步，每一步完成后自动进入下一步</small></div>
+  <div class="sec-h" id="how"><h2>办理流程</h2><small>按顺序完成以下环节，顶部进度条可随时返回修改</small></div>
   <div class="flowgrid">
-    <div class="card fc"><div class="no">STEP 1</div><h3>填写企业信息</h3><p>填企业名称、信用代码、地址、人数等基础信息，后续材料和汇总表会自动带入。</p><div class="out">得到：企业档案</div></div>
-    <div class="card fc"><div class="no">STEP 2</div><h3>判断是否适用</h3><p>回答 4 个问题，确认是否注册在合作区、是否存在“仅注册不运营”等一票否决情形。</p><div class="out">得到：适用性结论</div></div>
-    <div class="card fc"><div class="no">STEP 3</div><h3>四要素自测</h3><p>对生产经营、人员、账务、财产 4 个维度逐一勾选“是 / 部分 / 否”，找出薄弱环节。</p><div class="out">得到：薄弱项提示</div></div>
-    <div class="card fc"><div class="no">STEP 4</div><h3>按清单准备材料</h3><p>18 项材料逐项展开：是什么、要准备哪些、去哪里拿。可 AI 起草的 6 项一键生成。</p><div class="out">得到：材料清单与文档</div></div>
-    <div class="card fc"><div class="no">STEP 5</div><h3>生成汇总表</h3><p>自动汇总达成情况与缺项，支持打印、另存 PDF、导出明细，用于内部汇报或留存备查。</p><div class="out">得到：自查汇总表</div></div>
+    <div class="card fc"><div class="no">环节一</div><h3>填写企业信息</h3><p>填写企业名称、统一社会信用代码、地址、人数等基本情况。所填信息用于后续材料抬头和汇总表。</p><div class="out">记录：企业基本情况</div></div>
+    <div class="card fc"><div class="no">环节二</div><h3>判断适用情形</h3><p>确认企业注册地、企业类型、是否在合作区实际经营、是否从事符合条件产业项目。</p><div class="out">记录：适用性判断</div></div>
+    <div class="card fc"><div class="no">环节三</div><h3>四要素自评</h3><p>对生产经营、人员、账务、财产四个方面逐项自评，未满足的项目列为待补充事项。</p><div class="out">记录：各要素符合情况</div></div>
+    <div class="card fc"><div class="no">环节四</div><h3>准备佐证材料</h3><p>共 18 项材料。逐项查看提交要求、材料明细和取得渠道；其中 6 项可由本页面生成初稿。</p><div class="out">记录：材料清单与文档</div></div>
+    <div class="card fc"><div class="no">环节五</div><h3>导出汇总表</h3><p>汇总材料达成情况、四要素自评结果和待补充事项，可打印、另存 PDF 或下载已生成材料。</p><div class="out">记录：自查汇总表</div></div>
   </div>
 
-  <div class="sec-h"><h2>材料由谁准备？先分清两类</h2><small>避免“写一堆说明，却拿不出证据”</small></div>
+  <div class="sec-h"><h2>材料来源说明</h2><small>18 项材料分为两类，请按类别分别处理</small></div>
   <div class="twocol">
     <div class="card pad">
-      <h3 style="margin:0 0 8px;font-size:16px;color:var(--navy)">AI 可以帮你起草的（6 项）</h3>
-      <p style="margin:0 0 8px;font-size:13.5px;color:#435970">企业自己编写的文字、制度和台账类材料：</p>
+      <h3 style="margin:0 0 8px;font-size:16px;color:var(--navy)">一、可由本页面生成初稿的材料（6 项）</h3>
+      <p style="margin:0 0 8px;font-size:13.5px;color:#435970">属于企业自行编写的报告、制度和台账类材料，可在本页面填写要素后生成初稿，经核对修改后打印盖章使用：</p>
       <ul style="margin:0;padding-left:20px;font-size:13.5px;color:#33495F">
-        <li>生产经营概况报告</li><li>机构设置与高管履职材料（组织架构、任职文件）</li><li>内部管理制度汇编</li><li>职工花名册</li><li>固定资产清单、无形资产清单</li>
+        <li>生产经营概况报告</li><li>机构设置与高管履职材料（组织架构、部门职责、任职文件）</li><li>内部管理制度汇编</li><li>职工花名册</li><li>固定资产清单、无形资产清单</li>
       </ul>
-      <div class="note-box" style="margin-top:12px">在“准备材料”里标有 <b>可 AI 起草</b>，填几个字段即可生成，导出 Word 后可继续修改。</div>
+      <div class="note-box" style="margin-top:12px">对应条目在清单中标注 <b>可生成初稿</b>，支持导出 Word 后继续编辑。</div>
     </div>
     <div class="card pad">
-      <h3 style="margin:0 0 8px;font-size:16px;color:var(--navy)">必须企业自己准备的（12 项）</h3>
-      <p style="margin:0 0 8px;font-size:13.5px;color:#435970">证照、合同、发票、照片、社保、银行、账套等原始凭证：</p>
+      <h3 style="margin:0 0 8px;font-size:16px;color:var(--navy)">二、需企业自行准备的原件或复印件（12 项）</h3>
+      <p style="margin:0 0 8px;font-size:13.5px;color:#435970">属于证照、合同、发票、照片、社保、银行及账务资料，应以实际材料提交：</p>
       <ul style="margin:0;padding-left:20px;font-size:13.5px;color:#33495F">
         <li>产权或租赁证明、办公场所照片、水电物业发票</li><li>公司章程、劳动合同、劳务派遣合同</li><li>参保花名册、社保缴费申报表、考勤工资凭证</li><li>银行开户资料、会计档案、对账单及纳税申报表</li>
       </ul>
-      <div class="note-box" style="margin-top:12px">系统不代写这类材料，只告诉你 <b>要准备什么、去哪里取、注意什么</b>；无此项可标“不适用”。</div>
+      <div class="note-box" style="margin-top:12px">此类材料本页面不生成，仅列明 <b>应准备的材料、取得渠道和注意事项</b>；确无此情形的可标记为“不适用”。</div>
     </div>
   </div>
 
-  <div class="sec-h"><h2>开始前建议放在手边的东西</h2></div>
+  <div class="sec-h"><h2>填写前建议准备</h2></div>
   <div class="card pad" style="font-size:13.5px;color:#33495F">
-    营业执照、公司章程、办公场所租赁合同、员工名册与社保人数、基本存款账户信息、上年度财务报表或纳税数据。没有也不影响开始，可以边填边补。
+    营业执照、公司章程、办公场所租赁合同、员工名册及社保参保人数、基本存款账户信息、上年度财务数据或纳税申报数据。上述资料可边填边补，不影响开始填写。
   </div>
-  <div class="footer">本工作台围绕实质性运营判定口径整理，仅作辅导参考，不替代现行政策文件及主管部门口径；所有填写内容仅保存在本机浏览器。</div>`;
+  <div class="footer">本页面依据现行政策口径和资料清单整理，仅供辅导参考，不替代政策文件及主管部门口径；填写内容仅保存在本机浏览器。</div>`;
 }
 
 function render1(){
   const i=S.info;
   const F=(k,label,ph)=>`<div class="field"><label>${label}</label><input value="${esc(i[k]||'')}" oninput="setInfo('${k}',this.value)" placeholder="${ph}"></div>`;
   document.getElementById('v1').innerHTML = `
-  <div class="sec-h" style="margin-top:0"><h2>第 1 步 · 填写企业基本信息</h2><small>带 * 的信息会用于后续材料和汇总表抬头，其余可留空稍后补</small></div>
+  <div class="sec-h" style="margin-top:0"><h2>第 1 步 · 企业基本信息</h2><small>带 * 的信息用于材料抬头和汇总表，其余可留空，后续补充</small></div>
   <div class="card pad">
     <div class="info-grid">
       ${F('name','企业名称 *','请输入营业执照上的全称')}
@@ -657,30 +657,30 @@ function render1(){
   </div>
   <div class="btn-row" style="margin-top:18px">
     <button class="btn ghost" onclick="goStep(0)">返回</button>
-    <button class="btn primary right" onclick="next1()">保存并进入第 2 步：适用判定</button>
+    <button class="btn primary right" onclick="next1()">保存，进入第 2 步</button>
   </div>`;
 }
-function next1(){ if(!(S.info.name||'').trim()){ if(!confirm('还没有填写企业名称，后续材料抬头会显示【企业名称】。确定继续吗？')) return; } goStep(2); }
+function next1(){ if(!(S.info.name||'').trim()){ if(!confirm('尚未填写企业名称，后续材料抬头将显示【企业名称】。是否继续？')) return; } goStep(2); }
 
 function render2(){
   const j=S.judge, r=judgeResult();
   const opt=(k,v,label,cls)=>`<button class="opt ${j[k]===v?'on '+(cls||''):''}" onclick="setJudge('${k}','${v}')">${label}</button>`;
   document.getElementById('v2').innerHTML = `
-  <div class="sec-h" style="margin-top:0"><h2>第 2 步 · 判断是否适用</h2><small>回答 4 个问题，系统给出结论</small></div>
+  <div class="sec-h" style="margin-top:0"><h2>第 2 步 · 适用情形判断</h2><small>根据以下四项作出初步判断</small></div>
   <div class="card pad">
-    <div class="q-block"><h4>1. 企业是否注册在横琴粤澳深度合作区？</h4><p class="hint">包括注册在合作区的居民企业、居民企业设立在合作区的分支机构、非居民企业设立在合作区的机构场所。</p>
+    <div class="q-block"><h4>1. 企业是否注册在横琴粤澳深度合作区？</h4><p class="hint">包括注册在合作区的居民企业、居民企业设立在合作区的分支机构，以及非居民企业设立在合作区的机构、场所。</p>
       <div class="opts">${opt('reg','yes','是','ok')}${opt('reg','no','否','warn')}</div></div>
-    <div class="q-block"><h4>2. 企业属于哪种类型？</h4>
+    <div class="q-block"><h4>2. 企业类型</h4>
       <div class="opts">${opt('type','resident','居民企业')}${opt('type','branch','居民企业设立的分支机构')}${opt('type','nonresident','非居民企业设立的机构、场所')}</div></div>
-    <div class="q-block"><h4>3. 是否仅在合作区注册登记，但实际不在合作区经营？</h4><p class="hint">例如生产经营、人员、账务、财产中任一项不在合作区，属于负面判定情形，一票否决。</p>
+    <div class="q-block"><h4>3. 是否仅在合作区注册登记，实际不在合作区经营？</h4><p class="hint">生产经营、人员、账务、财产中任一项不在合作区的，不属于在合作区实质性运营。</p>
       <div class="opts">${opt('onlyReg','no','否，实际在合作区经营','ok')}${opt('onlyReg','yes','是，仅注册未实际运营','warn')}</div></div>
-    <div class="q-block"><h4>4. 企业是否从事符合条件产业项目？</h4><p class="hint">享受合作区企业所得税优惠的企业，须属于合作区优惠产业目录范围内的产业项目。</p>
+    <div class="q-block"><h4>4. 是否从事符合条件的产业项目？</h4><p class="hint">享受合作区企业所得税优惠的企业，须从事合作区优惠产业目录范围内的产业项目。</p>
       <div class="opts">${opt('biz','yes','是','ok')}${opt('biz','no','否/不确定','warn')}</div></div>
     <div class="verdict ${r.cls}"><b>${r.t}</b>${r.d}</div>
   </div>
   <div class="btn-row" style="margin-top:18px">
     <button class="btn ghost" onclick="goStep(1)">上一步</button>
-    <button class="btn primary right" onclick="goStep(3)">继续第 3 步：四要素自测</button>
+    <button class="btn primary right" onclick="goStep(3)">进入第 3 步</button>
   </div>`;
 }
 
@@ -698,20 +698,20 @@ function render3(){
   const ds=dimScore(curDim);
   const allDone=DATA.dims.every(d=>dimScore(d.key).done===ASSESS[d.key].checks.length);
   document.getElementById('v3').innerHTML = `
-  <div class="sec-h" style="margin-top:0"><h2>第 3 步 · 四要素自测</h2><small>逐项如实选择；选“否 / 还没有”的项目就是接下来要补的材料</small></div>
+  <div class="sec-h" style="margin-top:0"><h2>第 3 步 · 四要素自评</h2><small>逐项选择“是 / 部分 / 否”，选择“否 / 还没有”的项目即为需要补充的事项</small></div>
   <div class="dim-tabs">${tabs}</div>
   <div class="card pad dpanel">
     <h3>${DIMS[curDim].name}在合作区</h3>
     <p class="desc">${DIMS[curDim].desc}</p>
     ${chks}
     <div class="dim-res">
-      <span>本维度自评：<b style="color:${ds.allYes?'var(--ok)':'var(--part)'}">${ds.allYes?'已满足':ds.pct+'%'}</b>（已确认 ${ds.done}/${cfg.checks.length} 项）</span>
-      <button class="btn sm primary right" onclick="goPrep('${curDim}')">去准备“${DIM_NAMES[curDim]}”相关材料（${cfg.mat.length} 项）</button>
+      <span>本维度自评结果：<b style="color:${ds.allYes?'var(--ok)':'var(--part)'}">${ds.allYes?'已满足':ds.pct+'%'}</b>（已填写 ${ds.done}/${cfg.checks.length} 项）</span>
+      <button class="btn sm primary right" onclick="goPrep('${curDim}')">查看“${DIM_NAMES[curDim]}”相关材料（${cfg.mat.length} 项）</button>
     </div>
   </div>
   <div class="btn-row" style="margin-top:18px">
     <button class="btn ghost" onclick="goStep(2)">上一步</button>
-    <button class="btn primary right" onclick="goStep(4)">${allDone?'继续第 4 步：准备材料':'进入第 4 步：按清单准备材料'}</button>
+    <button class="btn primary right" onclick="goStep(4)">进入第 4 步</button>
   </div>`;
 }
 function goPrep(dim){ curDim=dim; ckFilter='all'; openMats={}; goStep(4); }
@@ -731,28 +731,28 @@ function render4(){
     if(isGen){
       const tpl=DOC_TPL[x.id];
       const fields=tpl.fields.map(([k,label,ph])=>`<div class="field"><label>${label}</label><input data-gv="${k}" value="${esc((S.vars[x.id]||{})[k]||'')}" placeholder="${esc(ph)}" oninput="setGenVar('${x.id}','${k}',this.value)"></div>`).join('');
-      inner=`<div class="mb-sec"><h5>这一项要提交什么</h5><p>${esc(x.text)}</p></div>
-      <div class="mb-sec"><h5>AI 可帮你起草：${esc(tpl.title)}</h5>
+      inner=`<div class="mb-sec"><h5>提交要求</h5><p>${esc(x.text)}</p></div>
+      <div class="mb-sec"><h5>可生成初稿：${esc(tpl.title)}</h5>
         <div class="gen-area">
           <div class="gen-form" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px">${fields}</div>
-          <div class="ga-bar" style="margin-top:10px"><button class="btn sm primary" onclick="makeDoc('${x.id}',false)">生成材料初稿</button><button class="btn sm ghost" onclick="makeDoc('${x.id}',true)">按大模型润色</button><span>${hasDoc?'已起草，可在下方修改':'生成后可直接编辑并导出 Word'}</span></div>
-          <textarea id="gta-${x.id}" placeholder="点击“生成材料初稿”后，可在这里修改；也可粘贴已有内容保存。" oninput="onDocEdit('${x.id}',this.value)">${esc(S.docs[x.id]||'')}</textarea>
-          <div class="ga-bar" style="margin:8px 0 0"><button class="btn sm ghost" onclick="docWord('${x.id}')">下载 Word</button><button class="btn sm ghost" onclick="copyDocTxt('${x.id}')">复制全文</button><span style="color:var(--muted)">请按实际人数、金额、日期填写后打印盖章</span></div>
+          <div class="ga-bar" style="margin-top:10px"><button class="btn sm primary" onclick="makeDoc('${x.id}',false)">生成初稿</button><button class="btn sm ghost" onclick="makeDoc('${x.id}',true)">大模型润色</button><span>${hasDoc?'已起草，可在下方修改':'生成后可修改并导出 Word'}</span></div>
+          <textarea id="gta-${x.id}" placeholder="点击“生成初稿”后，可在这里修改；也可粘贴已有内容保存。" oninput="onDocEdit('${x.id}',this.value)">${esc(S.docs[x.id]||'')}</textarea>
+          <div class="ga-bar" style="margin:8px 0 0"><button class="btn sm ghost" onclick="docWord('${x.id}')">下载 Word</button><button class="btn sm ghost" onclick="copyDocTxt('${x.id}')">复制全文</button><span style="color:var(--muted)">请按实际人数、金额、日期核对后打印盖章</span></div>
         </div>
       </div>`;
     } else if(guide){
-      inner=`<div class="mb-sec"><h5>这一项要提交什么</h5><p>${esc(x.text)}</p></div>
-      <div class="mb-sec"><h5>要准备的材料</h5><ul>${guide.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
-      <div class="mb-sec"><h5>去哪里拿</h5><p class="from">${esc(guide.from)}</p></div>
-      <div class="mb-sec"><h5>整理提示</h5><p>${esc(guide.tip)}</p></div>
-      <div class="note-box" style="margin-top:12px;font-size:12.8px">本项属于企业实际提供的原始材料，系统不代为生成；备齐后由企业自行归档。</div>`;
+      inner=`<div class="mb-sec"><h5>提交要求</h5><p>${esc(x.text)}</p></div>
+      <div class="mb-sec"><h5>应准备的材料</h5><ul>${guide.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="mb-sec"><h5>取得渠道</h5><p class="from">${esc(guide.from)}</p></div>
+      <div class="mb-sec"><h5>注意事项</h5><p>${esc(guide.tip)}</p></div>
+      <div class="note-box" style="margin-top:12px;font-size:12.8px">本项为需实际提交的原始材料，由企业自行准备并归档，本页面不生成。</div>`;
     }
     const ops=OPS.filter(o=>o.dim===x.dim && o.ref.includes(x.no));
-    const opsHtml = ops.length?`<details class="ops-mini" open><summary>参考做法与示例图（${ops.length} 条，仅供参考）</summary>${ops.slice(0,6).map(o=>`<div class="op-row"><img loading="lazy" src="${o.img}" onclick="zoom('${o.img}')" alt=""><div><b>${esc(o.title)}</b><br>${esc(o.desc)}</div></div>`).join('')}</details>`:'';
+    const opsHtml = ops.length?`<details class="ops-mini" open><summary>参考做法与示例（${ops.length} 条，仅供参考）</summary>${ops.slice(0,6).map(o=>`<div class="op-row"><img loading="lazy" src="${o.img}" onclick="zoom('${o.img}')" alt=""><div><b>${esc(o.title)}</b><br>${esc(o.desc)}</div></div>`).join('')}</details>`:'';
     return `<div class="mat ${s==='none'?'':s} ${open?'open':''}" id="mat-${x.id}">
       <div class="mat-head" onclick="toggleMat('${x.id}')">
         <div class="mat-no" style="background:${d.color}14;color:${d.color}">${x.no}</div>
-        <div class="mat-title"><b>${esc(x.title)} ${isGen?'<span style="font-size:11px;color:#1465A8;font-weight:600;border:1px solid #BFD5EA;padding:0 5px;border-radius:2px;margin-left:4px">可 AI 起草</span>':'<span style="font-size:11px;color:#7B8CA0;font-weight:500;border:1px solid #D5E0EB;padding:0 5px;border-radius:2px;margin-left:4px">自行准备</span>'}</b><small>${d.name} · ${isGen?'AI 生成初稿后打印盖章':(guide?guide.need[0]:'')}</small></div>
+        <div class="mat-title"><b>${esc(x.title)} ${isGen?'<span style="font-size:11px;color:#1465A8;font-weight:600;border:1px solid #BFD5EA;padding:0 5px;border-radius:2px;margin-left:4px">可生成初稿</span>':'<span style="font-size:11px;color:#7B8CA0;font-weight:500;border:1px solid #D5E0EB;padding:0 5px;border-radius:2px;margin-left:4px">自行准备</span>'}</b><small>${d.name} · ${isGen?'生成初稿后打印盖章':(guide?guide.need[0]:'')}</small></div>
         <span class="mat-state ${s}">${s==='none'?'未开始':STATUS_LABEL[s]}</span><span class="mat-arrow">▼</span>
       </div>
       <div class="mat-body">
@@ -769,7 +769,7 @@ function render4(){
     </div>`;
   };
   document.getElementById('v4').innerHTML = `
-  <div class="sec-h" style="margin-top:0"><h2>第 4 步 · 按清单准备材料</h2><small>共 18 项。点开每一项看“要准备什么、去哪里拿”，准备好后标状态</small></div>
+  <div class="sec-h" style="margin-top:0"><h2>第 4 步 · 佐证材料准备</h2><small>共 18 项。点击条目查看提交要求、材料明细和取得渠道，备齐后标记状态</small></div>
   <div class="ck-tools no-print">
     <div class="ck-filters">
       <button class="fbtn ${curDim==='all'?'on':''}" onclick="curDim='all';render()">全部 18</button>
@@ -788,20 +788,20 @@ function render4(){
   ${groups.length?groups.map(g=>`<div style="display:flex;align-items:center;gap:8px;margin:18px 0 8px"><span style="width:4px;height:16px;background:${g.d.color};border-radius:1px"></span><b style="font-size:15.5px;color:${g.d.color}">${g.d.name}方面</b><span style="font-size:12.5px;color:var(--muted)">${g.items.length} 项</span></div>${g.items.map(mat).join('')}`).join('') : '<div class="card empty">当前筛选下没有事项，可切换分类查看。</div>'}
   <div class="btn-row" style="margin-top:18px">
     <button class="btn ghost" onclick="goStep(3)">上一步</button>
-    <button class="btn ghost" onclick="openAiPanel()">模型设置（可选）</button>
-    <button class="btn ghost" onclick="makeAllDocs()">一键起草 6 份可生成材料</button>
-    <button class="btn primary right" onclick="goStep(5)">继续第 5 步：生成汇总表</button>
+    <button class="btn ghost" onclick="openAiPanel()">接口设置（可选）</button>
+    <button class="btn ghost" onclick="makeAllDocs()">生成 6 项材料初稿</button>
+    <button class="btn primary right" onclick="goStep(5)">进入第 5 步</button>
   </div>
   <div id="aiPanel" class="card pad hidden" style="margin-top:12px">
-    <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px">大模型接口设置（可选，仅存本机浏览器）</div>
+    <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px">大模型接口设置（可选，仅保存在本机浏览器）</div>
     <div class="info-grid">
       <div class="field"><label>接口地址（Base URL）</label><input id="aiBaseUrl" value="${esc(S.ai.baseUrl||'')}" placeholder="https://api.example.com/v1"></div>
       <div class="field"><label>API Key</label><input id="aiKey" type="password" value="${esc(S.ai.apiKey||'')}" placeholder="sk-..."></div>
       <div class="field"><label>模型名称</label><input id="aiModel" value="${esc(S.ai.model||'')}" placeholder="如 doubao-seed"></div>
     </div>
-    <div class="btn-row" style="margin-top:8px"><button class="btn sm primary" onclick="saveAiCfg()">保存设置</button><span style="font-size:12px;color:var(--muted)">不配置也可使用内置离线模板生成。</span></div>
+    <div class="btn-row" style="margin-top:8px"><button class="btn sm primary" onclick="saveAiCfg()">保存设置</button><span style="font-size:12px;color:var(--muted)">不配置时使用内置模板生成。</span></div>
   </div>
-  <div class="footer">AI 仅起草企业自主编写的文字与台账类材料；证照、合同、发票、照片、社保、银行、账套等原始材料由企业自行准备。</div>`;
+  <div class="footer">本页面仅对 6 项企业自编材料生成初稿；证照、合同、发票、照片、社保、银行、账套等原始材料由企业自行准备。</div>`;
 }
 function toggleMat(id){ openMats[id]=!openMats[id]; render(); }
 function setGenVar(id,k,v){ S.vars[id]=S.vars[id]||{}; S.vars[id][k]=v; save(); }
@@ -820,10 +820,10 @@ async function makeDoc(id, useLLM){
   toast('已生成《'+(DOC_TPL[id]?DOC_TPL[id].title:'材料')+'》初稿');
 }
 async function makeAllDocs(){
-  if(!confirm('将为 6 项可 AI 起草的材料各生成一份初稿（已有内容会被覆盖），是否继续？')) return;
+  if(!confirm('将为 6 项可生成初稿的材料各生成一份初稿（已有内容会被覆盖），是否继续？')) return;
   const ai=S.ai||{}; const useAI=!!(ai.baseUrl&&ai.apiKey&&ai.model);
   for(const id of GEN_IDS){ let t=null; if(useAI){try{t=await callLLM(id);}catch(e){}} if(!t)t=localDoc(id); S.docs[id]=t; }
-  save(); render(); toast('6 份可生成材料已起草，请逐项核对');
+  save(); render(); toast('6 项材料初稿已生成，请逐项核对');
 }
 function openAiPanel(){ const p=document.getElementById('aiPanel'); if(p) p.classList.toggle('hidden'); }
 function saveAiCfg(){ S.ai.baseUrl=(document.getElementById('aiBaseUrl').value||'').trim(); S.ai.apiKey=(document.getElementById('aiKey').value||'').trim(); S.ai.model=(document.getElementById('aiModel').value||'').trim(); save(); toast('模型设置已保存'); }
@@ -834,7 +834,7 @@ function render5(){
   const jr=judgeResult();
   const dimRows=DATA.dims.map(d=>{const ds=dimScore(d.key); return `<tr><td><b>${d.name}</b></td><td>${ds.pct}%</td><td>${ds.allYes?'已满足':(ds.done? '部分满足':'未完成自测')}</td><td>${CK.filter(x=>x.dim===d.key&&['done'].includes(matStatus(x.id))).length} / ${CK.filter(x=>x.dim===d.key).length}</td></tr>`;}).join('');
   document.getElementById('v5').innerHTML = `
-  <div class="sec-h" style="margin-top:0"><h2>第 5 步 · 自查汇总</h2><small>${esc(S.info.name||'【未填写企业名称】')} · ${esc(S.info.year||'【未填写年度】')}</small></div>
+  <div class="sec-h" style="margin-top:0"><h2>第 5 步 · 自查汇总表</h2><small>${esc(S.info.name||'【未填写企业名称】')} · ${esc(S.info.year||'【未填写年度】')}</small></div>
   <div class="card pad" style="border-left:5px solid var(--blue)">
     <div style="font-size:12.5px;color:var(--muted);font-weight:600">适用性判定</div>
     <div style="font-size:16px;font-weight:800;color:var(--navy);margin:2px 0 4px">${jr.t}</div>
@@ -849,17 +849,17 @@ function render5(){
   </div>
   <div class="sec-h"><h2>四要素自测结果</h2></div>
   <div class="rep-wrap"><table class="rep-table"><thead><tr><th>维度</th><th style="width:90px">自评得分</th><th style="width:130px">结论</th><th style="width:130px">材料已达成</th></tr></thead><tbody>${dimRows}</tbody></table></div>
-  <div class="sec-h"><h2>还需要补的事项（${gaps.length} 项）</h2><small>按清单顺序排列，点“去准备”可直接展开对应条目</small></div>
+  <div class="sec-h"><h2>待补充事项（${gaps.length} 项）</h2><small>按清单顺序排列，可点击“查看”返回对应条目</small></div>
   <div class="rep-wrap"><table class="rep-table"><thead><tr><th style="width:72px">编号</th><th style="width:90px">维度</th><th>事项</th><th style="width:96px">状态</th><th style="width:88px" class="no-print">操作</th></tr></thead><tbody>
-    ${gaps.length?gaps.map(x=>`<tr><td>${x.no}</td><td>${DIMS[x.dim].name}</td><td><b>${esc(x.title)}</b></td><td>${matStatus(x.id)==='none'?'未开始':STATUS_LABEL[matStatus(x.id)]}</td><td class="no-print"><button class="btn sm ghost" onclick="openFromSummary('${x.id}')">去准备</button></td></tr>`).join(''):'<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--muted)">18 项材料均已达成或不适用。</td></tr>'}
+    ${gaps.length?gaps.map(x=>`<tr><td>${x.no}</td><td>${DIMS[x.dim].name}</td><td><b>${esc(x.title)}</b></td><td>${matStatus(x.id)==='none'?'未开始':STATUS_LABEL[matStatus(x.id)]}</td><td class="no-print"><button class="btn sm ghost" onclick="openFromSummary('${x.id}')">查看</button></td></tr>`).join(''):'<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--muted)">18 项材料均已达成或标记为不适用。</td></tr>'}
   </tbody></table></div>
   <div class="btn-row no-print" style="margin-top:16px">
-    <button class="btn ghost" onclick="goStep(4)">返回修改材料</button>
+    <button class="btn ghost" onclick="goStep(4)">返回材料准备</button>
     <button class="btn primary" onclick="window.print()">打印 / 另存为 PDF</button>
     <button class="btn ghost" onclick="copySummary()">复制文字摘要</button>
-    <button class="btn ghost" onclick="downloadAllDocs()">下载已起草材料</button>
+    <button class="btn ghost" onclick="downloadAllDocs()">下载已生成材料</button>
   </div>
-  <div class="footer">企业应对所提供佐证资料的真实性、完整性和有效性承担全部法律责任。本汇总表仅作辅导参考，不替代现行政策文件及主管部门口径。</div>`;
+  <div class="footer">企业应对所提供佐证资料的真实性、完整性和有效性承担相应法律责任。本汇总表仅作辅导参考，不替代现行政策文件及主管部门口径。</div>`;
 }
 function openFromSummary(id){ curDim='all'; ckFilter='all'; openMats={}; openMats[id]=true; goStep(4); setTimeout(()=>{const el=document.getElementById('mat-'+id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});},150); }
 function copySummary(){
